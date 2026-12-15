@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>متابعة القوائم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--p:#0F766E;--bg:#F6F7F5;--card:#fff;--ink:#1C2321;--mute:#66706D;--line:#E3E7E5;
+    --s1:#2563EB;--s2:#16A34A;--s3:#DC2626;--s4:#9CA3AF}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:30px}
+  a{color:inherit;text-decoration:none}
+  button,input,textarea{font:inherit;color:inherit}
+  header{background:var(--p);color:#fff;padding:22px 16px 56px;text-align:center}
+  header h1{font-size:23px;font-weight:800}
+  header p{opacity:.85;font-size:14px;margin-top:4px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px}
+  .stats{margin-top:-38px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:var(--card);border-radius:16px;padding:10px;box-shadow:0 6px 24px rgba(0,0,0,.07)}
+  .stat{border:0;background:none;border-radius:10px;padding:6px 2px;text-align:center;cursor:pointer}
+  .stat b{display:block;font-size:20px;font-weight:800}
+  .stat span{font-size:12px;color:var(--mute)}
+  .stat.on{background:color-mix(in srgb,var(--c,var(--p)) 12%,#fff)}
+  .stat b{color:var(--c,var(--ink))}
+  .search{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;background:var(--card);outline:none}
+  .search:focus{border-color:var(--p)}
+  .list{display:grid;gap:12px;margin-top:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;border-inline-start:6px solid var(--sc,var(--line))}
+  .top{display:flex;gap:12px;align-items:center}
+  .logo{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:26px;flex:none;background:color-mix(in srgb,var(--c) 14%,#fff)}
+  .name{font-weight:800;font-size:17px}
+  .meta{color:var(--mute);font-size:13px;margin-top:2px}
+  .links{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .links a{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+  .links a.wa{border-color:#25D366;color:#128C4A}
+  .btns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+  .st{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:10px 2px;font-size:13px;font-weight:700;cursor:pointer;color:var(--mute)}
+  .st.on{background:var(--c);border-color:var(--c);color:#fff}
+  .when{font-size:12px;color:var(--mute);margin-top:8px}
+  .note{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:14px;background:var(--bg);outline:none;resize:vertical;min-height:40px}
+  .note:focus{border-color:var(--p)}
+  .empty{text-align:center;color:var(--mute);padding:40px 10px;background:var(--card);border-radius:16px}
+  .tools{display:flex;gap:8px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+  .tools button,.tools label{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer}
+  .hint{text-align:center;color:var(--mute);font-size:12px;margin-top:10px;line-height:1.7}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1C2321;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px}
+</style>
+</head>
+<body>
+<header><h1>متابعة القوائم</h1><p>حالة التواصل مع كل محل</p></header>
+<div class="wrap">
+  <div class="stats" id="stats"></div>
+  <input class="search" id="q" type="search" placeholder="ابحث باسم المحل…">
+  <div class="list" id="list"></div>
+  <div class="tools">
+    <button id="exp">نسخة احتياطية</button>
+    <label>استرجاع<input type="file" id="imp" accept=".json,application/json" hidden></label>
+  </div>
+  <p class="hint">الحالات تُحفظ في هذا المتصفح فقط. خذ نسخة احتياطية بين حين وآخر، وانقلها بها إلى جهاز آخر.</p>
+</div>
+<script>
+const ST = {
+  sent:     { label: 'تم المراسلة', c: 'var(--s1)' },
+  visited:  { label: 'تمت الزيارة', c: 'var(--s2)' },
+  refused:  { label: 'رفض',          c: 'var(--s3)' },
+  noreply:  { label: 'لا استجابة',   c: 'var(--s4)' }
+};
+const KEY = 'zarraqai:track';
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+const save = d => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { toast('تعذّر الحفظ في هذا المتصفح'); } };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast = t => { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 1800); };
+const TYPES = { restaurant: 'مطعم', cafe: 'مقهى', grocery: 'بقالة', chicken: 'دجاج', sweets: 'حلويات' };
+const base = new URL('../', location.href).href;
+
+let menus = [], data = load(), filter = 'all';
+
+function offer(m, phone) {
+  const link = base + m.slug + '/';
+  const t = `السلام عليكم ورحمة الله 🌷\nأخوكم مصطفى من zarraqai.\n\nسوّيت لكم منيو إلكترونية لـ«${m.name}» هدية مني، مجانية وجاهزة للاستخدام الآن:\n👈 ${link}\n\nالزبون يفتحها من جواله (أو يمسح الـQR)، يختار طلبه، ويوصلكم الطلب جاهز على واتساب.${m.hasPrint ? ' ومعها منيو ورقية للطباعة فيها الرمز.' : ''}\n\nاستعملوها براحتكم، ما عليها أي التزام 👍\nولو حبيتم تطوّرونها: دومين باسمكم، وسيرفر خاص، ولوحة تحكم تعدّلون منها الأسعار والأصناف وتستقبلون الطلبات، أنا جاهز.\n\nبالتوفيق`;
+  return `https://wa.me/${phone}?text=${encodeURIComponent(t)}`;
+}
+
+function render() {
+  const q = document.getElementById('q').value.trim();
+  const counts = { all: menus.length, none: 0 };
+  Object.keys(ST).forEach(k => counts[k] = 0);
+  menus.forEach(m => counts[data[m.slug]?.status || 'none']++);
+  const cells = [['all', 'الكل', 'var(--ink)'], ...Object.entries(ST).map(([k, v]) => [k, v.label, v.c])];
+  document.getElementById('stats').innerHTML = cells.map(([k, l, c]) =>
+    `<button class="stat ${filter === k ? 'on' : ''}" data-f="${k}" style="--c:${c}"><b>${counts[k]}</b><span>${l}</span></button>`).join('');
+  document.querySelectorAll('.stat').forEach(b => b.onclick = () => { filter = filter === b.dataset.f ? 'all' : b.dataset.f; render(); });
+
+  const shown = menus.filter(m => (filter === 'all' || (data[m.slug]?.status) === filter) && (!q || m.name.includes(q) || m.slug.includes(q)));
+  document.getElementById('list').innerHTML = shown.length ? shown.map(m => {
+    const d = data[m.slug] || {};
+    const s = ST[d.status];
+    return `<div class="card" style="--c:${esc(m.color || '#0F766E')};--sc:${s ? s.c : 'var(--line)'}">
+      <div class="top"><div class="logo">${esc(m.logo || '🍽️')}</div>
+        <div><div class="name">${esc(m.name)}</div><div class="meta">${[TYPES[m.type], m.city, m.visible === false ? 'مخفية من الفهرس' : ''].filter(Boolean).map(esc).join(' · ')}</div></div></div>
+      <div class="links"><a href="../${esc(m.slug)}/" target="_blank">فتح القائمة</a>${m.phone ? `<a class="wa" href="${offer(m, m.phone)}" target="_blank">رسالة العرض</a>` : ''}</div>
+      <div class="btns">${Object.entries(ST).map(([k, v]) => `<button class="st ${d.status === k ? 'on' : ''}" style="--c:${v.c}" data-s="${esc(m.slug)}" data-k="${k}">${v.label}</button>`).join('')}</div>
+      ${d.at ? `<div class="when">آخر تحديث: ${new Date(d.at).toLocaleString('ar-SA-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' })}</div>` : ''}
+      <textarea class="note" data-n="${esc(m.slug)}" placeholder="ملاحظة (اسم المسؤول، موعد الزيارة…)">${esc(d.note || '')}</textarea>
+    </div>`;
+  }).join('') : '<div class="empty">لا توجد قوائم هنا</div>';
+
+  document.querySelectorAll('.st').forEach(b => b.onclick = () => {
+    const d = data[b.dataset.s] || (data[b.dataset.s] = {});
+    d.status = d.status === b.dataset.k ? '' : b.dataset.k;
+    d.at = Date.now(); save(data); render();
+  });
+  document.querySelectorAll('.note').forEach(t => t.onchange = () => {
+    const d = data[t.dataset.n] || (data[t.dataset.n] = {});
+    d.note = t.value.trim(); save(data); toast('حُفظت الملاحظة');
+  });
+}
+
+document.getElementById('q').oninput = render;
+document.getElementById('exp').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+  a.download = 'menus-track-' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click();
+};
+document.getElementById('imp').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { data = JSON.parse(await f.text()); save(data); render(); toast('تم الاسترجاع'); } catch { toast('الملف غير صالح'); }
+};
+
+(async () => {
+  try {
+    menus = await (await fetch('../menus.json', { cache: 'no-cache' })).json();
+    // رقم واتساب كل محل من ملف قائمته
+    await Promise.all(menus.map(async m => {
+      try { const j = await (await fetch(`../${m.slug}/menu.json`, { cache: 'no-cache' })).json(); const w = j.store?.whatsapp; if (w && w !== '966500000000') m.phone = w; } catch {}
+    }));
+    menus.sort((a, b) => (b.added || '').localeCompare(a.added || ''));
+  } catch { document.getElementById('list').innerHTML = '<div class="empty">تعذّر تحميل القوائم</div>'; return; }
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,17 +1,17 @@
-# منيوهات zarraqai
+# قوائم zarraqai
 
-كل المنيوهات الإلكترونية **البسيطة** (صفحة بسلة وواتساب، بلا خادم) في مستودع واحد على GitHub Pages.
+كل القوائم الإلكترونية (منيو) **البسيطة** (صفحة بسلة وواتساب، بلا خادم) في مستودع واحد على GitHub Pages.
 
 - الفهرس: https://stooooof1.github.io/menus/
-- منيو كل محل: `https://stooooof1.github.io/menus/<store-slug>/`
+- قائمة كل محل: `https://stooooof1.github.io/menus/<store-slug>/`
 
 ## البنية
 
 ```
-index.html      فهرس المنيوهات (يقرأ menus.json)
+index.html      فهرس القوائم (يقرأ menus.json)
 menus.json      قائمة المحلات
 .nojekyll
-shared/         كود القالب المشترك بين كل المنيوهات (css و js)
+shared/         كود القالب المشترك بين كل القوائم (css و js)
 <store-slug>/   مجلد لكل محل: index.html و menu.json و images/ و print.html و menu.pdf
 ```
 
@@ -33,4 +33,4 @@ shared/         كود القالب المشترك بين كل المنيوها�
 
 3. ادفع التغييرات، فيتحدّث الموقع خلال دقيقة أو دقيقتين.
 
-تعديل `shared/` يؤثر في كل المنيوهات، فافحص منيوين على الأقل قبل دفعه.
+تعديل `shared/` يؤثر في كل القوائم، فافحص قائمتين على الأقل قبل دفعه.

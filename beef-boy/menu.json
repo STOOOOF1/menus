@@ -1,0 +1,35 @@
+{
+  "store": {
+    "name": "بيف بوي", "nameEn": "Beef Boy", "tagline": "برجر ما يتفوّت", "logo": "🍔", "logoImage": "",
+    "currency": "ر.س", "vatIncluded": true, "whatsapp": "966596065077",
+    "primaryColor": "#9B3F6B", "theme": "restaurant", "font": "Tajawal", "mode": "simple",
+    "isOpen": true, "notice": "", "deliveryFee": 0, "minOrder": 0,
+    "orderTypes": { "delivery": true, "pickup": true, "dinein": false },
+    "coupons": []
+  },
+  "categories": [
+    { "id": "c1", "name": "البرجر", "icon": "🍔", "order": 1 },
+    { "id": "c2", "name": "الأصناف الجانبية", "icon": "🍟", "order": 2 },
+    { "id": "c3", "name": "الصوصات", "icon": "🥫", "order": 3 },
+    { "id": "c4", "name": "المشروبات", "icon": "🥤", "order": 4 }
+  ],
+  "products": [
+    { "id": "p1", "categoryId": "c1", "name": "برجر بيق بوي دبل", "desc": "شريحتان لحم محضّرة بطريقتنا الخاصة، خس، طماطم، بصل، جبن أمريكي، جبن موزريلا، صوص بيف بوي", "price": 24, "cal": 850, "addons": [{ "name": "شريحة لحم إضافية", "price": 7 }], "emoji": "🍔", "image": "images/p1.webp", "imageSource": "user", "available": true, "needsReview": false, "order": 1 },
+    { "id": "p2", "categoryId": "c1", "name": "ريتش برجر", "desc": "شريحة لحم محضّرة بطريقتنا الخاصة، بصل مكرمل، لحم مقدد، جبن أمريكي، جبن موزريلا، صوص بيف بوي", "price": 19, "cal": 720, "addons": [{ "name": "شريحة لحم إضافية", "price": 7 }], "emoji": "🍔", "image": "", "imageSource": "placeholder", "available": true, "needsReview": false, "order": 2 },
+    { "id": "p3", "categoryId": "c1", "name": "بيف سماش", "desc": "شريحة لحم محضّرة بطريقتنا الخاصة، جبن أمريكي، مخلل، بصل مكرمل، صوص بيف بوي", "price": 16, "cal": 580, "addons": [{ "name": "شريحة لحم إضافية", "price": 7 }], "emoji": "🍔", "image": "images/p3.webp", "imageSource": "user", "available": true, "needsReview": false, "order": 3 },
+    { "id": "p4", "categoryId": "c1", "name": "أومامي سلايدر", "desc": "شريحتان لحم محضّرة بطريقتنا الخاصة، جبن أمريكي، صوص بيف بوي", "price": 14.95, "cal": 410, "addons": [{ "name": "شريحة لحم إضافية", "price": 7 }], "emoji": "🍔", "image": "images/p4.webp", "imageSource": "user", "available": true, "needsReview": false, "order": 4 },
+    { "id": "p5", "categoryId": "c1", "name": "سلايدر كلاسيك", "desc": "شريحتان لحم محضّرة بطريقتنا الخاصة، قطع بطاطس كرسبي، جبن أمريكي، صوص بيف بوي", "price": 14.95, "cal": 390, "addons": [{ "name": "شريحة لحم إضافية", "price": 7 }], "emoji": "🍔", "image": "", "imageSource": "placeholder", "available": true, "needsReview": false, "order": 5 },
+    { "id": "p6", "categoryId": "c1", "name": "فليتشيز", "desc": "لحم مفروم محضّر بطريقتنا الخاصة، جبن أمريكي، صوص بيف بوي", "price": 16, "cal": 520, "addons": [{ "name": "شريحة لحم إضافية", "price": 7 }], "emoji": "🥪", "image": "", "imageSource": "placeholder", "available": true, "needsReview": false, "order": 6 },
+    { "id": "s1", "categoryId": "c2", "name": "بيف فرايز", "desc": "بطاطس مبهّرة مع شرائح لحم، وصوصات بيف بوي وجبن البارميزان", "price": 16, "cal": 640, "emoji": "🍟", "image": "", "imageSource": "placeholder", "available": true, "needsReview": false, "order": 1 },
+    { "id": "s2", "categoryId": "c2", "name": "أصابع الموزريلا", "desc": "", "price": 8, "cal": 350, "emoji": "🧀", "image": "", "imageSource": "placeholder", "available": true, "needsReview": false, "order": 2 },
+    { "id": "s3", "categoryId": "c2", "name": "بطاطس مبهّرة", "desc": "", "price": 6, "cal": 310, "emoji": "🍟", "image": "images/s3.webp", "imageSource": "user", "available": true, "needsReview": false, "order": 3 },
+    { "id": "u1", "categoryId": "c3", "name": "صوص كلاسيك", "desc": "", "price": 3, "cal": 90, "emoji": "🥫", "image": "", "imageSource": "placeholder", "available": true, "needsReview": false, "order": 1 },
+    { "id": "u2", "categoryId": "c3", "name": "صوص أومامي", "desc": "", "price": 3, "cal": 110, "emoji": "🥫", "image": "", "imageSource": "placeholder", "available": true, "needsReview": false, "order": 2 },
+    { "id": "u3", "categoryId": "c3", "name": "صوص ماستر", "desc": "", "price": 3, "cal": 95, "emoji": "🥫", "image": "", "imageSource": "placeholder", "available": true, "needsReview": false, "order": 3 },
+    { "id": "u4", "categoryId": "c3", "name": "صلصة جبن شيدر", "desc": "", "price": 3, "cal": 120, "emoji": "🧀", "image": "", "imageSource": "placeholder", "available": true, "needsReview": false, "order": 4 },
+    { "id": "d1", "categoryId": "c4", "name": "كوكا كولا", "desc": "", "price": 3, "cal": 140, "emoji": "🥤", "image": "", "imageSource": "placeholder", "available": true, "needsReview": false, "order": 1 },
+    { "id": "d2", "categoryId": "c4", "name": "كوكا كولا دايت", "desc": "", "price": 3, "cal": 0, "emoji": "🥤", "image": "", "imageSource": "placeholder", "available": true, "needsReview": false, "order": 2 },
+    { "id": "d3", "categoryId": "c4", "name": "سبرايت", "desc": "", "price": 3, "cal": 130, "emoji": "🥤", "image": "", "imageSource": "placeholder", "available": true, "needsReview": false, "order": 3 },
+    { "id": "d4", "categoryId": "c4", "name": "ماء", "desc": "مجانًا", "price": 0, "cal": 0, "emoji": "💧", "image": "", "imageSource": "placeholder", "available": true, "needsReview": false, "order": 4 }
+  ]
+}

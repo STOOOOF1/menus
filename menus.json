@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "slug": "beef-boy",
+    "name": "بيف بوي",
+    "type": "restaurant",
+    "city": "",
+    "logo": "🍔",
+    "logoImage": "",
+    "color": "#9B3F6B",
+    "products": 17,
+    "hasPrint": true,
+    "added": "2026-12-15",
+    "updated": "2026-12-15",
+    "visible": true
+  }
+]

@@ -1,0 +1,29 @@
+/* المنيو الورقية A4 — خط واحد ولون الهوية من menu.json */
+@page{size:A4;margin:0}
+:root{--p:#9B3F6B;--font:'Tajawal';--ink:#1F1A1D;--mute:#6E6469}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font),sans-serif;color:var(--ink);background:#eee;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.a4{width:210mm;height:297mm;margin:0 auto;background:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.band{flex:none;height:9mm;background:repeating-linear-gradient(90deg,var(--p) 0 9mm,transparent 9mm 18mm),repeating-linear-gradient(90deg,transparent 0 9mm,color-mix(in srgb,var(--p) 25%,#fff) 9mm 18mm)}
+.head{text-align:center;padding:7mm 12mm 3mm}
+.head h1{font-size:40pt;font-weight:800;color:var(--p);line-height:1.1}
+.head .en{font-size:15pt;color:var(--mute);font-weight:700;letter-spacing:1px}
+.head p{color:var(--mute);font-size:11pt;margin-top:1mm}
+.cols{flex:1;columns:2;column-gap:10mm;padding:3mm 12mm}
+.cat{break-inside:avoid;margin-bottom:8mm}
+.cat h2{font-size:19pt;font-weight:800;color:var(--p);border-bottom:2px solid var(--p);padding-bottom:1mm;margin-bottom:2.5mm}
+.it{break-inside:avoid;margin-bottom:3.2mm}
+.row{display:flex;align-items:baseline;gap:2mm;font-size:13pt;font-weight:700}
+.row .dots{flex:1;border-bottom:1.5px dotted #bbb;transform:translateY(-1mm)}
+.row .pr{color:var(--p);font-weight:800;white-space:nowrap}
+.sub{font-size:10pt;color:var(--mute);line-height:1.45;display:flex;justify-content:space-between;gap:3mm}
+.sub .c{white-space:nowrap}
+.note{font-size:9pt;color:var(--mute);margin-top:-1mm}
+.foot{flex:none;display:flex;align-items:center;gap:6mm;padding:4mm 12mm 3mm;border-top:1px solid #eee}
+.foot img{width:30mm;height:30mm}
+.foot b{font-size:14pt;color:var(--p);display:block}
+.foot span{font-size:10pt;color:var(--mute)}
+.z{text-align:center;font-size:8.5pt;color:var(--mute);padding-bottom:2.5mm}
+.z svg{width:10pt;height:10pt;fill:#25D366;vertical-align:-2pt}
+.draft{position:absolute;top:40%;left:0;right:0;text-align:center;font-size:90pt;color:rgba(200,0,0,.08);transform:rotate(-25deg);font-weight:800}
+@media print{body{background:#fff}}

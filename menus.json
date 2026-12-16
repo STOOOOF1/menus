@@ -12,5 +12,20 @@
     "added": "2026-12-15",
     "updated": "2026-12-15",
     "visible": true
+  },
+  {
+    "slug": "qurayyat-buffet",
+    "name": "بوفية القريات السريعة",
+    "type": "restaurant",
+    "city": "",
+    "location": "https://maps.app.goo.gl/of4bUcYmcph9EWi48",
+    "logo": "🥙",
+    "logoImage": "",
+    "color": "#C2561A",
+    "products": 52,
+    "hasPrint": true,
+    "added": "2026-12-16",
+    "updated": "2026-12-16",
+    "visible": true
   }
 ]

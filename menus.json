@@ -27,5 +27,20 @@
     "added": "2026-12-16",
     "updated": "2026-12-16",
     "visible": true
+  },
+  {
+    "slug": "makan-wajba",
+    "name": "بوفيه مكان وجبة",
+    "type": "restaurant",
+    "city": "المدينة المنورة · السكة الحديد",
+    "location": "https://maps.app.goo.gl/QtrqBCE9vL453iBQ9",
+    "logo": "🥙",
+    "logoImage": "",
+    "color": "#1E6B3A",
+    "products": 84,
+    "hasPrint": true,
+    "added": "2026-12-16",
+    "updated": "2026-12-16",
+    "visible": true
   }
 ]

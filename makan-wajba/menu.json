@@ -1,0 +1,2216 @@
+{
+ "store": {
+  "name": "بوفيه مكان وجبة",
+  "nameEn": "Makan Wajba Buffet",
+  "tagline": "شاورما · برجر · فلافل · عصيرات",
+  "logo": "🥙",
+  "logoImage": "",
+  "currency": "ر.س",
+  "vatIncluded": true,
+  "whatsapp": "966541293400",
+  "location": "https://maps.app.goo.gl/QtrqBCE9vL453iBQ9",
+  "primaryColor": "#1E6B3A",
+  "theme": "restaurant",
+  "font": "Tajawal",
+  "mode": "simple",
+  "isOpen": true,
+  "notice": "مفتوح 24 ساعة · طريق الملك سعود، حي السكة الحديد",
+  "deliveryFee": 0,
+  "minOrder": 0,
+  "orderTypes": {
+   "delivery": false,
+   "pickup": true,
+   "dinein": true
+  },
+  "coupons": []
+ },
+ "categories": [
+  {
+   "id": "c1",
+   "name": "الشاورما",
+   "icon": "🌯",
+   "order": 1
+  },
+  {
+   "id": "c2",
+   "name": "السندوتشات",
+   "icon": "🥪",
+   "order": 2
+  },
+  {
+   "id": "c3",
+   "name": "الصحون",
+   "icon": "🍲",
+   "order": 3
+  },
+  {
+   "id": "c4",
+   "name": "البرجر",
+   "icon": "🍔",
+   "order": 4
+  },
+  {
+   "id": "c5",
+   "name": "العصيرات الطازجة",
+   "icon": "🥤",
+   "order": 5
+  },
+  {
+   "id": "c6",
+   "name": "الصوصات",
+   "icon": "🧄",
+   "order": 6
+  },
+  {
+   "id": "c7",
+   "name": "الشاي والمشروبات",
+   "icon": "🍵",
+   "order": 7
+  }
+ ],
+ "products": [
+  {
+   "id": "p1",
+   "categoryId": "c1",
+   "name": "شاورما صاروخ",
+   "desc": "",
+   "price": 8,
+   "sizes": [
+    {
+     "name": "عادي",
+     "price": 8
+    },
+    {
+     "name": "بالجبن",
+     "price": 9
+    }
+   ],
+   "addons": [],
+   "emoji": "🌯",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 1,
+   "cal": 400
+  },
+  {
+   "id": "p2",
+   "categoryId": "c1",
+   "name": "شاورما صغير",
+   "desc": "",
+   "price": 6,
+   "sizes": [
+    {
+     "name": "عادي",
+     "price": 6
+    },
+    {
+     "name": "بالجبن",
+     "price": 7
+    }
+   ],
+   "addons": [],
+   "emoji": "🌯",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 2,
+   "cal": 350
+  },
+  {
+   "id": "p3",
+   "categoryId": "c1",
+   "name": "شاورما صامولي",
+   "desc": "",
+   "price": 5,
+   "sizes": [
+    {
+     "name": "عادي",
+     "price": 5
+    },
+    {
+     "name": "بالجبن",
+     "price": 6
+    }
+   ],
+   "addons": [],
+   "emoji": "🥖",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 3,
+   "cal": 329
+  },
+  {
+   "id": "p4",
+   "categoryId": "c1",
+   "name": "شاورما شامي",
+   "desc": "",
+   "price": 5,
+   "sizes": [
+    {
+     "name": "عادي",
+     "price": 5
+    },
+    {
+     "name": "بالجبن",
+     "price": 6
+    }
+   ],
+   "addons": [],
+   "emoji": "🫓",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 4,
+   "cal": 345
+  },
+  {
+   "id": "p5",
+   "categoryId": "c1",
+   "name": "عربي صغير",
+   "desc": "",
+   "price": 12,
+   "sizes": [
+    {
+     "name": "عادي",
+     "price": 12
+    },
+    {
+     "name": "بالجبن",
+     "price": 13
+    }
+   ],
+   "addons": [],
+   "emoji": "🌯",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 5,
+   "cal": 1265
+  },
+  {
+   "id": "p6",
+   "categoryId": "c1",
+   "name": "عربي كبير",
+   "desc": "",
+   "price": 19,
+   "sizes": [
+    {
+     "name": "عادي",
+     "price": 19
+    },
+    {
+     "name": "بالجبن",
+     "price": 21
+    }
+   ],
+   "addons": [],
+   "emoji": "🌯",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 6,
+   "cal": 2383
+  },
+  {
+   "id": "p7",
+   "categoryId": "c1",
+   "name": "عربي تربل",
+   "desc": "",
+   "price": 27,
+   "sizes": [
+    {
+     "name": "عادي",
+     "price": 27
+    },
+    {
+     "name": "بالجبن",
+     "price": 30
+    }
+   ],
+   "addons": [],
+   "emoji": "🌯",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 7,
+   "cal": 2500
+  },
+  {
+   "id": "p8",
+   "categoryId": "c1",
+   "name": "صحن فرط وسط",
+   "desc": "",
+   "price": 25,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🍽️",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 8,
+   "cal": 2300
+  },
+  {
+   "id": "p9",
+   "categoryId": "c1",
+   "name": "صحن فرط كبير",
+   "desc": "",
+   "price": 30,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🍽️",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 9,
+   "cal": 2400
+  },
+  {
+   "id": "p10",
+   "categoryId": "c1",
+   "name": "بطاطس صحن",
+   "desc": "",
+   "price": 5,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 10
+    }
+   ],
+   "addons": [],
+   "emoji": "🍟",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 10,
+   "cal": 77
+  },
+  {
+   "id": "p11",
+   "categoryId": "c2",
+   "name": "كبده بلدي صامولي",
+   "desc": "",
+   "price": 5,
+   "sizes": [
+    {
+     "name": "عادي",
+     "price": 5
+    },
+    {
+     "name": "بالجبن",
+     "price": 6
+    }
+   ],
+   "addons": [],
+   "emoji": "🥖",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 11,
+   "cal": 400
+  },
+  {
+   "id": "p12",
+   "categoryId": "c2",
+   "name": "كبده بلدي خبز",
+   "desc": "",
+   "price": 6,
+   "sizes": [
+    {
+     "name": "عادي",
+     "price": 6
+    },
+    {
+     "name": "بالجبن",
+     "price": 7
+    }
+   ],
+   "addons": [],
+   "emoji": "🫓",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 12,
+   "cal": 380
+  },
+  {
+   "id": "p13",
+   "categoryId": "c2",
+   "name": "شكشوكة",
+   "desc": "",
+   "price": 3,
+   "sizes": [
+    {
+     "name": "عادي",
+     "price": 3
+    },
+    {
+     "name": "بالجبن",
+     "price": 4
+    }
+   ],
+   "addons": [],
+   "emoji": "🍳",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 13,
+   "cal": 350
+  },
+  {
+   "id": "p14",
+   "categoryId": "c2",
+   "name": "مليس",
+   "desc": "",
+   "price": 3,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🥪",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 14,
+   "cal": 340
+  },
+  {
+   "id": "p15",
+   "categoryId": "c2",
+   "name": "تونة",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "عادي",
+     "price": 4
+    },
+    {
+     "name": "بالجبن",
+     "price": 5
+    }
+   ],
+   "addons": [],
+   "emoji": "🐟",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 15,
+   "cal": 210
+  },
+  {
+   "id": "p16",
+   "categoryId": "c2",
+   "name": "جبن ساده",
+   "desc": "",
+   "price": 2,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🧀",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 16,
+   "cal": 90
+  },
+  {
+   "id": "p17",
+   "categoryId": "c2",
+   "name": "جبنتين",
+   "desc": "",
+   "price": 3,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🧀",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 17,
+   "cal": 80
+  },
+  {
+   "id": "p18",
+   "categoryId": "c2",
+   "name": "جبن مربه",
+   "desc": "",
+   "price": 2,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🍓",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 18,
+   "cal": 100
+  },
+  {
+   "id": "p19",
+   "categoryId": "c2",
+   "name": "مسلوق ساده",
+   "desc": "",
+   "price": 2,
+   "sizes": [
+    {
+     "name": "عادي",
+     "price": 2
+    },
+    {
+     "name": "بالجبن",
+     "price": 3
+    }
+   ],
+   "addons": [],
+   "emoji": "🥚",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 19,
+   "cal": 90
+  },
+  {
+   "id": "p20",
+   "categoryId": "c2",
+   "name": "فلافل عادي",
+   "desc": "",
+   "price": 3,
+   "sizes": [
+    {
+     "name": "عادي",
+     "price": 3
+    },
+    {
+     "name": "بالجبن",
+     "price": 4
+    }
+   ],
+   "addons": [],
+   "emoji": "🧆",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 20,
+   "cal": 544
+  },
+  {
+   "id": "p21",
+   "categoryId": "c2",
+   "name": "فلافل جبن",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "عادي",
+     "price": 4
+    },
+    {
+     "name": "بالجبن",
+     "price": 5
+    }
+   ],
+   "addons": [],
+   "emoji": "🧆",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 21,
+   "cal": 594
+  },
+  {
+   "id": "p22",
+   "categoryId": "c2",
+   "name": "فلافل بيض",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "عادي",
+     "price": 4
+    },
+    {
+     "name": "بالجبن",
+     "price": 5
+    }
+   ],
+   "addons": [],
+   "emoji": "🧆",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 22,
+   "cal": 530
+  },
+  {
+   "id": "p23",
+   "categoryId": "c2",
+   "name": "فلافل مشكل",
+   "desc": "",
+   "price": 5,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🧆",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 23,
+   "cal": 550
+  },
+  {
+   "id": "p24",
+   "categoryId": "c2",
+   "name": "مكسيكي دجاج حراق",
+   "desc": "",
+   "price": 5,
+   "sizes": [
+    {
+     "name": "عادي",
+     "price": 5
+    },
+    {
+     "name": "بالجبن",
+     "price": 6
+    }
+   ],
+   "addons": [],
+   "emoji": "🌶️",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 24,
+   "cal": 560
+  },
+  {
+   "id": "p25",
+   "categoryId": "c3",
+   "name": "صحن كبده بلدي",
+   "desc": "",
+   "price": 15,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🥘",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 25,
+   "cal": 167
+  },
+  {
+   "id": "p26",
+   "categoryId": "c3",
+   "name": "صحن تونه",
+   "desc": "",
+   "price": 8,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🐟",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 26,
+   "cal": 70
+  },
+  {
+   "id": "p27",
+   "categoryId": "c3",
+   "name": "صحن شكشوكه",
+   "desc": "",
+   "price": 8,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🍳",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 27,
+   "cal": 126
+  },
+  {
+   "id": "p28",
+   "categoryId": "c3",
+   "name": "صحن لحسه",
+   "desc": "",
+   "price": 8,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🍲",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 28,
+   "cal": 130
+  },
+  {
+   "id": "p29",
+   "categoryId": "c3",
+   "name": "بطاطس صحن",
+   "desc": "",
+   "price": 5,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 10
+    }
+   ],
+   "addons": [],
+   "emoji": "🍟",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 29,
+   "cal": 77
+  },
+  {
+   "id": "p30",
+   "categoryId": "c3",
+   "name": "صحن فلافل",
+   "desc": "",
+   "price": 10,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 10
+    },
+    {
+     "name": "وسط",
+     "price": 15
+    },
+    {
+     "name": "كبير",
+     "price": 25
+    }
+   ],
+   "addons": [],
+   "emoji": "🧆",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 30,
+   "cal": 600
+  },
+  {
+   "id": "p31",
+   "categoryId": "c4",
+   "name": "برجر لحم طازج",
+   "desc": "",
+   "price": 10,
+   "sizes": [
+    {
+     "name": "عادي",
+     "price": 10
+    },
+    {
+     "name": "بالجبن",
+     "price": 11
+    }
+   ],
+   "addons": [],
+   "emoji": "🍔",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 31,
+   "cal": 464
+  },
+  {
+   "id": "p32",
+   "categoryId": "c4",
+   "name": "برجر لحم دبل طازج",
+   "desc": "",
+   "price": 17,
+   "sizes": [
+    {
+     "name": "عادي",
+     "price": 17
+    },
+    {
+     "name": "بالجبن",
+     "price": 19
+    }
+   ],
+   "addons": [],
+   "emoji": "🍔",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 32,
+   "cal": 520
+  },
+  {
+   "id": "p33",
+   "categoryId": "c4",
+   "name": "برجر دجاج",
+   "desc": "",
+   "price": 9,
+   "sizes": [
+    {
+     "name": "عادي",
+     "price": 9
+    },
+    {
+     "name": "بالجبن",
+     "price": 10
+    }
+   ],
+   "addons": [],
+   "emoji": "🍔",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 33,
+   "cal": 490
+  },
+  {
+   "id": "p34",
+   "categoryId": "c4",
+   "name": "وجبة برجر لحم",
+   "desc": "",
+   "price": 17,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🍔",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 34,
+   "cal": 590
+  },
+  {
+   "id": "p35",
+   "categoryId": "c4",
+   "name": "وجبة برجر لحم دبل",
+   "desc": "",
+   "price": 22,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🍔",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 35,
+   "cal": 600
+  },
+  {
+   "id": "p36",
+   "categoryId": "c4",
+   "name": "وجبة دجاج برجر",
+   "desc": "",
+   "price": 15,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🍔",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 36,
+   "cal": 450
+  },
+  {
+   "id": "p37",
+   "categoryId": "c4",
+   "name": "وجبة دجاج برجر دبل",
+   "desc": "",
+   "price": 20,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🍔",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 37,
+   "cal": 510
+  },
+  {
+   "id": "p38",
+   "categoryId": "c4",
+   "name": "فريزر دجاج وسط",
+   "desc": "",
+   "price": 15,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🍗",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 38,
+   "cal": 209
+  },
+  {
+   "id": "p39",
+   "categoryId": "c4",
+   "name": "فريزر دجاج كبير",
+   "desc": "",
+   "price": 20,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🍗",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 39,
+   "cal": 215
+  },
+  {
+   "id": "p40",
+   "categoryId": "c4",
+   "name": "مسحب",
+   "desc": "",
+   "price": 8,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🍗",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 40,
+   "cal": 375
+  },
+  {
+   "id": "p41",
+   "categoryId": "c4",
+   "name": "مسحب دبل",
+   "desc": "",
+   "price": 13,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🍗",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 41,
+   "cal": 410
+  },
+  {
+   "id": "p42",
+   "categoryId": "c4",
+   "name": "برجر زنجر",
+   "desc": "",
+   "price": 10,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🍔",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 42,
+   "cal": 520
+  },
+  {
+   "id": "p43",
+   "categoryId": "c4",
+   "name": "زنجر",
+   "desc": "",
+   "price": 9,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🌶️",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 43,
+   "cal": 420
+  },
+  {
+   "id": "p44",
+   "categoryId": "c5",
+   "name": "عصير ساده",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🥤",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 44,
+   "cal": 100
+  },
+  {
+   "id": "p45",
+   "categoryId": "c5",
+   "name": "فراوله",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🍓",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 45,
+   "cal": 251
+  },
+  {
+   "id": "p46",
+   "categoryId": "c5",
+   "name": "جوافة",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🍐",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 46,
+   "cal": 75
+  },
+  {
+   "id": "p47",
+   "categoryId": "c5",
+   "name": "أناناس",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🍍",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 47,
+   "cal": 60
+  },
+  {
+   "id": "p48",
+   "categoryId": "c5",
+   "name": "حبحب",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🍉",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 48,
+   "cal": 46
+  },
+  {
+   "id": "p49",
+   "categoryId": "c5",
+   "name": "كيوي",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🥝",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 49,
+   "cal": 76
+  },
+  {
+   "id": "p50",
+   "categoryId": "c5",
+   "name": "بنجر رمان",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🥤",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 50,
+   "cal": 83
+  },
+  {
+   "id": "p51",
+   "categoryId": "c5",
+   "name": "بنجر مع برتقال",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🥤",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 51,
+   "cal": 114
+  },
+  {
+   "id": "p52",
+   "categoryId": "c5",
+   "name": "برتقال خلاط",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🍊",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 52,
+   "cal": 120
+  },
+  {
+   "id": "p53",
+   "categoryId": "c5",
+   "name": "توت",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🫐",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 53,
+   "cal": 38
+  },
+  {
+   "id": "p54",
+   "categoryId": "c5",
+   "name": "رمان",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🥤",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 54,
+   "cal": 54
+  },
+  {
+   "id": "p55",
+   "categoryId": "c5",
+   "name": "فراوله مع مانجو",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🥭",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 55,
+   "cal": 112
+  },
+  {
+   "id": "p56",
+   "categoryId": "c5",
+   "name": "فراوله مع جوافة",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🍓",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 56,
+   "cal": 77
+  },
+  {
+   "id": "p57",
+   "categoryId": "c5",
+   "name": "فراوله مع أناناس",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🍍",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 57,
+   "cal": 87
+  },
+  {
+   "id": "p58",
+   "categoryId": "c5",
+   "name": "ليمون مع كيوي",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🍋",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 58,
+   "cal": 54
+  },
+  {
+   "id": "p59",
+   "categoryId": "c5",
+   "name": "عنب أخضر",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🍇",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 59,
+   "cal": 60
+  },
+  {
+   "id": "p60",
+   "categoryId": "c5",
+   "name": "عنب أحمر",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🍇",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 60,
+   "cal": 20
+  },
+  {
+   "id": "p61",
+   "categoryId": "c5",
+   "name": "عنب أسود",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🍇",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 61,
+   "cal": 60
+  },
+  {
+   "id": "p62",
+   "categoryId": "c5",
+   "name": "تفاح أحمر",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🍎",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 62,
+   "cal": 134
+  },
+  {
+   "id": "p63",
+   "categoryId": "c5",
+   "name": "تفاح أخضر",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🍏",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 63,
+   "cal": 114
+  },
+  {
+   "id": "p64",
+   "categoryId": "c5",
+   "name": "أفوكادو",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🥑",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 64,
+   "cal": 298
+  },
+  {
+   "id": "p65",
+   "categoryId": "c5",
+   "name": "كوكتيل",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🍹",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 65,
+   "cal": 163
+  },
+  {
+   "id": "p66",
+   "categoryId": "c5",
+   "name": "عصير قطع",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🍹",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 66,
+   "cal": 73
+  },
+  {
+   "id": "p67",
+   "categoryId": "c5",
+   "name": "مانجو",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🥭",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 67,
+   "cal": 99
+  },
+  {
+   "id": "p68",
+   "categoryId": "c5",
+   "name": "موز",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🍌",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 68,
+   "cal": 114
+  },
+  {
+   "id": "p69",
+   "categoryId": "c5",
+   "name": "شمام",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🍈",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 69,
+   "cal": 37
+  },
+  {
+   "id": "p70",
+   "categoryId": "c5",
+   "name": "أفوكاتو عسل مكسرات",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🥑",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 70,
+   "cal": 100
+  },
+  {
+   "id": "p71",
+   "categoryId": "c5",
+   "name": "عصير نكهات",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🥤",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 71,
+   "cal": 349
+  },
+  {
+   "id": "p72",
+   "categoryId": "c5",
+   "name": "مانجو بالحليب",
+   "desc": "",
+   "price": 4,
+   "sizes": [
+    {
+     "name": "صغير",
+     "price": 4
+    },
+    {
+     "name": "وسط",
+     "price": 5
+    },
+    {
+     "name": "كبير",
+     "price": 6
+    },
+    {
+     "name": "لتر",
+     "price": 10
+    },
+    {
+     "name": "لتر ونصف",
+     "price": 15
+    }
+   ],
+   "addons": [],
+   "emoji": "🥭",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 72,
+   "cal": 58
+  },
+  {
+   "id": "p73",
+   "categoryId": "c6",
+   "name": "صوص ثوم",
+   "desc": "",
+   "price": 2,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🧄",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 73
+  },
+  {
+   "id": "p74",
+   "categoryId": "c6",
+   "name": "صوص كوكتيل",
+   "desc": "",
+   "price": 2,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🥣",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 74
+  },
+  {
+   "id": "p75",
+   "categoryId": "c6",
+   "name": "صوص شطة حار",
+   "desc": "",
+   "price": 2,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🌶️",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 75
+  },
+  {
+   "id": "p76",
+   "categoryId": "c6",
+   "name": "صوص جبنه سائلة",
+   "desc": "",
+   "price": 2,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🥣",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 76
+  },
+  {
+   "id": "p77",
+   "categoryId": "c6",
+   "name": "صوص كاتشب",
+   "desc": "",
+   "price": 2,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🍅",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 77
+  },
+  {
+   "id": "p78",
+   "categoryId": "c7",
+   "name": "شاي ساده",
+   "desc": "",
+   "price": 1,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🍵",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 78
+  },
+  {
+   "id": "p79",
+   "categoryId": "c7",
+   "name": "شاي أخضر",
+   "desc": "",
+   "price": 1,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🍵",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 79
+  },
+  {
+   "id": "p80",
+   "categoryId": "c7",
+   "name": "شاي زنجبيل",
+   "desc": "",
+   "price": 2,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🫚",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 80
+  },
+  {
+   "id": "p81",
+   "categoryId": "c7",
+   "name": "شاي عدني",
+   "desc": "",
+   "price": 2,
+   "sizes": [],
+   "addons": [],
+   "emoji": "☕",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 81
+  },
+  {
+   "id": "p82",
+   "categoryId": "c7",
+   "name": "كوفي",
+   "desc": "",
+   "price": 2,
+   "sizes": [],
+   "addons": [],
+   "emoji": "☕",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 82
+  },
+  {
+   "id": "p83",
+   "categoryId": "c7",
+   "name": "ماء",
+   "desc": "",
+   "price": 1,
+   "sizes": [],
+   "addons": [],
+   "emoji": "💧",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 83
+  },
+  {
+   "id": "p84",
+   "categoryId": "c7",
+   "name": "بيبسي",
+   "desc": "",
+   "price": 2.5,
+   "sizes": [],
+   "addons": [],
+   "emoji": "🥤",
+   "image": "",
+   "imageSource": "placeholder",
+   "available": true,
+   "needsReview": false,
+   "order": 84
+  }
+ ]
+}

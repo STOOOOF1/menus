@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المنيو الورقية</title>
+<link rel="stylesheet" href="../shared/css/print.css">
+<style>/* كثافة خاصة بهذه القائمة (84 صنفًا في A4 واحدة) */
+.head{padding:3mm 10mm 1mm}.head h1{font-size:28pt}.head .en{font-size:11pt}.head p{font-size:9.5pt;margin-top:0}
+.cols{columns:3;column-gap:6mm;padding:1.5mm 8mm}.cat{margin-bottom:3.2mm}.cat h2{font-size:12.5pt;margin-bottom:1.2mm;padding-bottom:.5mm}
+.it{margin-bottom:.9mm}.row{font-size:8.6pt;gap:1mm;line-height:1.25}.row .dots{transform:translateY(-.5mm)}.row .pr{font-size:7.8pt}
+.sub{font-size:6.6pt;line-height:1.15}
+/* العصيرات: سعر موحّد فيُكتب مرة واحدة والأصناف شبكة مضغوطة */
+.cat:nth-child(5) .it{display:inline-block;width:49%;margin-bottom:.5mm}
+.cat:nth-child(5) .row .dots,.cat:nth-child(5) .row .pr{display:none}
+.cat:nth-child(5) .row{font-size:8.2pt}.cat:nth-child(5) .sub{justify-content:flex-start}
+.cat:nth-child(5) h2::after{content:"صغير 4 · وسط 5 · كبير 6 · لتر 10 · لتر ونصف 15 ر.س";display:block;font-size:7.4pt;color:var(--ink);border:0;margin-top:.6mm}
+.foot{padding:2.5mm 10mm 1.5mm}.foot img{width:24mm;height:24mm}.band{height:7mm}
+</style>
+</head>
+<body>
+<div id="page" data-qr="images/qr.png" data-url="https://stoooof1.github.io/menus/makan-wajba/"></div>
+<script type="module" src="../shared/js/print.mjs"></script>
+</body>
+</html>

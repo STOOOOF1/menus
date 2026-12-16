@@ -1,0 +1,5 @@
+/* خط Tajawal مستضاف محليًا (رخصة OFL) — يُنسخ مع ملفات woff2 إلى shared/fonts/ */
+@font-face{font-family:'Tajawal';font-weight:400;font-style:normal;font-display:swap;src:url(Tajawal-Regular.woff2) format('woff2'),url(Tajawal-Regular.ttf) format('truetype')}
+@font-face{font-family:'Tajawal';font-weight:500;font-style:normal;font-display:swap;src:url(Tajawal-Medium.woff2) format('woff2'),url(Tajawal-Medium.ttf) format('truetype')}
+@font-face{font-family:'Tajawal';font-weight:700;font-style:normal;font-display:swap;src:url(Tajawal-Bold.woff2) format('woff2'),url(Tajawal-Bold.ttf) format('truetype')}
+@font-face{font-family:'Tajawal';font-weight:800;font-style:normal;font-display:swap;src:url(Tajawal-ExtraBold.woff2) format('woff2'),url(Tajawal-ExtraBold.ttf) format('truetype')}

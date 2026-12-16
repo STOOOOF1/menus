@@ -1,3 +1,4 @@
+@import url(../fonts/tajawal.css);
 /* قالب القوائم البسيطة — zarraqai. خط واحد فقط من --font، واللون من --p */
 :root{--p:#9B3F6B;--font:'Tajawal';--bg:#F7F4F5;--card:#fff;--ink:#1F1A1D;--mute:#6E6469;--line:#ECE4E8;--r:16px}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}

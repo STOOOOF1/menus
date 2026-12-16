@@ -22,10 +22,12 @@ export function applyBrand(store) {
   if (store.primaryColor) root.setProperty('--p', store.primaryColor);
   const font = store.font === 'Cairo' ? 'Cairo' : 'Tajawal';
   root.setProperty('--font', `'${font}'`);
-  const l = document.createElement('link');
-  l.rel = 'stylesheet';
-  l.href = `https://fonts.googleapis.com/css2?family=${font}:wght@400;500;700;800&display=swap`;
-  document.head.appendChild(l);
+  if (font === 'Cairo') { // Tajawal محلي من shared/fonts، وCairo فقط من Google
+    const l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&display=swap';
+    document.head.appendChild(l);
+  }
   document.body.classList.add('t-' + (store.theme || 'restaurant'));
 }
 

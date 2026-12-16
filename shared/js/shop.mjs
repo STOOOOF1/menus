@@ -32,7 +32,8 @@ function shell() {
     <div class="logo">${st.logoImage ? `<img src="${esc(st.logoImage)}" alt="">` : esc(st.logo || '🍽️')}</div>
     <div><h1>${esc(st.name)} ${st.nameEn ? `<span class="en">${esc(st.nameEn)}</span>` : ''}</h1>
       ${st.tagline ? `<p>${esc(st.tagline)}</p>` : ''}
-      <span class="status ${st.isOpen ? '' : 'closed'}"><i></i>${st.isOpen ? 'مفتوح الآن' : 'مغلق حاليًا'}</span></div>
+      <span class="status ${st.isOpen ? '' : 'closed'}"><i></i>${st.isOpen ? 'مفتوح الآن' : 'مغلق حاليًا'}</span>
+      ${/^https:\/\//.test(st.location || '') ? `<a class="status" href="${esc(st.location)}" target="_blank" rel="noopener" style="color:#fff;text-decoration:none;margin-inline-start:6px">📍 موقعنا</a>` : ''}</div>
   </div></header>
   <div class="wrap">
     <div class="searchbox"><input class="search" id="q" type="search" placeholder="ابحث عن صنف…" autocomplete="off"></div>

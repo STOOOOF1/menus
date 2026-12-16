@@ -100,7 +100,7 @@ function render() {
     return `<div class="card" style="--c:${esc(m.color || '#0F766E')};--sc:${s ? s.c : 'var(--line)'}">
       <div class="top"><div class="logo">${esc(m.logo || '🍽️')}</div>
         <div><div class="name">${esc(m.name)}</div><div class="meta">${[TYPES[m.type], m.city, m.visible === false ? 'مخفية من الفهرس' : ''].filter(Boolean).map(esc).join(' · ')}</div></div></div>
-      <div class="links"><a href="../${esc(m.slug)}/" target="_blank">فتح القائمة</a>${m.phone ? `<a class="wa" href="${offer(m, m.phone)}" target="_blank">رسالة العرض</a>` : ''}</div>
+      <div class="links"><a href="../${esc(m.slug)}/" target="_blank">فتح القائمة</a>${m.phone ? `<a class="wa" href="${offer(m, m.phone)}" target="_blank">رسالة العرض</a>` : ''}${/^https:\/\//.test(m.location || '') ? `<a href="${esc(m.location)}" target="_blank" rel="noopener">📍 الموقع</a>` : `<a href="https://www.google.com/maps/search/${encodeURIComponent(m.name + ' ' + (m.city || ''))}" target="_blank" rel="noopener" style="color:var(--mute)">📍 بحث في الخرائط</a>`}</div>
       <div class="btns">${Object.entries(ST).map(([k, v]) => `<button class="st ${d.status === k ? 'on' : ''}" style="--c:${v.c}" data-s="${esc(m.slug)}" data-k="${k}">${v.label}</button>`).join('')}</div>
       ${d.at ? `<div class="when">آخر تحديث: ${new Date(d.at).toLocaleString('ar-SA-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' })}</div>` : ''}
       <textarea class="note" data-n="${esc(m.slug)}" placeholder="ملاحظة (اسم المسؤول، موعد الزيارة…)">${esc(d.note || '')}</textarea>

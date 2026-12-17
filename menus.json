@@ -57,5 +57,20 @@
     "added": "2026-12-17",
     "updated": "2026-12-17",
     "visible": true
+  },
+  {
+    "slug": "haffa",
+    "name": "هفة",
+    "type": "cafe",
+    "city": "",
+    "location": "https://maps.app.goo.gl/x4m2FPpTCbS5EMNYA",
+    "logo": "☕",
+    "logoImage": "",
+    "color": "#1F4A3A",
+    "products": 23,
+    "hasPrint": false,
+    "added": "2026-12-17",
+    "updated": "2026-12-17",
+    "visible": true
   }
 ]

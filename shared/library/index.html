@@ -50,7 +50,7 @@ code{background:#EDE5DA;border-radius:6px;padding:0 5px;font-size:13px;direction
     <ol>
       <li>افتح محادثة جديدة في ChatGPT أو Gemini، وانسخ <b>رسالة الأسلوب</b> مرة واحدة فقط.</li>
       <li>لكل صنف ناقص اضغط «نسخ الوصف» والصقه، فتخرج صورة واحدة بالأسلوب نفسه.</li>
-      <li>احفظ الصورة باسم رقمها (مثل <code>07.png</code>)، أو أرسلها لـClaude كما هي ليتعرّف عليها.</li>
+      <li>أرسل الصورة لـClaude في المحادثة، والصق معها «نسخ الاسم لـClaude» (مثل <code>#02 liver</code>).</li>
       <li>Claude يقصّها ويضغطها ويربطها بكل المنيوهات تلقائيًا.</li>
     </ol>
     <div class="tools">
@@ -94,6 +94,7 @@ function render() {
         ${it.verify ? '<div class="warn">⚠️ تأكد من الوصف قبل التوليد</div>' : ''}
         <button data-c="${it.n}">نسخ الوصف</button>
         <button class="alt" data-full="${it.n}">نسخ الأمر كاملًا</button>
+        <button class="ok" data-tag="${it.n}">نسخ الاسم لـClaude</button>
       </div>
     </div>`).join('') : '<p>لا شيء هنا.</p>';
 }
@@ -103,6 +104,7 @@ document.addEventListener('click', e => {
   if (b.dataset.f) { filter = b.dataset.f; document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b)); render(); }
   else if (b.dataset.c) copy(line(it(b.dataset.c)), 'نُسخ الوصف — الصقه في المحادثة');
   else if (b.dataset.full) copy(cat.style + '\n\nMenu item: ' + line(it(b.dataset.full)), 'نُسخ الأمر كاملًا');
+  else if (b.dataset.tag) { const i = it(b.dataset.tag); copy(`صورة المكتبة: #${pad(i.n)} ${i.id} (${i.name})`, 'نُسخ الاسم — أرسله مع الصورة'); }
   else if (b.id === 'style') copy(cat.style, 'نُسخت رسالة الأسلوب');
   else if (b.id === 'allMissing') copy(cat.style + '\n\nGenerate one image per item below, in order; after each image wait until I say "next":\n' + cat.items.filter(i => !i.ready).sort((a, b) => a.n - b.n).map(line).join('\n'), 'نُسخت كل الأصناف الناقصة');
 });

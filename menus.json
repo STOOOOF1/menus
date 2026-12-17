@@ -42,5 +42,20 @@
     "added": "2026-12-16",
     "updated": "2026-12-16",
     "visible": true
+  },
+  {
+    "slug": "masoob-aziziyah",
+    "name": "معصوب العزيزية",
+    "type": "restaurant",
+    "city": "العزيزية · شارع ابن ماجة",
+    "location": "https://maps.app.goo.gl/CzS9T8GygULrhAnG7",
+    "logo": "🍌",
+    "logoImage": "",
+    "color": "#7A4A22",
+    "products": 122,
+    "hasPrint": true,
+    "added": "2026-12-17",
+    "updated": "2026-12-17",
+    "visible": true
   }
 ]

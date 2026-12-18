@@ -84,7 +84,7 @@
    "exclude": "",
    "prompt": "Margherita pizza, round, melted mozzarella, tomato sauce, fresh basil, one slice slightly pulled out",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "fastfood"
   },
   {
@@ -96,7 +96,7 @@
    "exclude": "",
    "prompt": "Saudi broasted chicken: crispy golden fried chicken pieces with fries, a garlic sauce cup and a small bun",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "fastfood"
   },
   {
@@ -108,7 +108,7 @@
    "exclude": "",
    "prompt": "Half charcoal-grilled chicken with golden skin on a bed of rice, with grilled tomato and green pepper",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "fastfood"
   },
   {
@@ -120,7 +120,7 @@
    "exclude": "",
    "prompt": "Chicken kabsa: long-grain spiced rice with a roasted chicken quarter on top, raisins and toasted almonds, on a round platter",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "fastfood"
   },
   {
@@ -192,7 +192,7 @@
    "exclude": "",
    "prompt": "Crispy fried chicken burger (zinger) with lettuce and mayo in a sesame bun",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "fastfood"
   },
   {
@@ -204,7 +204,7 @@
    "exclude": "",
    "prompt": "Beef burger with melted cheddar, lettuce, tomato and onion in a soft toasted bun",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "fastfood"
   },
   {
@@ -216,7 +216,7 @@
    "exclude": "",
    "prompt": "Crispy breaded chicken strips (tenders) with a small cup of dipping sauce",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "fastfood"
   },
   {
@@ -384,7 +384,7 @@
    "exclude": "",
    "prompt": "Small cup of warm melted cheddar cheese sauce",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "fastfood"
   },
   {
@@ -444,7 +444,7 @@
    "exclude": "",
    "prompt": "Golden crispy french fries in a small paper boat",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "fastfood"
   },
   {

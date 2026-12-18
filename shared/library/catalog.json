@@ -576,7 +576,7 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of deep magenta beetroot juice",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "juices"
   },
   {
@@ -588,7 +588,7 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of mixed berry juice with a few berries on top",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "juices"
   },
   {
@@ -600,7 +600,7 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of pale orange cantaloupe melon juice",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "juices"
   },
   {
@@ -612,7 +612,7 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of fresh watermelon juice with a small watermelon wedge",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "juices"
   },
   {
@@ -624,7 +624,7 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of fresh red grape juice with a small grape bunch",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "juices"
   },
   {
@@ -636,7 +636,7 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of pink guava juice with a guava half",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "juices"
   },
   {
@@ -648,7 +648,7 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of fresh carrot juice",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "juices"
   },
   {
@@ -660,7 +660,7 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of fresh apple juice with an apple slice",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "juices"
   },
   {

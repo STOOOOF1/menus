@@ -68,6 +68,9 @@ def ingest(folder, sheet=None):
         im = Image.open(os.path.join(folder, f)).convert('RGB')
         w, h = im.size; s = min(w, h)
         im = im.crop(((w - s) // 2, (h - s) // 2, (w - s) // 2 + s, (h - s) // 2 + s))
+        # إزالة رمز الكتالوج الصغير أسفل اليمين: قص 10% من الأسفل و5% من كل جانب (يبقى مربعًا)
+        s2 = im.size[0]; m = round(s2 * 0.05)
+        im = im.crop((m, 0, s2 - m, s2 - 2 * m))
         im = im.resize((cat['size'], cat['size']), Image.LANCZOS)
         im.save(os.path.join(LIB, it['id'] + '.webp'), 'WEBP', quality=82, method=6)
         it['ready'] = True

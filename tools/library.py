@@ -118,7 +118,7 @@ def contact_sheet(items, out, cell=220, cols=6):
 
 def _lines(profile, n, total):
     """حدود الخانات: خطوط رفيعة (إطارات) إن وُجدت، وإلا شبكة متساوية من فراغات الخلفية."""
-    idx = [i for i, v in enumerate(profile) if v > 0.75]  # الإطار يمتد على أغلب الصورة، والطعام لا
+    idx = [i for i, v in enumerate(profile) if v > 0.4]
     runs, cur = [], []
     for i in idx:
         if cur and i != cur[-1] + 1:
@@ -139,10 +139,17 @@ def split(img, out, grid, codes):
         sys.exit(f'عدد الرموز {len(codes)} لا يساوي عدد الخانات {cols * rows}')
     im = Image.open(img).convert('RGB')
     g = np.asarray(im.convert('L')).astype(int)
-    bg = np.median(g[:8, :])  # لون الخلفية من الحافة العليا
-    dark = np.abs(g - bg) > 25
-    xs = _lines(dark.mean(0), cols, im.size[0])
-    ys = _lines(dark.mean(1), rows, im.size[1])
+    # الإطار خط رفيع أغمق من جاريه على بعد 4 بكسل من الجهتين؛ الطعام لا يعطي هذا النمط على طول الخانة
+    def thin(a, axis):
+        a = np.moveaxis(a, axis, 1)
+        c = a[:, 4:-4]
+        hit = (c < a[:, :-8] - 6) & (c < a[:, 8:] - 6)
+        return hit, lambda s: np.pad(s, (4, 4))
+    hx, px = thin(g, 1)   # لكل عمود
+    hy, py = thin(g, 0)   # لكل صف
+    ys = _lines(py(hy.mean(0)), rows, im.size[1])
+    xs = _lines(px(hx[ys[0][0]:ys[-1][1]].mean(0)), cols, im.size[0])
+    ys = _lines(py(hy[xs[0][0]:xs[-1][1]].mean(0)), rows, im.size[1])
     os.makedirs(out, exist_ok=True)
     for r in range(rows):
         for c in range(cols):

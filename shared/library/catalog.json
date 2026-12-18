@@ -60,7 +60,7 @@
    "exclude": "",
    "prompt": "Areeka: southern Saudi dish of whole-wheat bread kneaded with dates, shaped into a smooth dome in a wooden bowl, with a well in the center filled with ghee and honey",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "breakfast"
   },
   {
@@ -72,7 +72,7 @@
    "exclude": "",
    "prompt": "Tamees: large round Afghan-style flatbread, golden and blistered, sprinkled with sesame and black seeds, on a wooden board",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "breakfast"
   },
   {
@@ -336,7 +336,7 @@
    "exclude": "",
    "prompt": "Smooth yellow lentil soup in a bowl with a lemon wedge",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "breakfast"
   },
   {
@@ -372,7 +372,7 @@
    "exclude": "",
    "prompt": "Two sunny-side-up fried eggs in a small round metal pan",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "breakfast"
   },
   {
@@ -420,7 +420,7 @@
    "exclude": "",
    "prompt": "Glass of cold white laban (buttermilk) next to a small bowl of thick plain yogurt",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "breakfast"
   },
   {

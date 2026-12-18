@@ -12,7 +12,8 @@
    "exclude": "",
    "prompt": "Masoob: Saudi dish of finely mashed whole-wheat flatbread mixed with ripe banana, served in a shallow round bowl, topped with a swirl of thick cream (qishta) and drizzled with golden honey",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "breakfast"
   },
   {
    "n": 40,
@@ -23,7 +24,8 @@
    "exclude": "",
    "prompt": "Sweet mutabbaq: crispy golden pan-fried folded square pastry cut into four squares, filled with sliced banana and cream, drizzled with chocolate sauce",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "breakfast"
   },
   {
    "n": 41,
@@ -34,7 +36,8 @@
    "exclude": "",
    "prompt": "Savory mutabbaq: crispy golden pan-fried square folded pastry stuffed with egg, chopped leek and green onion, cut into four squares showing the filling, small lemon wedge",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "breakfast"
   },
   {
    "n": 42,
@@ -45,7 +48,8 @@
    "exclude": "",
    "prompt": "Hijazi date fatta: torn pieces of crispy flatbread mixed with soft dates, melted ghee and honey, piled in a round bowl",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "breakfast"
   },
   {
    "n": 43,
@@ -56,7 +60,8 @@
    "exclude": "",
    "prompt": "Areeka: southern Saudi dish of whole-wheat bread kneaded with dates, shaped into a smooth dome in a wooden bowl, with a well in the center filled with ghee and honey",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "breakfast"
   },
   {
    "n": 44,
@@ -67,7 +72,8 @@
    "exclude": "",
    "prompt": "Tamees: large round Afghan-style flatbread, golden and blistered, sprinkled with sesame and black seeds, on a wooden board",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "breakfast"
   },
   {
    "n": 54,
@@ -78,7 +84,8 @@
    "exclude": "",
    "prompt": "Margherita pizza, round, melted mozzarella, tomato sauce, fresh basil, one slice slightly pulled out",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "fastfood"
   },
   {
    "n": 55,
@@ -89,7 +96,8 @@
    "exclude": "",
    "prompt": "Saudi broasted chicken: crispy golden fried chicken pieces with fries, a garlic sauce cup and a small bun",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "fastfood"
   },
   {
    "n": 56,
@@ -100,7 +108,8 @@
    "exclude": "",
    "prompt": "Half charcoal-grilled chicken with golden skin on a bed of rice, with grilled tomato and green pepper",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "fastfood"
   },
   {
    "n": 57,
@@ -111,7 +120,8 @@
    "exclude": "",
    "prompt": "Chicken kabsa: long-grain spiced rice with a roasted chicken quarter on top, raisins and toasted almonds, on a round platter",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "fastfood"
   },
   {
    "n": 58,
@@ -122,7 +132,8 @@
    "exclude": "",
    "prompt": "Kunafa: square piece of golden shredded-pastry kunafa with stretchy melted cheese, sprinkled with crushed pistachio",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "cafe"
   },
   {
    "n": 59,
@@ -133,7 +144,8 @@
    "exclude": "",
    "prompt": "Flaky golden butter croissant on a small plate",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "cafe"
   },
   {
    "n": 60,
@@ -144,7 +156,8 @@
    "exclude": "صوص",
    "prompt": "Slice of creamy cheesecake with a berry topping on a small plate",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "cafe"
   },
   {
    "n": 61,
@@ -155,7 +168,8 @@
    "exclude": "",
    "prompt": "Stack of three fluffy pancakes with butter and maple syrup",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "cafe"
   },
   {
    "n": 16,
@@ -166,7 +180,8 @@
    "exclude": "",
    "prompt": "Chicken shawarma sandwich: thin bread wrap cut in half showing chicken, pickles and garlic sauce, with a few fries",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "sandwiches"
   },
   {
    "n": 17,
@@ -177,7 +192,8 @@
    "exclude": "",
    "prompt": "Crispy fried chicken burger (zinger) with lettuce and mayo in a sesame bun",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "fastfood"
   },
   {
    "n": 1,
@@ -188,7 +204,8 @@
    "exclude": "",
    "prompt": "Beef burger with melted cheddar, lettuce, tomato and onion in a soft toasted bun",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "fastfood"
   },
   {
    "n": 18,
@@ -199,7 +216,8 @@
    "exclude": "",
    "prompt": "Crispy breaded chicken strips (tenders) with a small cup of dipping sauce",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "fastfood"
   },
   {
    "n": 2,
@@ -210,7 +228,8 @@
    "exclude": "",
    "prompt": "Saudi-style liver: diced lamb liver sautéed with onions and green peppers in a small round metal pan, with a piece of samoli bread on the side",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "sandwiches"
   },
   {
    "n": 45,
@@ -221,7 +240,8 @@
    "exclude": "",
    "prompt": "Muqalqal: small diced lamb meat stir-fried with onion, tomato and green pepper in a small metal pan",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "sandwiches"
   },
   {
    "n": 3,
@@ -232,7 +252,8 @@
    "exclude": "",
    "prompt": "Tuna sautéed with onion, tomato and green pepper in a small round metal pan, with a piece of samoli bread on the side",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "sandwiches"
   },
   {
    "n": 4,
@@ -243,7 +264,8 @@
    "exclude": "",
    "prompt": "Saudi-style shakshuka: eggs scrambled with tomato and onion in a small round metal pan, with samoli bread on the side",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "breakfast"
   },
   {
    "n": 5,
@@ -254,7 +276,8 @@
    "exclude": "",
    "prompt": "Lahsa: soft scrambled eggs with melted cheese and tomato in a small round metal pan, with bread on the side",
    "verify": true,
-   "ready": false
+   "ready": false,
+   "group": "breakfast"
   },
   {
    "n": 19,
@@ -265,7 +288,8 @@
    "exclude": "",
    "prompt": "Malees sandwich: soft samoli bread roll filled with a mixed egg and cheese filling, cut in half",
    "verify": true,
-   "ready": false
+   "ready": false,
+   "group": "sandwiches"
   },
   {
    "n": 20,
@@ -276,7 +300,8 @@
    "exclude": "",
    "prompt": "Foul medames: mashed fava beans in a small bowl topped with olive oil, cumin and chopped tomato, with a piece of tamees bread",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "breakfast"
   },
   {
    "n": 21,
@@ -287,7 +312,8 @@
    "exclude": "",
    "prompt": "Red kidney beans stewed in tomato sauce in a small bowl",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "breakfast"
   },
   {
    "n": 22,
@@ -298,7 +324,8 @@
    "exclude": "",
    "prompt": "Green peas stewed in tomato sauce in a small bowl",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "breakfast"
   },
   {
    "n": 46,
@@ -309,7 +336,8 @@
    "exclude": "",
    "prompt": "Smooth yellow lentil soup in a bowl with a lemon wedge",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "breakfast"
   },
   {
    "n": 23,
@@ -320,7 +348,8 @@
    "exclude": "",
    "prompt": "Crispy falafel balls, one broken open showing green inside, with tahini sauce and a piece of bread",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "sandwiches"
   },
   {
    "n": 6,
@@ -331,7 +360,8 @@
    "exclude": "",
    "prompt": "Two boiled eggs, one peeled and halved, on a small plate with a pinch of salt and cumin",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "breakfast"
   },
   {
    "n": 47,
@@ -342,7 +372,8 @@
    "exclude": "",
    "prompt": "Two sunny-side-up fried eggs in a small round metal pan",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "breakfast"
   },
   {
    "n": 24,
@@ -353,7 +384,8 @@
    "exclude": "",
    "prompt": "Small cup of warm melted cheddar cheese sauce",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "fastfood"
   },
   {
    "n": 48,
@@ -364,7 +396,8 @@
    "exclude": "",
    "prompt": "Small cup of white Lebanese garlic sauce (toum)",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "sandwiches"
   },
   {
    "n": 49,
@@ -375,7 +408,8 @@
    "exclude": "",
    "prompt": "Saudi sandwich-shop chicken: shredded chicken sautéed with onion and green pepper in a small round metal pan, with samoli bread on the side",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "sandwiches"
   },
   {
    "n": 50,
@@ -386,7 +420,8 @@
    "exclude": "",
    "prompt": "Glass of cold white laban (buttermilk) next to a small bowl of thick plain yogurt",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "breakfast"
   },
   {
    "n": 7,
@@ -397,7 +432,8 @@
    "exclude": "",
    "prompt": "Soft samoli bread sandwich filled with white cream cheese, cut in half",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "sandwiches"
   },
   {
    "n": 8,
@@ -408,7 +444,8 @@
    "exclude": "",
    "prompt": "Golden crispy french fries in a small paper boat",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "fastfood"
   },
   {
    "n": 9,
@@ -419,7 +456,8 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of creamy banana milk smoothie with a banana slice on the rim",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "juices"
   },
   {
    "n": 25,
@@ -430,7 +468,8 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of thick fresh mango juice with a mango slice",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "juices"
   },
   {
    "n": 26,
@@ -441,7 +480,8 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of thick green avocado smoothie topped with honey and crushed nuts",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "juices"
   },
   {
    "n": 27,
@@ -452,7 +492,8 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of fresh strawberry juice with a strawberry on the rim",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "juices"
   },
   {
    "n": 28,
@@ -463,7 +504,8 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of layered Saudi fruit cocktail juice (avocado, mango, strawberry layers) topped with fruit pieces",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "juices"
   },
   {
    "n": 29,
@@ -474,7 +516,8 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of fresh orange juice with an orange slice",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "juices"
   },
   {
    "n": 30,
@@ -485,7 +528,8 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of fresh lemon-mint juice, light green, with ice and a mint sprig",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "juices"
   },
   {
    "n": 31,
@@ -496,7 +540,8 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of fresh kiwi juice with a kiwi slice",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "juices"
   },
   {
    "n": 32,
@@ -507,7 +552,8 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of fresh pineapple juice with a pineapple wedge",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "juices"
   },
   {
    "n": 33,
@@ -518,7 +564,8 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of deep red fresh pomegranate juice with pomegranate seeds beside",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "juices"
   },
   {
    "n": 34,
@@ -529,7 +576,8 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of deep magenta beetroot juice",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "juices"
   },
   {
    "n": 35,
@@ -540,7 +588,8 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of mixed berry juice with a few berries on top",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "juices"
   },
   {
    "n": 36,
@@ -551,7 +600,8 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of pale orange cantaloupe melon juice",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "juices"
   },
   {
    "n": 37,
@@ -562,7 +612,8 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of fresh watermelon juice with a small watermelon wedge",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "juices"
   },
   {
    "n": 38,
@@ -573,7 +624,8 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of fresh red grape juice with a small grape bunch",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "juices"
   },
   {
    "n": 51,
@@ -584,7 +636,8 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of pink guava juice with a guava half",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "juices"
   },
   {
    "n": 52,
@@ -595,7 +648,8 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of fresh carrot juice",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "juices"
   },
   {
    "n": 53,
@@ -606,7 +660,128 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of fresh apple juice with an apple slice",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "juices"
+  },
+  {
+   "n": 64,
+   "id": "espresso",
+   "name": "إسبريسو",
+   "tier": 4,
+   "match": "اسبريسو|اكسبريسو",
+   "exclude": "",
+   "prompt": "Single espresso shot with golden crema in a small white demitasse cup on a saucer",
+   "verify": false,
+   "ready": false,
+   "group": "cafe"
+  },
+  {
+   "n": 65,
+   "id": "spanish-latte",
+   "name": "سبانش لاتيه",
+   "tier": 4,
+   "match": "سبانش",
+   "exclude": "",
+   "prompt": "Iced Spanish latte in a clear glass showing layers: condensed milk at the bottom, milk, and espresso on top, with ice",
+   "verify": false,
+   "ready": false,
+   "group": "cafe"
+  },
+  {
+   "n": 66,
+   "id": "v60",
+   "name": "V60 قهوة مقطرة",
+   "tier": 4,
+   "match": "V60|في ستين|مقطره|دريب",
+   "exclude": "",
+   "prompt": "Pour-over coffee: a white V60 dripper with paper filter sitting on a clear glass server half-filled with filter coffee",
+   "verify": false,
+   "ready": false,
+   "group": "cafe"
+  },
+  {
+   "n": 67,
+   "id": "cold-brew",
+   "name": "كولد برو",
+   "tier": 4,
+   "match": "كولد برو",
+   "exclude": "",
+   "prompt": "Cold brew coffee, dark and clear, in a tall glass with large ice cubes",
+   "verify": false,
+   "ready": false,
+   "group": "cafe"
+  },
+  {
+   "n": 68,
+   "id": "iced-tea",
+   "name": "آيس تي",
+   "tier": 4,
+   "match": "ايس تي|شاي مثلج",
+   "exclude": "",
+   "prompt": "Peach iced tea in a tall glass with ice and a peach slice",
+   "verify": false,
+   "ready": false,
+   "group": "cafe"
+  },
+  {
+   "n": 69,
+   "id": "hibiscus",
+   "name": "كركديه",
+   "tier": 4,
+   "match": "كركديه",
+   "exclude": "",
+   "prompt": "Deep ruby-red hibiscus (karkadeh) drink in a clear glass with ice",
+   "verify": false,
+   "ready": false,
+   "group": "cafe"
+  },
+  {
+   "n": 70,
+   "id": "hot-chocolate",
+   "name": "هوت شوكلت",
+   "tier": 4,
+   "match": "هوت شوكل|شوكولاته حار|شوكلت حار",
+   "exclude": "",
+   "prompt": "Hot chocolate in a white ceramic mug, light cocoa dusting on the foam",
+   "verify": false,
+   "ready": false,
+   "group": "cafe"
+  },
+  {
+   "n": 71,
+   "id": "iced-chocolate",
+   "name": "آيس شوكلت",
+   "tier": 4,
+   "match": "ايس شوكل|شوكولاته بارد|شوكلت بارد",
+   "exclude": "",
+   "prompt": "Iced chocolate milk drink in a tall clear glass with ice and chocolate drizzle on the inside of the glass",
+   "verify": false,
+   "ready": false,
+   "group": "cafe"
+  },
+  {
+   "n": 72,
+   "id": "matcha",
+   "name": "ماتشا",
+   "tier": 4,
+   "match": "ماتشا",
+   "exclude": "",
+   "prompt": "Iced matcha latte in a tall clear glass, green matcha layered over milk, with ice",
+   "verify": false,
+   "ready": false,
+   "group": "cafe"
+  },
+  {
+   "n": 73,
+   "id": "cookies",
+   "name": "كوكيز",
+   "tier": 4,
+   "match": "كوكيز|كوكي",
+   "exclude": "",
+   "prompt": "Two chocolate chip cookies on a small white plate, one broken in half",
+   "verify": false,
+   "ready": false,
+   "group": "cafe"
   },
   {
    "n": 62,
@@ -617,18 +792,20 @@
    "exclude": "",
    "prompt": "Saudi Arabic coffee: golden dallah coffee pot with a small finjan cup and a few dates on a small plate",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "cafe"
   },
   {
    "n": 63,
    "id": "iced-coffee",
    "name": "قهوة باردة",
    "tier": 4,
-   "match": "(قهوه|لاتيه|امريكانو|موكا|كوفي).*بارد|^ايس (لاتيه|كوفي|موكا)|كولد برو",
+   "match": "(قهوه|لاتيه|امريكانو|موكا|كوفي).*بارد|^ايس (لاتيه|كوفي|موكا)",
    "exclude": "",
    "prompt": "Iced latte in a tall clear glass with ice and milk swirling into coffee",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "cafe"
   },
   {
    "n": 10,
@@ -639,7 +816,8 @@
    "exclude": "",
    "prompt": "Hot latte with latte art in a white ceramic cup on a saucer",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "cafe"
   },
   {
    "n": 11,
@@ -650,7 +828,8 @@
    "exclude": "",
    "prompt": "Hot ginger milk drink in a clear glass cup with a piece of fresh ginger root beside",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "drinks"
   },
   {
    "n": 12,
@@ -661,7 +840,8 @@
    "exclude": "",
    "prompt": "Karak chai: creamy spiced milk tea in a small clear glass cup",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "drinks"
   },
   {
    "n": 13,
@@ -672,7 +852,8 @@
    "exclude": "",
    "prompt": "Saudi red tea in a small clear tulip glass (istikana) with a fresh mint sprig",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "drinks"
   },
   {
    "n": 14,
@@ -683,7 +864,8 @@
    "exclude": "",
    "prompt": "Two plain unbranded aluminum soda cans (one red, one green) with condensation droplets, no logos, no text",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "drinks"
   },
   {
    "n": 15,
@@ -694,7 +876,16 @@
    "exclude": "",
    "prompt": "Plain unbranded clear plastic water bottle with blank label and condensation droplets, no logos, no text",
    "verify": false,
-   "ready": false
+   "ready": false,
+   "group": "drinks"
   }
- ]
+ ],
+ "groups": {
+  "cafe": "الكوفيهات",
+  "breakfast": "الفطور الشعبي",
+  "sandwiches": "الساندوتشات والصحون",
+  "fastfood": "الوجبات السريعة",
+  "juices": "العصيرات",
+  "drinks": "الشاي والمشروبات"
+ }
 }

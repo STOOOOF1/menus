@@ -20,7 +20,7 @@ main{max-width:900px;margin:auto;padding:14px}
 button{font-family:inherit;font-size:14px;font-weight:700;border:0;border-radius:10px;padding:8px 12px;cursor:pointer;background:#2A2420;color:#fff}
 button.alt{background:#EDE5DA;color:#2A2420}
 button.ok{background:#2E7D4F}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}#packs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs{display:flex;gap:6px;margin:8px 0 12px}
 .tabs button{background:#EDE5DA;color:#2A2420}
 .tabs button.on{background:#2A2420;color:#fff}
@@ -48,14 +48,13 @@ code{background:#EDE5DA;border-radius:6px;padding:0 5px;font-size:13px;direction
   <div class="steps">
     <b>طريقة التوليد</b>
     <ol>
-      <li>اضغط <b>«نسخ قائمة Gemini كاملة»</b> والصقها في محادثة جديدة في Gemini مرة واحدة، فيرد «جاهز».</li>
-      <li>بعدها اكتب <b>التالي</b> فقط، فيولّد الصنف التالي ويكتب فوقه سطر اسمه. اكتب <b>التالي 3</b> لثلاث صور، أو رقمًا مثل <b>07</b> لصنف محدد، أو <b>أعد</b> لإعادة آخر صورة.</li>
-      <li>نزّل الصورة، وأرسلها لـClaude مع السطر الذي فوقها (<code>صورة المكتبة: #02 liver (كبدة)</code>).</li>
-      <li>Claude يفحصها ويضيفها للمكتبة ويربطها بكل المنيوهات.</li>
+      <li>اختر <b>حزمة</b> (الكوفيهات مثلًا) وانسخها، ثم الصقها في <b>محادثة Gemini جديدة</b>، فيرد «جاهز». لكل حزمة محادثة جديدة، فالقائمة القصيرة تقلّل أخطاءه.</li>
+      <li>اكتب <b>التالي</b> لكل صورة، أو رقمًا مثل <b>64</b> لصنف محدد، أو <b>أعد</b> إن أخطأ.</li>
+      <li>نزّل كل صورة صحيحة فور ظهورها، فأسماء الملفات تحفظ ترتيبها.</li>
+      <li>أرسل الدفعة كلها لـClaude مرة واحدة، وهو يطابقها ويفحصها ويربطها بالمنيوهات.</li>
     </ol>
     <div class="tools">
-      <button id="style">نسخ رسالة الأسلوب</button>
-      <button class="ok" id="allMissing">نسخ قائمة Gemini كاملة (مرة واحدة)</button>
+            <span id="packs"></span>
     </div>
   </div>
   <div class="tabs">
@@ -79,24 +78,28 @@ async function copy(t, msg) {
   toast(msg || 'تم النسخ');
 }
 const line = it => `#${pad(it.n)} — ${it.prompt}`;
-const geminiText = () => cat.style + `
+const geminiText = g => {
+  const list = cat.items.filter(i => !i.ready && i.group === g).sort((a, b) => a.n - b.n);
+  return cat.style + `
 
-Below is the full list of menu items. Do NOT generate anything now; reply only with the word: جاهز
-Then follow these commands:
-- "التالي" (or "next"): generate the next item in the list that you have not generated yet.
-- "التالي 3": generate the next 3 items, one image each.
-- A number such as "07": generate that item.
-- "أعد": regenerate the last item.
-Before EACH image write exactly one plain text line, nothing else, in this format:
-صورة المكتبة: #NN id (Arabic name)
-The text line is outside the picture; the picture itself never contains text.
+Below is a short list of ${list.length} menu items (${cat.groups[g]}). Do NOT generate anything now; reply only with the word: جاهز
+Rules for every image:
+- Draw EXACTLY the item described for that number, nothing else and nothing extra. Never mix two items, never invent a different dish.
+- ONE image per reply.
+- Before the image write one plain text line only: صورة المكتبة: #NN id (Arabic name). The picture itself never contains any text.
+Commands:
+- "التالي" (or "next"): the next item in the list that you have not drawn yet, strictly in list order.
+- A number such as "07": that exact item.
+- "أعد": redraw the last item, following its description more closely.
 
 Items:
-` + cat.items.filter(i => !i.ready).sort((a, b) => a.n - b.n).map(i => `#${pad(i.n)} ${i.id} (${i.name}) — ${i.prompt}`).join('\n');
+` + list.map(i => `#${pad(i.n)} ${i.id} (${i.name}) — ${i.prompt}`).join('\n');
+};
 function render() {
   const items = cat.items.slice().sort((a, b) => a.n - b.n);
   const ready = items.filter(i => i.ready).length;
   $('#sum').textContent = `${ready} جاهزة من ${items.length} صنفًا`;
+  $('#packs').innerHTML = Object.entries(cat.groups).map(([g, t]) => { const k = items.filter(i => !i.ready && i.group === g).length; return k ? `<button class="ok" data-pack="${g}">${t} (${k})</button>` : ''; }).join(' ');
   $('#prog').style.width = (ready / items.length * 100) + '%';
   const shown = items.filter(i => filter === 'all' || (filter === 'ready') === i.ready);
   $('#grid').innerHTML = shown.length ? shown.map(it => `
@@ -119,8 +122,7 @@ document.addEventListener('click', e => {
   else if (b.dataset.c) copy(line(it(b.dataset.c)), 'نُسخ الوصف — الصقه في المحادثة');
   else if (b.dataset.full) copy(cat.style + '\n\nMenu item: ' + line(it(b.dataset.full)), 'نُسخ الأمر كاملًا');
   else if (b.dataset.tag) { const i = it(b.dataset.tag); copy(`صورة المكتبة: #${pad(i.n)} ${i.id} (${i.name})`, 'نُسخ الاسم — أرسله مع الصورة'); }
-  else if (b.id === 'style') copy(cat.style, 'نُسخت رسالة الأسلوب');
-  else if (b.id === 'allMissing') copy(geminiText(), 'نُسخت قائمة Gemini — الصقها مرة واحدة');
+  else if (b.dataset.pack) copy(geminiText(b.dataset.pack), 'نُسخت حزمة ' + cat.groups[b.dataset.pack] + ' — الصقها في محادثة Gemini جديدة');
 });
 fetch('catalog.json', {cache: 'no-store'}).then(r => r.json()).then(c => { cat = c; render(); });
 </script>

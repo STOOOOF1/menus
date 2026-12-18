@@ -828,7 +828,7 @@
    "exclude": "",
    "prompt": "Hot ginger milk drink in a clear glass cup with a piece of fresh ginger root beside",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "drinks"
   },
   {
@@ -840,7 +840,7 @@
    "exclude": "",
    "prompt": "Karak chai: creamy spiced milk tea in a small clear glass cup",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "drinks"
   },
   {
@@ -852,7 +852,7 @@
    "exclude": "",
    "prompt": "Saudi red tea in a small clear tulip glass (istikana) with a fresh mint sprig",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "drinks"
   },
   {
@@ -864,7 +864,7 @@
    "exclude": "",
    "prompt": "Two plain unbranded aluminum soda cans (one red, one green) with condensation droplets, no logos, no text",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "drinks"
   },
   {
@@ -876,7 +876,7 @@
    "exclude": "",
    "prompt": "Plain unbranded clear plastic water bottle with blank label and condensation droplets, no logos, no text",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "drinks"
   }
  ],

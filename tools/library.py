@@ -126,6 +126,8 @@ def _lines(profile, n, total):
         cur.append(i)
     if cur: runs.append(cur)
     thin = [(r[0], r[-1]) for r in runs if len(r) <= 5]
+    if len(thin) > 2 * n:  # حواف داخل الطعام قد تشبه الخط: نأخذ أقوى الخطوط فقط
+        thin = sorted(sorted(thin, key=lambda r: -max(profile[r[0]:r[1] + 1]))[:2 * n])
     if len(thin) == 2 * n:
         return [(thin[2 * k][1] + 1, thin[2 * k + 1][0]) for k in range(n)]
     return [(round(k * total / n), round((k + 1) * total / n)) for k in range(n)]

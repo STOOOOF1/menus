@@ -8,6 +8,9 @@
                                       يربط منتجات المنيوهات البسيطة التي بلا صورة بصورة المكتبة المطابقة
                                       (--force يستبدل صور المكتبة القديمة فقط، ولا يلمس صور المحل أبدًا)
   export <menu.json> <images_dir>     للمنيو المركّبة: ينسخ الصور المطابقة إلى images/lib-<id>.webp ويربطها
+  split <grid.jpg> <out_dir> --grid 5x2 --codes 10,58,59,...
+                                      يقطّع صورة شبكة (عدة أصناف) إلى صور منفصلة باسم رموزها، ثم: ingest <out_dir>
+                                      الرموز بترتيب القراءة: الصف الأول من اليسار لليمين، ثم الذي يليه
   match <اسم الصنف>                    يجرب المطابقة لاسم واحد
   stats                               التغطية في كل المنيوهات + الأصناف المتكررة التي ليست في المكتبة بعد
 
@@ -68,10 +71,28 @@ def ingest(folder, sheet=None):
         im = Image.open(os.path.join(folder, f)).convert('RGB')
         w, h = im.size; s = min(w, h)
         im = im.crop(((w - s) // 2, (h - s) // 2, (w - s) // 2 + s, (h - s) // 2 + s))
-        # إزالة رمز الكتالوج الصغير أسفل اليمين: قص 10% من الأسفل و5% من كل جانب (يبقى مربعًا)
-        s2 = im.size[0]; m = round(s2 * 0.05)
-        im = im.crop((m, 0, s2 - m, s2 - 2 * m))
-        im = im.resize((cat['size'], cat['size']), Image.LANCZOS)
+        # إخفاء رمز الكتالوج (#NN) في الزاوية اليمنى السفلى: نرمّم بكسلات النص وحدها (inpaint) فلا يظهر أثر ولا يُقص الطبق
+        import numpy as np, cv2
+        a = np.asarray(im).copy(); n = a.shape[0]
+        y0, x0 = int(n * 0.86), int(n * 0.78)
+        g = cv2.cvtColor(a, cv2.COLOR_RGB2GRAY).astype(int)
+        corner = g[y0:, x0:]
+        mask = np.zeros(g.shape, np.uint8)
+        mask[y0:, x0:] = (np.abs(corner - np.median(corner)) > 12).astype(np.uint8) * 255
+        # نُبقي الأشكال الصغيرة بحجم الحروف فقط، ونستثني ما يلامس حدّ الزاوية العلوي أو الأيسر (طرف طبق أو ظله)
+        cnt, lab, st, _ = cv2.connectedComponentsWithStats(cv2.dilate(mask, np.ones((3, 9), np.uint8)))
+        keep = np.zeros_like(mask)
+        for k in range(1, cnt):
+            x, y, w, h, _ = st[k]
+            if h < n * 0.07 and w < n * 0.2 and y > y0 and x > x0:
+                keep[(lab == k) & (mask > 0)] = 255
+        mask = keep
+        if mask.any():
+            mask = cv2.dilate(mask, np.ones((5, 5), np.uint8))
+            a = cv2.inpaint(a, mask, 5, cv2.INPAINT_TELEA)
+        im = Image.fromarray(a)
+        size = min(cat['size'], im.size[0])  # لا تكبير صناعي
+        im = im.resize((size, size), Image.LANCZOS)
         im.save(os.path.join(LIB, it['id'] + '.webp'), 'WEBP', quality=82, method=6)
         it['ready'] = True
         done.append(it)
@@ -93,6 +114,44 @@ def contact_sheet(items, out, cell=220, cols=6):
         x, y = (k % cols) * cell, (k // cols) * (cell + 24)
         sh.paste(im, (x, y)); d.text((x + 6, y + cell + 4), f"#{it['n']} {it['id']}", fill='black')
     sh.save(out); print('لوحة الفحص:', out)
+
+
+def _lines(profile, n, total):
+    """حدود الخانات: خطوط رفيعة (إطارات) إن وُجدت، وإلا شبكة متساوية من فراغات الخلفية."""
+    idx = [i for i, v in enumerate(profile) if v > 0.75]  # الإطار يمتد على أغلب الصورة، والطعام لا
+    runs, cur = [], []
+    for i in idx:
+        if cur and i != cur[-1] + 1:
+            runs.append(cur); cur = []
+        cur.append(i)
+    if cur: runs.append(cur)
+    thin = [(r[0], r[-1]) for r in runs if len(r) <= 5]
+    if len(thin) == 2 * n:
+        return [(thin[2 * k][1] + 1, thin[2 * k + 1][0]) for k in range(n)]
+    return [(round(k * total / n), round((k + 1) * total / n)) for k in range(n)]
+
+
+def split(img, out, grid, codes):
+    from PIL import Image
+    import numpy as np
+    cols, rows = map(int, grid.lower().split('x'))
+    if len(codes) != cols * rows:
+        sys.exit(f'عدد الرموز {len(codes)} لا يساوي عدد الخانات {cols * rows}')
+    im = Image.open(img).convert('RGB')
+    g = np.asarray(im.convert('L')).astype(int)
+    bg = np.median(g[:8, :])  # لون الخلفية من الحافة العليا
+    dark = np.abs(g - bg) > 25
+    xs = _lines(dark.mean(0), cols, im.size[0])
+    ys = _lines(dark.mean(1), rows, im.size[1])
+    os.makedirs(out, exist_ok=True)
+    for r in range(rows):
+        for c in range(cols):
+            (x0, x1), (y0, y1) = xs[c], ys[r]
+            pad = round(min(x1 - x0, y1 - y0) * 0.015)  # تجاوز الإطار
+            cell = im.crop((x0 + pad, y0 + pad, x1 - pad, y1 - pad))
+            code = codes[r * cols + c]
+            cell.save(os.path.join(out, f'{int(code):02d}.png'))
+            print(f'#{int(code):02d}: {cell.size[0]}×{cell.size[1]}')
 
 
 def stores(args):
@@ -168,6 +227,8 @@ if __name__ == '__main__':
     if c == 'ingest': ingest(a[1], a[a.index('--sheet') + 1] if '--sheet' in a else None)
     elif c == 'apply': apply(a[1:])
     elif c == 'export': export(a[1], a[2])
+    elif c == 'split':
+        split(a[1], a[2], a[a.index('--grid') + 1], a[a.index('--codes') + 1].split(','))
     elif c == 'match':
         it = match(load(), ' '.join(a[1:])); print(f"#{it['n']} {it['id']} {it['name']}" if it else 'لا مطابقة')
     elif c == 'stats': stats()

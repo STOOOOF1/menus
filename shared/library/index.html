@@ -20,7 +20,7 @@ main{max-width:900px;margin:auto;padding:14px}
 button{font-family:inherit;font-size:14px;font-weight:700;border:0;border-radius:10px;padding:8px 12px;cursor:pointer;background:#2A2420;color:#fff}
 button.alt{background:#EDE5DA;color:#2A2420}
 button.ok{background:#2E7D4F}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}#packs{display:flex;gap:8px;flex-wrap:wrap}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}#packs{display:flex;gap:8px;flex-wrap:wrap}.pk{display:inline-flex;gap:4px}
 .tabs{display:flex;gap:6px;margin:8px 0 12px}
 .tabs button{background:#EDE5DA;color:#2A2420}
 .tabs button.on{background:#2A2420;color:#fff}
@@ -52,6 +52,7 @@ code{background:#EDE5DA;border-radius:6px;padding:0 5px;font-size:13px;direction
       <li>اكتب <b>التالي</b> لكل صورة، أو رقمًا مثل <b>64</b> لصنف محدد، أو <b>أعد</b> إن أخطأ.</li>
       <li>نزّل كل صورة صحيحة فور ظهورها، فأسماء الملفات تحفظ ترتيبها.</li>
       <li>أرسل الدفعة كلها لـClaude مرة واحدة، وهو يطابقها ويفحصها ويربطها بالمنيوهات.</li>
+      <li><b>أسرع:</b> زر «شبكة 10» يعطيك برومتًا واحدًا يرسم 10 أصناف في صورة واحدة بأكوادها، وClaude يقطّعها. أرسل صورة الشبكة <b>كملف</b> لا كصورة، حتى لا تُضغط.</li>
     </ol>
     <div class="tools">
             <span id="packs"></span>
@@ -78,6 +79,17 @@ async function copy(t, msg) {
   toast(msg || 'تم النسخ');
 }
 const line = it => `#${pad(it.n)} — ${it.prompt}`;
+const gridText = g => {
+  const list = cat.items.filter(i => !i.ready && i.group === g).sort((a, b) => a.n - b.n).slice(0, 10);
+  const cols = Math.min(5, list.length), rows = Math.ceil(list.length / cols);
+  const row = r => list.slice(r * cols, r * cols + cols).map(i => `#${pad(i.n)} — ${i.prompt}`).join('\n');
+  return `Create ONE ultra-high-resolution image (4K if available), aspect ratio ${rows === 1 ? '21:9' : cols === 5 ? '21:9' : '16:9'}, laid out as a precise grid of ${cols} columns × ${rows} rows = ${cols * rows} equal square cells, each cell outlined by a thin light-grey frame and separated by even gaps of the same plain background. Each cell contains exactly one menu item, photographed as a photorealistic professional food photo.
+
+Same style in every cell: 45-degree three-quarter angle; the item centered in its cell and fully visible with generous empty margin around it, never touching or crossing into a neighbouring cell; plain seamless warm off-white background (#F3EEE6) everywhere; soft natural daylight from the left, gentle soft shadow; sharp focus; appetizing, realistic portion as served in a casual Saudi restaurant or café; simple white ceramic tableware unless another vessel is described.
+
+Catalogue code: in the bottom-right corner of EACH cell write ONLY that cell's code (e.g. #64), very small (about 2% of the image height), thin light warm-grey sans-serif (#B5ABA0), on the empty background, never on the food. No other text, letters, logos, brand names, watermarks, hands or people anywhere. Draw EXACTLY the described item in its cell — no extra items, never repeat or swap items.
+` + Array.from({length: rows}, (_, r) => `\nRow ${r + 1}, left to right:\n` + row(r)).join('\n');
+};
 const geminiText = g => {
   const list = cat.items.filter(i => !i.ready && i.group === g).sort((a, b) => a.n - b.n);
   return cat.style + `
@@ -100,7 +112,7 @@ function render() {
   const items = cat.items.slice().sort((a, b) => a.n - b.n);
   const ready = items.filter(i => i.ready).length;
   $('#sum').textContent = `${ready} جاهزة من ${items.length} صنفًا`;
-  $('#packs').innerHTML = Object.entries(cat.groups).map(([g, t]) => { const k = items.filter(i => !i.ready && i.group === g).length; return k ? `<button class="ok" data-pack="${g}">${t} (${k})</button>` : ''; }).join(' ');
+  $('#packs').innerHTML = Object.entries(cat.groups).map(([g, t]) => { const k = items.filter(i => !i.ready && i.group === g).length; return k ? `<span class="pk"><button class="ok" data-pack="${g}">${t} (${k})</button><button class="alt" data-grid="${g}">شبكة ${Math.min(10, k)}</button></span>` : ''; }).join(' ');
   $('#prog').style.width = (ready / items.length * 100) + '%';
   const shown = items.filter(i => filter === 'all' || (filter === 'ready') === i.ready);
   $('#grid').innerHTML = shown.length ? shown.map(it => `
@@ -123,6 +135,7 @@ document.addEventListener('click', e => {
   else if (b.dataset.c) copy(line(it(b.dataset.c)), 'نُسخ الوصف — الصقه في المحادثة');
   else if (b.dataset.full) copy(cat.style + '\n\nMenu item: ' + line(it(b.dataset.full)), 'نُسخ الأمر كاملًا');
   else if (b.dataset.tag) { const i = it(b.dataset.tag); copy(`صورة المكتبة: #${pad(i.n)} ${i.id} (${i.name})`, 'نُسخ الاسم — أرسله مع الصورة'); }
+  else if (b.dataset.grid) copy(gridText(b.dataset.grid), 'نُسخ برومت الشبكة — صورة واحدة بعدة أصناف');
   else if (b.dataset.pack) copy(geminiText(b.dataset.pack), 'نُسخت حزمة ' + cat.groups[b.dataset.pack] + ' — الصقها في محادثة Gemini جديدة');
 });
 fetch('catalog.json', {cache: 'no-store'}).then(r => r.json()).then(c => { cat = c; render(); });

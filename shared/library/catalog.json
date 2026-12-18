@@ -132,7 +132,7 @@
    "exclude": "",
    "prompt": "Kunafa: square piece of golden shredded-pastry kunafa with stretchy melted cheese, sprinkled with crushed pistachio",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "cafe"
   },
   {
@@ -144,7 +144,7 @@
    "exclude": "",
    "prompt": "Flaky golden butter croissant on a small plate",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "cafe"
   },
   {
@@ -156,7 +156,7 @@
    "exclude": "صوص",
    "prompt": "Slice of creamy cheesecake with a berry topping on a small plate",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "cafe"
   },
   {
@@ -168,7 +168,7 @@
    "exclude": "",
    "prompt": "Stack of three fluffy pancakes with butter and maple syrup",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "cafe"
   },
   {
@@ -672,7 +672,7 @@
    "exclude": "",
    "prompt": "Single espresso shot with golden crema in a small white demitasse cup on a saucer",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "cafe"
   },
   {
@@ -684,7 +684,7 @@
    "exclude": "",
    "prompt": "Iced Spanish latte in a clear glass showing layers: condensed milk at the bottom, milk, and espresso on top, with ice",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "cafe"
   },
   {
@@ -696,7 +696,7 @@
    "exclude": "",
    "prompt": "Pour-over coffee: a white V60 dripper with paper filter sitting on a clear glass server half-filled with filter coffee",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "cafe"
   },
   {
@@ -792,7 +792,7 @@
    "exclude": "",
    "prompt": "Saudi Arabic coffee: golden dallah coffee pot with a small finjan cup and a few dates on a small plate",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "cafe"
   },
   {
@@ -804,7 +804,7 @@
    "exclude": "",
    "prompt": "Iced latte in a tall clear glass with ice and milk swirling into coffee",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "cafe"
   },
   {
@@ -816,7 +816,7 @@
    "exclude": "",
    "prompt": "Hot latte with latte art in a white ceramic cup on a saucer",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "cafe"
   },
   {

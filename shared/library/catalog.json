@@ -784,6 +784,18 @@
    "group": "cafe"
   },
   {
+   "n": 74,
+   "id": "filter-coffee",
+   "name": "قهوة اليوم (مقطرة سوداء)",
+   "tier": 4,
+   "match": "قهوه اليوم|مفلتره|فلتر|قهوه سوداء|بلاك كوفي|دريب كوفي",
+   "exclude": "",
+   "prompt": "Black filter coffee (coffee of the day): clear dark-brown black coffee, no milk and no foam, filled to just below the rim of a plain white ceramic cup on a white saucer, a thin wisp of steam",
+   "verify": false,
+   "ready": false,
+   "group": "cafe"
+  },
+  {
    "n": 62,
    "id": "arabic-coffee",
    "name": "قهوة عربية",

@@ -51,7 +51,7 @@
    "desc": "",
    "price": 4.95,
    "emoji": "☕",
-   "image": "../shared/library/iced-coffee.webp",
+   "image": "../shared/library/cold-brew.webp",
    "imageSource": "library",
    "available": true,
    "needsReview": false,

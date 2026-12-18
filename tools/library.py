@@ -6,7 +6,7 @@
                                       قص مربع من الوسط، 800px، WebP، ثم يعلّم الصنف جاهزًا في catalog.json
   apply <slug ...|--all> [--dry] [--force]
                                       يربط منتجات المنيوهات البسيطة التي بلا صورة بصورة المكتبة المطابقة
-                                      (--force يستبدل صور المكتبة القديمة فقط، ولا يلمس صور المحل أبدًا)
+                                      (--force يستبدل أيضًا صور المكتبة القديمة والرسوم المولّدة، ولا يلمس صور المحل menu-crop/user أبدًا)
   export <menu.json> <images_dir>     للمنيو المركّبة: ينسخ الصور المطابقة إلى images/lib-<id>.webp ويربطها
   split <grid.jpg> <out_dir> --grid 5x2 --codes 10,58,59,...
                                       يقطّع صورة شبكة (عدة أصناف) إلى صور منفصلة باسم رموزها، ثم: ingest <out_dir>
@@ -175,7 +175,7 @@ def link(cat, m, prefix, force=False):
     """يربط المنتجات بلا صورة. يعيد (ربط, مطابق_غير_جاهز, غير_مطابق)."""
     linked, waiting, none = [], [], []
     for p in m['products']:
-        own = p.get('image') and p.get('imageSource') != 'library'
+        own = p.get('image') and p.get('imageSource') not in ('library',) + (('generated', 'placeholder') if force else ())
         if own or (p.get('image') and not force) or p.get('noLibrary'):
             continue
         it = match(cat, p['name'])

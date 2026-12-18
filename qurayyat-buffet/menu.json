@@ -117,8 +117,8 @@
     }
    ],
    "emoji": "🍗",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/chicken.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 2
@@ -150,8 +150,8 @@
     }
    ],
    "emoji": "🥪",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/malees.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 3
@@ -183,8 +183,8 @@
     }
    ],
    "emoji": "🍳",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/shakshuka.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 4
@@ -216,8 +216,8 @@
     }
    ],
    "emoji": "🧀",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/cheese-sandwich.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 5
@@ -249,8 +249,8 @@
     }
    ],
    "emoji": "🧀",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/cheese-sandwich.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 6
@@ -282,8 +282,8 @@
     }
    ],
    "emoji": "🥚",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/boiled-eggs.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 7
@@ -315,8 +315,8 @@
     }
    ],
    "emoji": "🥩",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/muqalqal.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 8
@@ -348,8 +348,8 @@
     }
    ],
    "emoji": "🐟",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/tuna.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 9
@@ -381,8 +381,8 @@
     }
    ],
    "emoji": "🍗",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/mashab.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 10
@@ -447,8 +447,8 @@
     }
    ],
    "emoji": "🥪",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/lahsa.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 12
@@ -475,8 +475,8 @@
    "price": 3.5,
    "cal": 544,
    "emoji": "🧆",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/falafel.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 14
@@ -489,8 +489,8 @@
    "price": 4,
    "cal": 616,
    "emoji": "🧆",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/falafel.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 15
@@ -503,8 +503,8 @@
    "price": 5,
    "cal": 665,
    "emoji": "🧆",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/falafel.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 16
@@ -517,8 +517,8 @@
    "price": 5,
    "cal": 457,
    "emoji": "🍔",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/beef-burger.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 17
@@ -545,8 +545,8 @@
    "price": 10,
    "cal": 658,
    "emoji": "🍗",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/zinger.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 19
@@ -559,8 +559,8 @@
    "price": 12,
    "cal": 395,
    "emoji": "🥩",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/liver.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 20
@@ -573,8 +573,8 @@
    "price": 14,
    "cal": 401,
    "emoji": "🥩",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/liver.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 21
@@ -587,8 +587,8 @@
    "price": 12,
    "cal": 201,
    "emoji": "🍗",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/chicken.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 22
@@ -601,8 +601,8 @@
    "price": 14,
    "cal": 221,
    "emoji": "🍗",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/chicken.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 23
@@ -629,8 +629,8 @@
    "price": 10,
    "cal": 270,
    "emoji": "🐟",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/tuna.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 25
@@ -643,8 +643,8 @@
    "price": 8,
    "cal": 345,
    "emoji": "🫘",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/foul.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 26
@@ -657,8 +657,8 @@
    "price": 8,
    "cal": 420,
    "emoji": "🫘",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/foul.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 27
@@ -671,8 +671,8 @@
    "price": 7,
    "cal": 283,
    "emoji": "🫘",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/beans.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 28
@@ -685,8 +685,8 @@
    "price": 8,
    "cal": 321,
    "emoji": "🫘",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/beans.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 29
@@ -699,8 +699,8 @@
    "price": 8,
    "cal": 521,
    "emoji": "🍲",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/lahsa.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 30
@@ -713,8 +713,8 @@
    "price": 9,
    "cal": 604,
    "emoji": "🧀",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/lahsa.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 31
@@ -727,8 +727,8 @@
    "price": 7,
    "cal": 321,
    "emoji": "🍳",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/shakshuka.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 32
@@ -741,8 +741,8 @@
    "price": 9,
    "cal": 265,
    "emoji": "🐟",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/tuna.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 33
@@ -782,8 +782,8 @@
     }
    ],
    "emoji": "🥑",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/avocado.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 35
@@ -809,8 +809,8 @@
     }
    ],
    "emoji": "🥭",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/mango.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 36
@@ -863,8 +863,8 @@
     }
    ],
    "emoji": "🍌",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/banana-milk.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 38
@@ -890,8 +890,8 @@
     }
    ],
    "emoji": "🍋",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/lemon-mint.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 39
@@ -917,8 +917,8 @@
     }
    ],
    "emoji": "🥝",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/kiwi.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 40
@@ -944,8 +944,8 @@
     }
    ],
    "emoji": "🍊",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/orange.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 41
@@ -971,8 +971,8 @@
     }
    ],
    "emoji": "🍍",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/pineapple.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 42
@@ -998,8 +998,8 @@
     }
    ],
    "emoji": "🧃",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/pomegranate.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 43
@@ -1025,8 +1025,8 @@
     }
    ],
    "emoji": "🧃",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/beet.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 44
@@ -1052,8 +1052,8 @@
     }
    ],
    "emoji": "🧃",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/ginger.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 45
@@ -1079,8 +1079,8 @@
     }
    ],
    "emoji": "🍓",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/strawberry.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 46
@@ -1106,8 +1106,8 @@
     }
    ],
    "emoji": "🫐",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/berry.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 47
@@ -1133,8 +1133,8 @@
     }
    ],
    "emoji": "🥕",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/carrot.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 48
@@ -1160,8 +1160,8 @@
     }
    ],
    "emoji": "🍈",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/melon.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 49
@@ -1187,8 +1187,8 @@
     }
    ],
    "emoji": "🍉",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/watermelon.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 50
@@ -1241,8 +1241,8 @@
     }
    ],
    "emoji": "🍇",
-   "image": "",
-   "imageSource": "placeholder",
+   "image": "../shared/library/grape.webp",
+   "imageSource": "library",
    "available": true,
    "needsReview": false,
    "order": 52

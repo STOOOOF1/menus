@@ -456,7 +456,7 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of creamy banana milk smoothie with a banana slice on the rim",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "juices"
   },
   {
@@ -468,7 +468,7 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of thick fresh mango juice with a mango slice",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "juices"
   },
   {
@@ -480,7 +480,7 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of thick green avocado smoothie topped with honey and crushed nuts",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "juices"
   },
   {
@@ -492,7 +492,7 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of fresh strawberry juice with a strawberry on the rim",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "juices"
   },
   {
@@ -504,7 +504,7 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of layered Saudi fruit cocktail juice (avocado, mango, strawberry layers) topped with fruit pieces",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "juices"
   },
   {
@@ -516,7 +516,7 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of fresh orange juice with an orange slice",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "juices"
   },
   {
@@ -528,7 +528,7 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of fresh lemon-mint juice, light green, with ice and a mint sprig",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "juices"
   },
   {
@@ -540,7 +540,7 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of fresh kiwi juice with a kiwi slice",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "juices"
   },
   {
@@ -552,7 +552,7 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of fresh pineapple juice with a pineapple wedge",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "juices"
   },
   {
@@ -564,7 +564,7 @@
    "exclude": "صوص",
    "prompt": "Tall clear glass of deep red fresh pomegranate juice with pomegranate seeds beside",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "juices"
   },
   {

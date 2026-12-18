@@ -10,7 +10,7 @@
   export <menu.json> <images_dir>     للمنيو المركّبة: ينسخ الصور المطابقة إلى images/lib-<id>.webp ويربطها
   split <grid.jpg> <out_dir> --grid 5x2 --codes 10,58,59,...
                                       يقطّع صورة شبكة (عدة أصناف) إلى صور منفصلة باسم رموزها، ثم: ingest <out_dir>
-                                      الرموز بترتيب القراءة: الصف الأول من اليسار لليمين، ثم الذي يليه
+                                      الرموز بترتيب القراءة: الصف الأول من اليسار لليمين، ثم الذي يليه؛ والخانة الفارغة -
   match <اسم الصنف>                    يجرب المطابقة لاسم واحد
   stats                               التغطية في كل المنيوهات + الأصناف المتكررة التي ليست في المكتبة بعد
 
@@ -78,9 +78,9 @@ def ingest(folder, sheet=None):
         g = cv2.cvtColor(a, cv2.COLOR_RGB2GRAY).astype(int)
         corner = g[y0:, x0:]
         mask = np.zeros(g.shape, np.uint8)
-        mask[y0:, x0:] = (np.abs(corner - np.median(corner)) > 12).astype(np.uint8) * 255
+        mask[y0:, x0:] = (np.abs(corner - np.median(corner)) > 35).astype(np.uint8) * 255
         # نُبقي الأشكال الصغيرة بحجم الحروف فقط، ونستثني ما يلامس حدّ الزاوية العلوي أو الأيسر (طرف طبق أو ظله)
-        cnt, lab, st, _ = cv2.connectedComponentsWithStats(cv2.dilate(mask, np.ones((3, 9), np.uint8)))
+        cnt, lab, st, _ = cv2.connectedComponentsWithStats(cv2.dilate(mask, np.ones((3, 7), np.uint8)))
         keep = np.zeros_like(mask)
         for k in range(1, cnt):
             x, y, w, h, _ = st[k]
@@ -150,6 +150,8 @@ def split(img, out, grid, codes):
             pad = round(min(x1 - x0, y1 - y0) * 0.015)  # تجاوز الإطار
             cell = im.crop((x0 + pad, y0 + pad, x1 - pad, y1 - pad))
             code = codes[r * cols + c]
+            if code in ('-', '0', ''):
+                continue  # خانة فارغة
             cell.save(os.path.join(out, f'{int(code):02d}.png'))
             print(f'#{int(code):02d}: {cell.size[0]}×{cell.size[1]}')
 

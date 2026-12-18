@@ -708,7 +708,7 @@
    "exclude": "",
    "prompt": "Cold brew coffee, dark and clear, in a tall glass with large ice cubes",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "cafe"
   },
   {
@@ -720,7 +720,7 @@
    "exclude": "",
    "prompt": "Peach iced tea in a tall glass with ice and a peach slice",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "cafe"
   },
   {
@@ -732,7 +732,7 @@
    "exclude": "",
    "prompt": "Deep ruby-red hibiscus (karkadeh) drink in a clear glass with ice",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "cafe"
   },
   {
@@ -744,7 +744,7 @@
    "exclude": "",
    "prompt": "Hot chocolate in a white ceramic mug, light cocoa dusting on the foam",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "cafe"
   },
   {
@@ -756,7 +756,7 @@
    "exclude": "",
    "prompt": "Iced chocolate milk drink in a tall clear glass with ice and chocolate drizzle on the inside of the glass",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "cafe"
   },
   {
@@ -768,7 +768,7 @@
    "exclude": "",
    "prompt": "Iced matcha latte in a tall clear glass, green matcha layered over milk, with ice",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "cafe"
   },
   {
@@ -780,7 +780,7 @@
    "exclude": "",
    "prompt": "Two chocolate chip cookies on a small white plate, one broken in half",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "cafe"
   },
   {

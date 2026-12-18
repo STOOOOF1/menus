@@ -48,14 +48,14 @@ code{background:#EDE5DA;border-radius:6px;padding:0 5px;font-size:13px;direction
   <div class="steps">
     <b>طريقة التوليد</b>
     <ol>
-      <li>افتح محادثة جديدة في ChatGPT أو Gemini، وانسخ <b>رسالة الأسلوب</b> مرة واحدة فقط.</li>
-      <li>لكل صنف ناقص اضغط «نسخ الوصف» والصقه، فتخرج صورة واحدة بالأسلوب نفسه.</li>
-      <li>أرسل الصورة لـClaude في المحادثة، والصق معها «نسخ الاسم لـClaude» (مثل <code>#02 liver</code>).</li>
-      <li>Claude يقصّها ويضغطها ويربطها بكل المنيوهات تلقائيًا.</li>
+      <li>اضغط <b>«نسخ قائمة Gemini كاملة»</b> والصقها في محادثة جديدة في Gemini مرة واحدة، فيرد «جاهز».</li>
+      <li>بعدها اكتب <b>التالي</b> فقط، فيولّد الصنف التالي ويكتب فوقه سطر اسمه. اكتب <b>التالي 3</b> لثلاث صور، أو رقمًا مثل <b>07</b> لصنف محدد، أو <b>أعد</b> لإعادة آخر صورة.</li>
+      <li>نزّل الصورة، وأرسلها لـClaude مع السطر الذي فوقها (<code>صورة المكتبة: #02 liver (كبدة)</code>).</li>
+      <li>Claude يفحصها ويضيفها للمكتبة ويربطها بكل المنيوهات.</li>
     </ol>
     <div class="tools">
       <button id="style">نسخ رسالة الأسلوب</button>
-      <button class="alt" id="allMissing">نسخ كل الناقص دفعة واحدة</button>
+      <button class="ok" id="allMissing">نسخ قائمة Gemini كاملة (مرة واحدة)</button>
     </div>
   </div>
   <div class="tabs">
@@ -79,6 +79,20 @@ async function copy(t, msg) {
   toast(msg || 'تم النسخ');
 }
 const line = it => `#${pad(it.n)} — ${it.prompt}`;
+const geminiText = () => cat.style + `
+
+Below is the full list of menu items. Do NOT generate anything now; reply only with the word: جاهز
+Then follow these commands:
+- "التالي" (or "next"): generate the next item in the list that you have not generated yet.
+- "التالي 3": generate the next 3 items, one image each.
+- A number such as "07": generate that item.
+- "أعد": regenerate the last item.
+Before EACH image write exactly one plain text line, nothing else, in this format:
+صورة المكتبة: #NN id (Arabic name)
+The text line is outside the picture; the picture itself never contains text.
+
+Items:
+` + cat.items.filter(i => !i.ready).sort((a, b) => a.n - b.n).map(i => `#${pad(i.n)} ${i.id} (${i.name}) — ${i.prompt}`).join('\n');
 function render() {
   const items = cat.items.slice().sort((a, b) => a.n - b.n);
   const ready = items.filter(i => i.ready).length;
@@ -106,7 +120,7 @@ document.addEventListener('click', e => {
   else if (b.dataset.full) copy(cat.style + '\n\nMenu item: ' + line(it(b.dataset.full)), 'نُسخ الأمر كاملًا');
   else if (b.dataset.tag) { const i = it(b.dataset.tag); copy(`صورة المكتبة: #${pad(i.n)} ${i.id} (${i.name})`, 'نُسخ الاسم — أرسله مع الصورة'); }
   else if (b.id === 'style') copy(cat.style, 'نُسخت رسالة الأسلوب');
-  else if (b.id === 'allMissing') copy(cat.style + '\n\nGenerate one image per item below, in order; after each image wait until I say "next":\n' + cat.items.filter(i => !i.ready).sort((a, b) => a.n - b.n).map(line).join('\n'), 'نُسخت كل الأصناف الناقصة');
+  else if (b.id === 'allMissing') copy(geminiText(), 'نُسخت قائمة Gemini — الصقها مرة واحدة');
 });
 fetch('catalog.json', {cache: 'no-store'}).then(r => r.json()).then(c => { cat = c; render(); });
 </script>

@@ -180,7 +180,7 @@
    "exclude": "",
    "prompt": "Chicken shawarma sandwich: thin bread wrap cut in half showing chicken, pickles and garlic sauce, with a few fries",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "sandwiches"
   },
   {
@@ -228,7 +228,7 @@
    "exclude": "",
    "prompt": "Saudi-style liver: diced lamb liver sautéed with onions and green peppers in a small round metal pan, with a piece of samoli bread on the side",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "sandwiches"
   },
   {
@@ -240,7 +240,7 @@
    "exclude": "",
    "prompt": "Muqalqal: small diced lamb meat stir-fried with onion, tomato and green pepper in a small metal pan",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "sandwiches"
   },
   {
@@ -252,7 +252,7 @@
    "exclude": "",
    "prompt": "Tuna sautéed with onion, tomato and green pepper in a small round metal pan, with a piece of samoli bread on the side",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "sandwiches"
   },
   {
@@ -288,7 +288,7 @@
    "exclude": "",
    "prompt": "Malees sandwich: soft samoli bread roll filled with a mixed egg and cheese filling, cut in half",
    "verify": true,
-   "ready": false,
+   "ready": true,
    "group": "sandwiches"
   },
   {
@@ -348,7 +348,7 @@
    "exclude": "",
    "prompt": "Crispy falafel balls, one broken open showing green inside, with tahini sauce and a piece of bread",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "sandwiches"
   },
   {
@@ -396,7 +396,7 @@
    "exclude": "",
    "prompt": "Small cup of white Lebanese garlic sauce (toum)",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "sandwiches"
   },
   {
@@ -408,7 +408,7 @@
    "exclude": "",
    "prompt": "Saudi sandwich-shop chicken: shredded chicken sautéed with onion and green pepper in a small round metal pan, with samoli bread on the side",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "sandwiches"
   },
   {
@@ -432,7 +432,7 @@
    "exclude": "",
    "prompt": "Soft samoli bread sandwich filled with white cream cheese, cut in half",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "sandwiches"
   },
   {

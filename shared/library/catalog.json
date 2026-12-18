@@ -12,7 +12,7 @@
    "exclude": "",
    "prompt": "Masoob: Saudi dish of finely mashed whole-wheat flatbread mixed with ripe banana, served in a shallow round bowl, topped with a swirl of thick cream (qishta) and drizzled with golden honey",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "breakfast"
   },
   {
@@ -24,7 +24,7 @@
    "exclude": "",
    "prompt": "Sweet mutabbaq: crispy golden pan-fried folded square pastry cut into four squares, filled with sliced banana and cream, drizzled with chocolate sauce",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "breakfast"
   },
   {
@@ -36,7 +36,7 @@
    "exclude": "",
    "prompt": "Savory mutabbaq: crispy golden pan-fried square folded pastry stuffed with egg, chopped leek and green onion, cut into four squares showing the filling, small lemon wedge",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "breakfast"
   },
   {
@@ -48,7 +48,7 @@
    "exclude": "",
    "prompt": "Hijazi date fatta: torn pieces of crispy flatbread mixed with soft dates, melted ghee and honey, piled in a round bowl",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "breakfast"
   },
   {
@@ -264,7 +264,7 @@
    "exclude": "",
    "prompt": "Saudi-style shakshuka: eggs scrambled with tomato and onion in a small round metal pan, with samoli bread on the side",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "breakfast"
   },
   {
@@ -276,7 +276,7 @@
    "exclude": "",
    "prompt": "Lahsa: soft scrambled eggs with melted cheese and tomato in a small round metal pan, with bread on the side",
    "verify": true,
-   "ready": false,
+   "ready": true,
    "group": "breakfast"
   },
   {
@@ -300,7 +300,7 @@
    "exclude": "",
    "prompt": "Foul medames: mashed fava beans in a small bowl topped with olive oil, cumin and chopped tomato, with a piece of tamees bread",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "breakfast"
   },
   {
@@ -312,7 +312,7 @@
    "exclude": "",
    "prompt": "Red kidney beans stewed in tomato sauce in a small bowl",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "breakfast"
   },
   {
@@ -324,7 +324,7 @@
    "exclude": "",
    "prompt": "Green peas stewed in tomato sauce in a small bowl",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "breakfast"
   },
   {
@@ -360,7 +360,7 @@
    "exclude": "",
    "prompt": "Two boiled eggs, one peeled and halved, on a small plate with a pinch of salt and cumin",
    "verify": false,
-   "ready": false,
+   "ready": true,
    "group": "breakfast"
   },
   {

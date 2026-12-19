@@ -254,6 +254,7 @@
         try { await ZQ.api.setStatus(o.key, o.status); rev = ''; } catch (e) { o.status = old; renderOrders(); ZQ.toast(e.message, 'err'); }
       });
       $('.pr', el).onclick = () => printOrder(o);
+      const pvb = $('.pv', el); if (pvb) pvb.onclick = () => { const b = $('.invprev', el); b.innerHTML = b.innerHTML ? '' : ZQInvoice.previewHTML(store, o, pricedOf(o), { no: o.no, ts: o.createdAt }); };
     });
     orders.forEach((o) => { delete o._fresh; });
   }
@@ -276,31 +277,18 @@
       }).join('') + '</div>' +
       '<div class="ofoot">' + (o.payment ? '<span>' + P.PAYMENT[o.payment] + '</span>' : '') + (o.coupon ? '<span>🏷️ ' + esc(o.coupon.code) + ' (−' + P.fmt(o.discount) + ')</span>' : '') + (o.deliveryFee ? '<span>🛵 ' + P.fmt(o.deliveryFee) + '</span>' : '') +
       '<span class="tt">' + ZQ.money(o.total, store) + '</span></div>' + (o.note ? '<div class="onote">📝 ' + esc(o.note) + '</div>' : '') + '</div>' +
-      '<div class="ord-a">' + Object.keys(STATUS).map((s) => '<button class="st s-' + s + (o.status === s ? ' on' : '') + '" data-s="' + s + '" type="button">' + STATUS[s] + '</button>').join('') + '<button class="pr" type="button" aria-label="طباعة الطلب" title="طباعة">🖨️</button></div></article>';
+      '<div class="ord-a">' + Object.keys(STATUS).map((s) => '<button class="st s-' + s + (o.status === s ? ' on' : '') + '" data-s="' + s + '" type="button">' + STATUS[s] + '</button>').join('') + '<button class="pr" type="button" aria-label="طباعة الفاتورة" title="طباعة الفاتورة">🖨️</button><button class="pv" type="button" aria-label="معاينة الفاتورة" title="معاينة الفاتورة">🧾</button></div><div class="invprev"></div></article>';
+  }
+  function pricedOf(o) {
+    const vatAmount = o.vatAmount != null ? o.vatAmount : (o.vat || 0);
+    return { lines: o.lines || [], subtotal: o.subtotal || 0, discount: o.discount || 0, coupon: o.coupon || null,
+      deliveryFee: o.deliveryFee || 0, vat: o.vat || 0, vatAmount, vatRate: o.vatRate != null ? o.vatRate : P.vatRate(store),
+      beforeVat: o.beforeVat != null ? o.beforeVat : P.r2((o.total || 0) - vatAmount), total: o.total || 0 };
   }
   function printOrder(o) {
-    const T = P.ORDER_TYPES[o.type] || { label: o.type };
-    const c = o.customer || {};
-    const base = location.href.replace(/[^/]*$/, '');
-    const html = '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="' + base + 'fonts/fonts.css"><style>@page{size:80mm auto;margin:4mm}body{font-family:' + ZQ.FONTS[store.font || 'tajawal'] + ';font-size:13px;margin:0;color:#000}h1{font-size:18px;text-align:center;margin:0}.c{text-align:center}.big{font-size:26px;font-weight:800;text-align:center;margin:6px 0}hr{border:0;border-top:1px dashed #000;margin:8px 0}.r{display:flex;justify-content:space-between;gap:8px}.s{font-size:11.5px;color:#333}.car{border:2px solid #000;border-radius:8px;padding:6px;text-align:center;font-size:17px;font-weight:800;margin:6px 0}</style></head><body>' +
-      '<h1>' + esc(store.name) + '</h1><div class="big">#' + o.no + '</div><div class="c">' + T.label + ' — ' + new Date(o.createdAt).toLocaleString('ar-SA-u-nu-latn') + '</div><hr>' +
-      (o.car ? '<div class="car">🚗 ' + esc(o.car.brand) + ' • ' + esc(o.car.color) + (o.car.plate ? ' • ' + esc(o.car.plate) : '') + '</div>' : '') +
-      (o.table ? '<div class="car">طاولة ' + o.table + '</div>' : '') +
-      (c.name ? '<div>الاسم: ' + esc(c.name) + '</div>' : '') + (c.phone ? '<div>الجوال: ' + esc(c.phone) + '</div>' : '') + (c.address ? '<div>العنوان: ' + esc(c.address) + '</div>' : '') + '<hr>' +
-      (o.lines || []).map((l) => '<div class="r"><b>' + l.qty + '× ' + esc(l.name) + (l.size ? ' (' + esc(l.size) + ')' : '') + '</b><span>' + P.fmt(l.total) + '</span></div>' +
-        ([...Object.values(l.options || {}), ...l.addons.map((a) => '+' + a.name)].length ? '<div class="s">' + esc([...Object.values(l.options || {}), ...l.addons.map((a) => '+' + a.name)].join('، ')) + '</div>' : '') + (l.note ? '<div class="s">✏️ ' + esc(l.note) + '</div>' : '')).join('') + '<hr>' +
-      '<div class="r"><span>المجموع</span><span>' + P.fmt(o.subtotal) + '</span></div>' + (o.discount ? '<div class="r"><span>الخصم</span><span>−' + P.fmt(o.discount) + '</span></div>' : '') +
-      (o.deliveryFee ? '<div class="r"><span>التوصيل</span><span>' + P.fmt(o.deliveryFee) + '</span></div>' : '') + (o.vat ? '<div class="r"><span>الضريبة</span><span>' + P.fmt(o.vat) + '</span></div>' : '') +
-      '<div class="r" style="font-size:17px;font-weight:800"><span>الإجمالي</span><span>' + P.fmt(o.total) + ' ' + esc(store.currency || 'ر.س') + '</span></div>' +
-      (o.payment ? '<div>الدفع: ' + P.PAYMENT[o.payment] + '</div>' : '') + (o.note ? '<hr><div>📝 ' + esc(o.note) + '</div>' : '') + '</body></html>';
-    const f = document.createElement('iframe');
-    f.style.cssText = 'position:fixed;width:0;height:0;border:0;inset-inline-start:-9999px';
-    document.body.appendChild(f);
-    f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
-    const go2 = () => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { /* */ } setTimeout(() => f.remove(), 60000); };
-    (f.contentDocument.fonts ? f.contentDocument.fonts.ready : Promise.resolve()).then(() => setTimeout(go2, 250));
+    /* طباعة الفاتورة نفسها بعرض الطابعة الحرارية المختار في الإعدادات */
+    if (window.ZQInvoice) return ZQInvoice.print(store, o, pricedOf(o), { no: o.no, ts: o.createdAt });
   }
-
   /* ───────── المنيو: الأقسام والمنتجات ───────── */
   let mq = '';
   const sortBy = (a, b) => (a.order || 0) - (b.order || 0);
@@ -592,7 +580,8 @@
       '<div class="grid2">' + fld('vatRate', 'نسبة الضريبة %', store.vatRate == null ? 15 : store.vatRate, 'inputmode="decimal" data-t="num" maxlength="5"') + '</div>' +
       sw('pricesIncludeVat', P.pricesIncludeVat(store), 'الأسعار شاملة الضريبة', 'عند الإيقاف تُضاف الضريبة في السلة والفاتورة') +
       sw('invoiceEnabled', store.invoiceEnabled !== false, 'إصدار فاتورة للزبون', 'تظهر أزرار تحميلها ومشاركتها بعد اعتماد الطلب') +
-      sw('invoiceAutoDownload', store.invoiceAutoDownload !== false, 'تحميل الفاتورة تلقائيًا', 'تُحمَّل عند الزبون فور اعتماد طلبه') + '</div>' +
+      sw('invoiceAutoDownload', store.invoiceAutoDownload !== false, 'تحميل الفاتورة تلقائيًا', 'تُحمَّل عند الزبون فور اعتماد طلبه') +
+      '<label class="field"><span>عرض طابعة الفواتير الحرارية</span><select class="inp" data-k="invoiceThermalWidth" data-t="int"><option value="80"' + (Number(store.invoiceThermalWidth) === 58 ? '' : ' selected') + '>80mm (الأشيع)</option><option value="58"' + (Number(store.invoiceThermalWidth) === 58 ? ' selected' : '') + '>58mm</option></select></label></div>' +
       '<div class="acard"><h3>🏷️ كوبونات الخصم</h3><div id="cps"></div><button class="btn sm soft" id="cpa" type="button">+ كوبون جديد</button></div>' +
       '<div class="acard"><h3>🔐 الرقم السري</h3><form id="pinf">' + pinFormHTML(false) + '</form></div>' +
       '<button class="btn ghost block" id="lo" type="button">🚪 تسجيل الخروج</button>';

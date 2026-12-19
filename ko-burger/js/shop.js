@@ -427,12 +427,16 @@
     box.innerHTML = '<div class="done"><div class="ok-ic">' + ICONS.check + '</div><h2>تم استلام طلبك</h2><div class="no">#' + res.no + '</div>' +
       '<p>الإجمالي ' + ZQ.moneyText(res.total, store) + '. أرسل الطلب على واتساب المحل ليصلهم بالتفاصيل والفاتورة كاملة.</p>' +
       '<a class="btn wa block" id="wa" target="_blank" rel="noopener" href="' + ZQ.waLink(store.whatsapp, res.whatsappText) + '">' + ZQ.WA_ICON + ' أرسل الطلب والفاتورة على واتساب</a>' +
-      (inv.enabled ? '<button class="btn ghost block" id="invdl" type="button">🧾 تحميل الفاتورة</button>' +
+      (inv.enabled ? '<button class="btn ghost block" id="invpr" type="button">🖨️ طباعة الفاتورة (' + inv.thermalWidth + 'mm)</button>' +
+        '<button class="btn ghost block" id="invpv" type="button">👁️ معاينة الفاتورة</button><div id="invbox" style="margin-top:10px"></div>' +
+        '<button class="btn ghost block" id="invdl" type="button">🧾 تحميل الفاتورة</button>' +
         (canShare ? '<button class="btn ghost block" id="invsh" type="button">📤 مشاركة ملف الفاتورة (واتساب)</button>' : '') +
         '<p class="inv-note" id="invnote"></p>' : '') +
       (curb ? '<div class="arrive" id="arr"><p>🚗 إذا وصلت عند المحل اضغط الزر ونطلع لك الطلب</p><button class="btn primary block" id="iam" type="button">وصلت 🚗</button></div>' : '') +
       '<button class="btn ghost block" id="again" type="button">طلب جديد</button></div>';
     if (inv.enabled && order && res.priced) {
+      $('#invpr', box).onclick = () => ZQInvoice.print(store, order, res.priced, meta);
+      $('#invpv', box).onclick = () => { const b = $('#invbox', box); b.innerHTML = b.innerHTML ? '' : ZQInvoice.previewHTML(store, order, res.priced, meta); };
       $('#invdl', box).onclick = () => { try { ZQInvoice.download(store, order, res.priced, meta); } catch (e) { ZQ.toast('تعذّر تحميل الفاتورة', 'err'); } };
       if (canShare) $('#invsh', box).onclick = async () => { try { await ZQInvoice.share(store, order, res.priced, meta); } catch (e) { if (e && e.name !== 'AbortError') ZQ.toast('تعذّرت المشاركة، حمّل الفاتورة وأرفقها يدويًا', 'err'); } };
       if (inv.autoDownload) {

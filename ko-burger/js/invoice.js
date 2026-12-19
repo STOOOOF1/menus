@@ -13,7 +13,8 @@
       autoDownload: store.invoiceAutoDownload !== false,
       vatNumber: String(store.vatNumber || '').replace(/\D/g, '').slice(0, 15),
       vatRate: P.vatRate(store),
-      pricesIncludeVat: P.pricesIncludeVat(store)
+      pricesIncludeVat: P.pricesIncludeVat(store),
+      thermalWidth: Number(store.invoiceThermalWidth) === 58 ? 58 : 80
     };
   }
 
@@ -42,10 +43,10 @@
     const cur = store.currency || 'ر.س';
     const T = P.ORDER_TYPES[order.type] || { label: order.type, icon: '' };
     const c = order.customer || {};
-    const color = /^#[0-9a-fA-F]{6}$/.test(store.primaryColor || '') ? store.primaryColor : '#5B6B4C';
+    const color = '#000'; const W = settings(store).thermalWidth; const fs = W === 58 ? 11 : 12.5;
     const logo = store.logoImage && /^(https?:|data:image\/)/.test(store.logoImage)
-      ? '<img src="' + esc(store.logoImage) + '" alt="" style="width:64px;height:64px;object-fit:contain;border-radius:14px">'
-      : '<div style="font-size:44px;line-height:1">' + esc(store.logo || '🍽️') + '</div>';
+      ? '<img src="' + esc(store.logoImage) + '" alt="" style="width:44px;height:44px;object-fit:contain;border-radius:14px">'
+      : '<div style="font-size:30px;line-height:1">' + esc(store.logo || '🍽️') + '</div>';
     let qr = '';
     try { if (window.ZQ && ZQ.qrSVG) qr = ZQ.qrSVG(qrPayload(store, inv), { color: '#000000' }); } catch (e) { qr = ''; }
     const rows = priced.lines.map((l) => {
@@ -62,17 +63,17 @@
       order.payment ? 'الدفع: ' + esc(P.PAYMENT[order.payment] || order.payment) : ''].filter(Boolean);
     return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
       '<title>' + (inv.taxInvoice ? 'فاتورة ضريبية مبسطة' : 'إيصال طلب') + ' #' + esc(inv.no) + ' — ' + esc(store.name || '') + '</title><style>' +
-      'body{font-family:Tajawal,system-ui,sans-serif;background:#f3f1ec;color:#1c2321;margin:0;padding:18px}' +
-      '.inv{max-width:560px;margin:auto;background:#fff;border-radius:18px;padding:26px 22px;box-shadow:0 8px 30px rgba(0,0,0,.08)}' +
-      '.hd{text-align:center;border-bottom:2px dashed #e3e7e5;padding-bottom:14px}h1{margin:8px 0 2px;font-size:24px}' +
+      '@page{size:' + W + 'mm auto;margin:0}body{font-family:Tajawal,system-ui,sans-serif;background:#fff;color:#000;margin:0;padding:0;font-size:' + fs + 'px;line-height:1.45}' +
+      '.inv{width:' + W + 'mm;max-width:100%;box-sizing:border-box;margin:auto;background:#fff;padding:3mm 2.5mm}' +
+      '.hd{text-align:center;border-bottom:1.5px dashed #000;padding-bottom:8px}h1{margin:4px 0 2px;font-size:' + (W===58?16:19) + 'px}' +
       '.kind{display:inline-block;margin-top:8px;padding:4px 14px;border-radius:99px;background:' + color + ';color:#fff;font-weight:800;font-size:14px}' +
-      '.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#555;font-size:14px;margin:14px 0}' +
-      'table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:right;color:#666;font-size:13px;border-bottom:2px solid #eee;padding:8px 4px}' +
-      'td{padding:10px 4px;border-bottom:1px solid #f0f0f0;vertical-align:top}.n{text-align:left;white-space:nowrap}.sub{color:#777;font-size:13px;margin-top:2px}' +
-      '.sum{margin-top:14px;font-size:15px}.sum div{display:flex;justify-content:space-between;padding:5px 0}.sum .tot{font-size:20px;font-weight:800;color:' + color + ';border-top:2px solid #eee;margin-top:6px;padding-top:10px}' +
-      '.qr{text-align:center;margin-top:18px}.qr svg{width:150px;height:150px}.qr p{color:#777;font-size:12px;margin:6px 0 0}' +
-      '.ft{text-align:center;color:#999;font-size:12px;margin-top:16px}.ft a{color:#999;text-decoration:none}' +
-      '@media print{body{background:#fff;padding:0}.inv{box-shadow:none;border-radius:0;max-width:none}}' +
+      '.meta{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;color:#000;font-size:' + fs + 'px;margin:8px 0}' +
+      'table{width:100%;border-collapse:collapse;font-size:' + fs + 'px;table-layout:fixed}th{text-align:right;color:#000;font-size:' + (fs-1) + 'px;border-bottom:1.5px solid #000;padding:5px 2px}th:first-child{width:46%}' +
+      'td{padding:6px 2px;border-bottom:1px dashed #999;vertical-align:top;word-break:break-word}.n{text-align:left;white-space:nowrap}.sub{color:#222;font-size:' + (fs-1) + 'px;margin-top:2px}' +
+      '.sum{margin-top:8px;font-size:' + fs + 'px}.sum div{display:flex;justify-content:space-between;gap:8px;padding:3px 0}.sum .tot{font-size:' + (fs+4) + 'px;font-weight:800;color:#000;border-top:2px solid #000;margin-top:5px;padding-top:7px}' +
+      '.qr{text-align:center;margin-top:10px}.qr svg{width:' + (W===58?30:38) + 'mm;height:' + (W===58?30:38) + 'mm}.qr p{color:#000;font-size:10px;margin:4px 0 0}' +
+      '.ft{text-align:center;color:#000;font-size:10.5px;margin-top:10px;border-top:1px dashed #000;padding-top:7px}.ft a{color:#000;text-decoration:none}' +
+      '@media print{html,body{width:' + W + 'mm}.inv{width:' + W + 'mm}}' +
       '</style></head><body><div class="inv"><div class="hd">' + logo + '<h1>' + esc(store.name || '') + '</h1>' +
       (inv.vatNumber ? '<div>الرقم الضريبي: <b dir="ltr">' + esc(inv.vatNumber) + '</b></div>' : '') +
       '<div class="kind">' + (inv.taxInvoice ? 'فاتورة ضريبية مبسطة' : 'إيصال طلب') + '</div></div>' +
@@ -117,5 +118,22 @@
     await navigator.share({ files: [f], title: f.name, text: 'فاتورة طلب #' + ((meta && meta.no) || '') + ' من ' + (store.name || '') });
   }
 
-  window.ZQInvoice = { settings, invoiceData, html, file, download, canShare, share };
+  function print(store, order, priced, meta) {
+    const f = document.createElement('iframe');
+    f.style.cssText = 'position:fixed;width:0;height:0;border:0;inset-inline-start:-9999px';
+    document.body.appendChild(f);
+    f.contentDocument.open(); f.contentDocument.write(html(store, order, priced, meta)); f.contentDocument.close();
+    const go = () => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) {} setTimeout(() => f.remove(), 60000); };
+    (f.contentDocument.fonts ? f.contentDocument.fonts.ready : Promise.resolve()).then(() => setTimeout(go, 250));
+  }
+
+  /* معاينة بنفس عرض الطابعة الحرارية داخل إطار بعرض mm الحقيقي */
+  function previewHTML(store, order, priced, meta) {
+    const W = settings(store).thermalWidth;
+    const src = html(store, order, priced, meta).replace(/"/g, '&quot;');
+    return '<div style="text-align:center"><div style="font-size:12px;color:var(--muted,#777);margin-bottom:6px">معاينة فاتورة حرارية ' + W + 'mm</div>' +
+      '<iframe title="معاينة الفاتورة" srcdoc="' + src + '" style="width:' + W + 'mm;max-width:100%;height:520px;border:1px solid #ddd;border-radius:8px;background:#fff"></iframe></div>';
+  }
+
+  window.ZQInvoice = { settings, invoiceData, html, file, download, canShare, share, print, previewHTML };
 })();

@@ -49,7 +49,7 @@
 
   function renderError(e) {
     app.innerHTML = '<div class="empty" style="padding-top:90px"><div class="ei">📡</div><h3>تعذّر تحميل المنيو</h3><p>' + esc(e && e.message || 'تحقق من الاتصال وحاول مرة أخرى') +
-      '</p><button class="btn primary" id="retry">إعادة المحاولة</button></div><footer class="foot">' + ZQ.footerHTML() + '</footer>';
+      '</p><button class="btn primary" id="retry">إعادة المحاولة</button></div><footer class="foot">' + ZQ.footerHTML() + ZQ.adminFootLink() + '</footer>';
     $('#retry').onclick = () => location.reload();
   }
 
@@ -89,7 +89,7 @@
       '<nav class="cats" id="cats" aria-label="الأقسام"></nav></div></div>' +
       (hint ? '<p class="hint">' + hint + '</p>' : '') +
       '<main id="list"></main>' +
-      '<footer class="foot">' + (store.hours ? '<div class="addr">🕒 ' + esc(store.hours) + '</div>' : '') + ZQ.footerHTML() + '</footer>' +
+      '<footer class="foot">' + (store.hours ? '<div class="addr">🕒 ' + esc(store.hours) + '</div>' : '') + ZQ.footerHTML() + ZQ.adminFootLink() + '</footer>' +
       '<div class="cartbar" id="cartbar"><button type="button" aria-label="عرض السلة"><span class="cnt" id="cb-n">0</span><span>عرض السلة</span><span class="tot" id="cb-t"></span></button></div>';
     if (!open || store.notice) { const b = $('.bar'); if (b) b.style.marginTop = '12px'; }
     $('#cartbar button').onclick = openCart;
@@ -115,10 +115,9 @@
       '<div class="grid">' + s.items.map(cardHTML).join('') + '</div></section>').join('');
     $$('.card', list).forEach((el) => {
       const p = prods.find((x) => x.id === el.dataset.id);
-      el.onclick = (e) => { if (e.target.closest('.add')) return; openProduct(p); };
+      el.onclick = (e) => { if (e.target.closest('.act')) return; openProduct(p); };
       el.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProduct(p); } };
-      const add = $('.add', el);
-      if (add) add.onclick = (e) => { e.stopPropagation(); if (isSimple(p)) { addToCart(p, { qty: 1 }); } else openProduct(p); };
+      bindAct(el, p);
     });
     $$('.cat', nav).forEach((b) => b.onclick = () => {
       const sec = $('#s-' + CSS.escape(b.dataset.c));
@@ -129,17 +128,42 @@
     spy();
   }
 
+  function actHTML(p) {
+    const out = p.available === false, ask = !out && (p.needsReview || P.minPrice(p) === null);
+    if (out || ask) return '';
+    const n = inCart(p.id);
+    if (!n) return '<button class="add" type="button" aria-label="أضف ' + esc(p.name) + '">+</button>';
+    return '<div class="stepper" role="group" aria-label="كمية ' + esc(p.name) + ' في السلة">' +
+      '<button class="add st-plus" type="button" aria-label="زيادة ' + esc(p.name) + '">+</button>' +
+      '<span class="st-n">' + n + '</span>' +
+      '<button class="st-dec" type="button" aria-label="إنقاص ' + esc(p.name) + '">−</button></div>';
+  }
+  function bindAct(el, p) {
+    const add = $('.add', el);
+    if (add) add.onclick = (e) => { e.stopPropagation(); if (isSimple(p)) addToCart(p, { qty: 1 }); else openProduct(p); };
+    const dec = $('.st-dec', el);
+    if (dec) dec.onclick = (e) => { e.stopPropagation(); decFromCart(p); };
+  }
+  function decFromCart(p) {
+    for (let i = S.cart.length - 1; i >= 0; i--) {
+      if (S.cart[i].productId === p.id) {
+        if (S.cart[i].qty > 1) S.cart[i].qty--; else S.cart.splice(i, 1);
+        break;
+      }
+    }
+    saveCart(); updateCartBar(); refreshBadges();
+  }
+
   function cardHTML(p) {
     const out = p.available === false, ask = !out && (p.needsReview || P.minPrice(p) === null);
     const b = [];
     if (out) b.push('<span class="bdg out">نفد</span>');
     else { P.badgesOf(p).forEach((x) => { if (x === 'popular') b.push('<span class="bdg pop">الأكثر طلبًا</span>'); else if (x === 'new') b.push('<span class="bdg new">جديد ✨</span>'); else b.push('<span class="bdg pop">' + esc(x) + '</span>'); }); }
-    const n = inCart(p.id);
     return '<div class="card' + (out ? ' out' : '') + (ask ? ' ask' : '') + '" role="button" tabindex="0" data-id="' + esc(p.id) + '" aria-label="' + esc(p.name) + '">' +
-      prodImg(p, 'ph') + '<div class="badges">' + b.join('') + '</div>' + (n ? '<span class="incart">' + n + '</span>' : '') + '</div>' +
+      prodImg(p, 'ph') + '<div class="badges">' + b.join('') + '</div></div>' +
       '<div class="bd"><h3>' + esc(p.name) + '</h3>' + (p.desc ? '<p class="ds">' + esc(p.desc) + '</p>' : '') +
-      '<div class="ft"><div>' + priceHTML(p) + (p.calories ? '<div class="kcal">' + p.calories + ' سعرة</div>' : '') + '</div>' +
-      '<button class="add" type="button" aria-label="أضف ' + esc(p.name) + '">+</button></div></div></div>';
+      '<div class="ft"><div class="pr">' + priceHTML(p) + (p.calories ? '<div class="kcal">' + p.calories + ' سعرة</div>' : '') + '</div>' +
+      '<span class="act">' + actHTML(p) + '</span></div></div></div>';
   }
 
   /* شريط الأقسام يتبع التمرير */
@@ -202,9 +226,10 @@
   }
   function refreshBadges() {
     $$('.card').forEach((el) => {
-      const n = inCart(el.dataset.id); let b = $('.incart', el);
-      if (n && !b) { b = document.createElement('span'); b.className = 'incart'; $('.ph', el).appendChild(b); }
-      if (b) { if (n) b.textContent = n; else b.remove(); }
+      const p = prods.find((x) => x.id === el.dataset.id), act = $('.act', el);
+      if (!p || !act) return;
+      act.innerHTML = actHTML(p);
+      bindAct(el, p);
     });
   }
   function cartPriced() { return P.priceOrder(menu, { type: S.type, items: S.cart, coupon: couponInfo ? S.coupon : '' }, couponInfo); }

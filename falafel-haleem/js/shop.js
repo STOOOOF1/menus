@@ -49,7 +49,7 @@
 
   function renderError(e) {
     app.innerHTML = '<div class="empty" style="padding-top:90px"><div class="ei">📡</div><h3>تعذّر تحميل المنيو</h3><p>' + esc(e && e.message || 'تحقق من الاتصال وحاول مرة أخرى') +
-      '</p><button class="btn primary" id="retry">إعادة المحاولة</button></div><footer class="foot">' + ZQ.footerHTML() + ZQ.adminFootLink() + '</footer>';
+      '</p><button class="btn primary" id="retry">إعادة المحاولة</button></div><footer class="foot">' + ZQ.adminFootLink() + ZQ.footerHTML() + '</footer>';
     $('#retry').onclick = () => location.reload();
   }
 
@@ -89,7 +89,7 @@
       '<nav class="cats" id="cats" aria-label="الأقسام"></nav></div></div>' +
       (hint ? '<p class="hint">' + hint + '</p>' : '') +
       '<main id="list"></main>' +
-      '<footer class="foot">' + (store.hours ? '<div class="addr">🕒 ' + esc(store.hours) + '</div>' : '') + ZQ.footerHTML() + ZQ.adminFootLink() + '</footer>' +
+      '<footer class="foot">' + (store.hours ? '<div class="addr">🕒 ' + esc(store.hours) + '</div>' : '') + ZQ.adminFootLink() + ZQ.footerHTML() + '</footer>' +
       '<div class="cartbar" id="cartbar"><button type="button" aria-label="عرض السلة"><span class="cnt" id="cb-n">0</span><span>عرض السلة</span><span class="tot" id="cb-t"></span></button></div>';
     if (!open || store.notice) { const b = $('.bar'); if (b) b.style.marginTop = '12px'; }
     $('#cartbar button').onclick = openCart;

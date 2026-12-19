@@ -315,3 +315,14 @@ main{max-width:var(--maxw);margin:0 auto;padding:4px 12px 120px}
   .done .ok-ic svg{stroke-dashoffset:0}
 }
 .done .inv-note{font-size:12.5px;margin:8px 0 0}
+
+/* مبدّل اللغة الهادئ بجانب الشعار وفي التذييل */
+.langsw{display:inline-flex;gap:2px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:3px}
+.langsw button{border:0;background:transparent;color:inherit;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:99px;min-height:32px;opacity:.85}
+.langsw button.on{background:#fff;color:var(--p-ink);opacity:1}
+.foot .langsw{background:var(--card);border-color:var(--line2);margin-bottom:12px}
+.foot .langsw button.on{background:var(--p);color:#fff}
+.hero .langrow{max-width:var(--maxw);margin:12px auto 0;display:flex}
+html[lang="ur"] body{line-height:1.95}
+html[lang="ur"] .btn,html[lang="ur"] .pill,html[lang="ur"] .cat{line-height:1.7}
+[dir="ltr"] .inp[dir="ltr"]{text-align:left}

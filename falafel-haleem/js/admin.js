@@ -91,6 +91,7 @@
     store.tables = store.tables || { count: 0 };
     store.paymentMethods = Object.assign({ cash: true, card: true }, store.paymentMethods || {});
     store.coupons = store.coupons || [];
+    store.languages = Object.assign({ en: true, ur: true }, store.languages || {});
     store.print = ZQ.printSettings(store);
     store.qr = ZQ.qrSettings(store);
     menu.categories = menu.categories || []; menu.products = menu.products || [];
@@ -370,12 +371,15 @@
     const s = ZQ.openSheet('<h2 class="t">' + (isNew ? 'قسم جديد' : 'تعديل القسم') + '</h2>' +
       '<div class="grid2" style="grid-template-columns:90px 1fr"><label class="field"><span>رمز</span><input class="inp" id="ci" value="' + esc(c.icon) + '" maxlength="4" style="text-align:center;font-size:22px"></label>' +
       '<label class="field"><span>اسم القسم</span><input class="inp" id="cn" value="' + esc(c.name) + '" maxlength="40" placeholder="مثال: مشروبات باردة" autofocus></label></div>' +
+      '<div class="grid2"><label class="field"><span>اسم القسم بالإنجليزية <small>(اختياري)</small></span><input class="inp" id="cnEn" value="' + esc(c.nameEn || '') + '" maxlength="60" dir="ltr" style="text-align:left" placeholder="Cold drinks"></label>' +
+      '<label class="field"><span>اسم القسم بالأردية <small>(اختياري)</small></span><input class="inp" id="cnUr" value="' + esc(c.nameUr || '') + '" maxlength="60" placeholder="ٹھنڈے مشروبات"></label></div>' +
       '<div class="sw-row"><div class="grow"><b>إخفاء القسم</b><small>لا يظهر للزبائن مع منتجاته</small></div><label class="tg"><input type="checkbox" id="ch" ' + (c.hidden ? 'checked' : '') + '><span></span></label></div>' +
       '<div class="row2" style="margin-top:16px"><button class="btn primary" id="cs">حفظ</button>' + (isNew ? '<button class="btn ghost" id="cx">إلغاء</button>' : '<button class="btn ghost" id="cd" style="color:var(--bad)">حذف القسم</button>') + '</div>', { cls: 'small' });
     const b = s.body;
     $('#cs', b).onclick = () => {
       const name = $('#cn', b).value.trim(); if (!name) { $('#cn', b).classList.add('err'); return; }
-      c.name = name; c.icon = $('#ci', b).value.trim() || '🍽️'; c.hidden = $('#ch', b).checked || undefined;
+      c.name = name; c.nameEn = $('#cnEn', b).value.trim(); c.nameUr = $('#cnUr', b).value.trim();
+      c.icon = $('#ci', b).value.trim() || '🍽️'; c.hidden = $('#ch', b).checked || undefined;
       if (isNew) menu.categories.push(c);
       dirty(); s.close(); if (view === 'menu') renderMenuList();
     };
@@ -404,6 +408,11 @@
       box.innerHTML = '<h2 class="t">' + (isNew ? 'منتج جديد' : 'تعديل المنتج') + '</h2>' +
         '<label class="field"><span>اسم المنتج</span><input class="inp" id="pn" value="' + esc(d.name) + '" maxlength="80" placeholder="مثال: لاتيه"></label>' +
         '<label class="field"><span>الوصف <small>(اختياري)</small></span><textarea class="inp" id="pd" maxlength="300" rows="2" placeholder="سطر قصير يشهّي الزبون">' + esc(d.desc) + '</textarea></label>' +
+        '<div class="acard" style="background:var(--bg);box-shadow:none"><h3>🌐 ترجمة المنتج <small>اختيارية؛ الفارغ يظهر بالعربية كما هو</small></h3>' +
+        '<div class="grid2"><label class="field"><span>الاسم بالإنجليزية</span><input class="inp" id="pnEn" value="' + esc(d.nameEn || '') + '" maxlength="80" dir="ltr" style="text-align:left" placeholder="Latte"></label>' +
+        '<label class="field"><span>الاسم بالأردية</span><input class="inp" id="pnUr" value="' + esc(d.nameUr || '') + '" maxlength="80" placeholder="لیٹے"></label></div>' +
+        '<label class="field"><span>الوصف بالإنجليزية</span><textarea class="inp" id="pdEn" maxlength="300" rows="2" dir="ltr" style="text-align:left">' + esc(d.descEn || '') + '</textarea></label>' +
+        '<label class="field" style="margin:0"><span>الوصف بالأردية</span><textarea class="inp" id="pdUr" maxlength="300" rows="2">' + esc(d.descUr || '') + '</textarea></label></div>' +
         '<div class="grid2"><label class="field"><span>القسم</span><select class="inp" id="pc">' + menu.categories.slice().sort(sortBy).map((c) => '<option value="' + esc(c.id) + '"' + (c.id === d.categoryId ? ' selected' : '') + '>' + esc(c.icon + ' ' + c.name) + '</option>').join('') + '</select></label>' +
         '<label class="field"><span>السعر ' + (d.sizes.length ? '<small>(من الأحجام)</small>' : '') + '</span><input class="inp" id="pp" inputmode="decimal" value="' + (d.sizes.length ? (P.minPrice(d) == null ? '' : P.minPrice(d)) : (d.price == null ? '' : d.price)) + '"' + (d.sizes.length ? ' disabled' : '') + ' placeholder="اتركه فارغًا = اسأل عن السعر" style="direction:ltr;text-align:center"></label></div>' +
         '<div class="field"><span>الصورة</span><div class="imgbox"><div class="iv">' + (d.image ? '<img src="' + esc(d.image) + '" alt="">' : esc(d.emoji || '🍽️')) + '</div><div class="ia">' +
@@ -431,6 +440,8 @@
     }
     function readAll() {
       d.name = $('#pn', box).value.trim(); d.desc = $('#pd', box).value.trim(); d.categoryId = $('#pc', box).value;
+      d.nameEn = $('#pnEn', box).value.trim(); d.nameUr = $('#pnUr', box).value.trim();
+      d.descEn = $('#pdEn', box).value.trim(); d.descUr = $('#pdUr', box).value.trim();
       d.emoji = $('#pe2', box).value.trim() || '🍽️';
       const k = $('#pk', box).value.trim(); d.calories = k === '' ? null : Number(k) || null;
       if (!d.sizes.length) { const pv = $('#pp', box).value.trim().replace(/[٠-٩]/g, (ch) => '٠١٢٣٤٥٦٧٨٩'.indexOf(ch)); d.price = pv === '' ? null : Number(pv); }
@@ -466,13 +477,20 @@
         if (d.options.some((x) => !x.name || x.choices.length < 2)) errs.push('كل خيار يحتاج اسمًا واختيارين على الأقل');
         const pe = $('#perr', box);
         if (errs.length) { pe.hidden = false; pe.innerHTML = errs.map((x) => '<div>' + esc(x) + '</div>').join(''); pe.scrollIntoView({ block: 'center' }); return; }
+        const prevSizes = {}; (p && p.sizes || []).forEach((x) => { prevSizes[x.name] = x; });
+        d.sizes.forEach((x) => { const o = prevSizes[x.name]; if (o) { x.nameEn = o.nameEn || ''; x.nameUr = o.nameUr || ''; } });
+        const prevAddons = {}; (p && p.addons || []).forEach((x) => { prevAddons[x.name] = x; });
+        d.addons.forEach((x) => { const o = prevAddons[x.name]; if (o) { x.nameEn = o.nameEn || ''; x.nameUr = o.nameUr || ''; } });
         if (d.sizes.length) d.price = P.minPrice(d);
         d.needsReview = d.price == null;
         // الحفظ بالعقد الموحد: addonGroups مسعّرة وإلزامية وbadge مفردة، مع حفظ أسعار الخيارات الأصلية
         const prevGroups = {}; (d.addonGroups || []).forEach((g) => { prevGroups[g.name] = g; });
-        d.addonGroups = d.options.map((g) => ({ name: g.name, required: prevGroups[g.name] ? !!prevGroups[g.name].required : true,
+        d.addonGroups = d.options.map((g) => ({ name: g.name,
+          nameEn: (prevGroups[g.name] || {}).nameEn || '', nameUr: (prevGroups[g.name] || {}).nameUr || '',
+          required: prevGroups[g.name] ? !!prevGroups[g.name].required : true,
           choices: g.choices.map((name) => { const old = ((prevGroups[g.name] || {}).choices || []).find((c) => (typeof c === 'string' ? c : c.name) === name);
-            return { name, price: old && typeof old === 'object' ? Number(old.price) || 0 : 0 }; }) }));
+            return { name, nameEn: old && typeof old === 'object' ? old.nameEn || '' : '', nameUr: old && typeof old === 'object' ? old.nameUr || '' : '',
+              price: old && typeof old === 'object' ? Number(old.price) || 0 : 0 }; }) }));
         if (!d.addonGroups.length) delete d.addonGroups;
         delete d.options;
         d.badge = d.badges[0] || ''; delete d.badges;
@@ -563,7 +581,14 @@
       fld('whatsapp', 'واتساب المحل <small>(بالصيغة الدولية 9665xxxxxxxx)</small>', store.whatsapp, 'inputmode="numeric" maxlength="15" dir="ltr" style="text-align:right"') + '<div id="waw"></div>' +
       fld('location', 'رابط الموقع على الخرائط <small>(https://)</small>', store.location, 'dir="ltr" style="text-align:right" placeholder="https://maps.app.goo.gl/…"') +
       fld('hours', 'ساعات العمل', store.hours, 'maxlength="80" placeholder="يوميًا من 6 صباحًا إلى 12 ليلًا"') +
-      '<label class="field"><span>ملاحظة للزبائن <small>(تظهر أعلى المنيو)</small></span><textarea class="inp" data-k="notice" maxlength="300" rows="2">' + esc(store.notice || '') + '</textarea></label></div>' +
+      '<label class="field"><span>ملاحظة للزبائن <small>(تظهر أعلى المنيو)</small></span><textarea class="inp" data-k="notice" maxlength="300" rows="2">' + esc(store.notice || '') + '</textarea></label>' +
+      '<div class="grid2">' + fld('nameEn', 'اسم المحل بالإنجليزية <small>(اختياري)</small>', store.nameEn, 'maxlength="60" dir="ltr" style="text-align:left"') +
+      fld('nameUr', 'اسم المحل بالأردية <small>(اختياري)</small>', store.nameUr, 'maxlength="60"') + '</div>' +
+      '<div class="grid2">' + fld('taglineEn', 'الوصف المختصر بالإنجليزية', store.taglineEn, 'maxlength="120" dir="ltr" style="text-align:left"') +
+      fld('taglineUr', 'الوصف المختصر بالأردية', store.taglineUr, 'maxlength="120"') + '</div></div>' +
+      '<div class="acard"><h3>🌐 لغات المنيو</h3><p class="sub">العربية هي الافتراضية دائمًا، والمبدّل صغير هادئ بجانب الشعار. الزبون يختار لغته وتُحفظ في جواله، ورابط ?lang=en أو ?lang=ur يفتح لغة محددة.</p>' +
+      sw('languages.en', store.languages.en !== false, 'English — الإنجليزية', 'واجهة وفاتورة وطلب واتساب بالإنجليزية') +
+      sw('languages.ur', store.languages.ur !== false, 'اردو — الأردية', 'واجهة وفاتورة وطلب واتساب بالأردية') + '</div>' +
       '<div class="acard"><h3>🟢 حالة المتجر</h3>' + sw('isOpen', store.isOpen !== false, 'المتجر مفتوح', 'عند الإغلاق يتصفح الزبون ولا يرسل طلبات') + '</div>' +
       '<div class="acard"><h3>🧾 أنواع الطلب</h3><p class="sub">ما تطفئه يختفي تمامًا من صفحة الزبون</p>' +
       sw('orderTypes.pickup', ot.pickup, T.pickup.icon + ' ' + T.pickup.label, 'الاسم والجوال') +

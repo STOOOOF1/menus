@@ -24,8 +24,51 @@
   const reduceMotion = () => W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
   Object.assign(ZQ, { $, $$, esc, debounce, LS, uid, reduceMotion, P });
 
-  ZQ.money = (n, store) => P.fmt(n) + ' <span class="cur">' + esc((store && store.currency) || 'ر.س') + '</span>';
-  ZQ.moneyText = (n, store) => P.fmt(n) + ' ' + ((store && store.currency) || 'ر.س');
+  /* ───────── اللغات: العربية افتراضيًا، اختيار الزبون محفوظ، ?lang=en|ur للمشاركة ───────── */
+  ZQ.lang = 'ar';
+  ZQ.t = (key, vars) => P.t(ZQ.lang, key, vars);
+  ZQ.loc = (obj, field) => P.loc(obj, field, ZQ.lang);
+  ZQ.dirOf = (lang) => (P.langOf(lang) === 'en' ? 'ltr' : 'rtl');
+  ZQ.initLang = function (store) {
+    const q = new URLSearchParams(location.search).get('lang');
+    let lang = P.langOf(q || LS.get('zq_lang', 'ar'));
+    if (!P.langEnabled(store, lang)) lang = 'ar';
+    ZQ.lang = lang;
+    if (q && P.langEnabled(store, q)) LS.set('zq_lang', lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = ZQ.dirOf(lang);
+    return lang;
+  };
+  ZQ.setLang = function (lang, store) {
+    lang = P.langEnabled(store, lang) ? P.langOf(lang) : 'ar';
+    ZQ.lang = lang;
+    LS.set('zq_lang', lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = ZQ.dirOf(lang);
+    try {
+      const u = new URL(location.href);
+      if (lang === 'ar') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang);
+      history.replaceState(history.state, '', u);
+    } catch (e) { /* */ }
+    return lang;
+  };
+  /* مبدّل هادئ صغير بأسماء اللغات بلغاتها؛ يختفي إن أطفأ المحل اللغتين */
+  ZQ.langSwitchHTML = function (store) {
+    const langs = P.LANGS.filter((l) => P.langEnabled(store, l));
+    if (langs.length < 2) return '';
+    return '<div class="langsw" role="group" aria-label="Language / اللغة">' + langs.map((l) =>
+      '<button type="button" data-lang="' + l + '" lang="' + l + '" aria-pressed="' + (ZQ.lang === l) + '" class="' + (ZQ.lang === l ? 'on' : '') + '">' + esc(P.LANG_NAMES[l]) + '</button>').join('') + '</div>';
+  };
+  ZQ.bindLangSwitch = function (root, store, onChange) {
+    $$('.langsw [data-lang]', root || document).forEach((b) => b.onclick = () => {
+      if (b.dataset.lang === ZQ.lang) return;
+      ZQ.setLang(b.dataset.lang, store);
+      if (onChange) onChange(ZQ.lang);
+    });
+  };
+
+  ZQ.money = (n, store) => P.fmt(n) + ' <span class="cur">' + esc(P.currencyOf(store, ZQ.lang)) + '</span>';
+  ZQ.moneyText = (n, store) => P.fmt(n) + ' ' + P.currencyOf(store, ZQ.lang);
   ZQ.timeAgo = (ts) => {
     const s = Math.round((Date.now() - ts) / 1000);
     if (s < 60) return 'الآن';
@@ -77,7 +120,7 @@
     el.style.setProperty('--p-soft2', ZQ.mix(p, '#ffffff', 0.8));
     el.style.setProperty('--p-glow', ZQ.mix(p, '#ffffff', 0.55));
     el.style.setProperty('--acc', acc);
-    el.style.setProperty('--font', (ZQ.FONTS[store.font] || ZQ.FONTS.tajawal) + ', system-ui, sans-serif');
+    el.style.setProperty('--font', (ZQ.FONTS[store.font] || ZQ.FONTS.tajawal) + ', "Noto Nastaliq Urdu", Tahoma, system-ui, sans-serif');
     el.setAttribute('data-theme', ZQ.THEMES.some((t) => t.id === store.theme) ? store.theme : 'cafe');
     if (el === document.documentElement) {
       let meta = $('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', p);
@@ -103,7 +146,7 @@
     const wrap = document.createElement('div');
     wrap.className = 'sheet-wrap' + (opts.cls ? ' ' + opts.cls : '');
     wrap.innerHTML = '<div class="sheet-bg"></div><div class="sheet" role="dialog" aria-modal="true"' + (opts.label ? ' aria-label="' + esc(opts.label) + '"' : '') + '>' +
-      '<div class="sheet-grip" aria-hidden="true"></div><button class="sheet-x" type="button" aria-label="إغلاق">✕</button><div class="sheet-body">' + html + '</div></div>';
+      '<div class="sheet-grip" aria-hidden="true"></div><button class="sheet-x" type="button" aria-label="' + esc(ZQ.t('close')) + '">✕</button><div class="sheet-body">' + html + '</div></div>';
     document.body.appendChild(wrap);
     document.body.classList.add('noscroll');
     const close = () => {
@@ -130,8 +173,8 @@
     return new Promise((resolve) => {
       let done = false;
       const s = ZQ.openSheet('<div class="ask"><div class="ask-ic">' + (opts.icon || '❔') + '</div><p class="ask-msg">' + esc(msg) + '</p>' +
-        '<div class="row2"><button class="btn ' + (opts.danger ? 'danger' : 'primary') + '" data-y>' + esc(opts.yes || 'تأكيد') + '</button>' +
-        '<button class="btn ghost" data-n>' + esc(opts.no || 'إلغاء') + '</button></div></div>', { cls: 'small', onClose: () => { if (!done) resolve(false); } });
+        '<div class="row2"><button class="btn ' + (opts.danger ? 'danger' : 'primary') + '" data-y>' + esc(opts.yes || ZQ.t('confirm')) + '</button>' +
+        '<button class="btn ghost" data-n>' + esc(opts.no || ZQ.t('cancel')) + '</button></div></div>', { cls: 'small', onClose: () => { if (!done) resolve(false); } });
       $('[data-y]', s.body).onclick = () => { done = true; resolve(true); s.close(); };
       $('[data-n]', s.body).onclick = () => { done = true; resolve(false); s.close(); };
     });
@@ -378,20 +421,22 @@
     const b = document.createElement('div');
     b.id = 'pv-bar';
     const isAdmin = document.body.dataset.page === 'admin';
-    b.innerHTML = '<span>👁️ معاينة تجريبية: جرّب كل شيء، والحفظ والطلبات في متصفحك فقط' +
-      (isAdmin ? ' • الرقم التجريبي 1234' : '') + '</span>' +
-      '<button type="button">إعادة الضبط</button>';
+    const barText = () => '<span>' + esc(isAdmin ? '👁️ معاينة تجريبية: جرّب كل شيء، والحفظ والطلبات في متصفحك فقط • الرقم التجريبي 1234' : ZQ.t('previewBar')) + '</span>' +
+      '<button type="button">' + esc(isAdmin ? 'إعادة الضبط' : ZQ.t('reset')) + '</button>';
+    b.innerHTML = barText();
+    b._refresh = () => { b.innerHTML = barText(); bindReset(); };
     document.body.prepend(b);
-    $('button', b).onclick = async () => { if (await ZQ.ask('مسح بيانات المعاينة والعودة للمنيو الأصلية؟', { yes: 'امسح', danger: true })) { preview.reset(); ZQ.api.clearToken(); location.reload(); } };
+    const bindReset = () => { $('button', b).onclick = async () => { if (await ZQ.ask(isAdmin ? 'مسح بيانات المعاينة والعودة للمنيو الأصلية؟' : ZQ.t('resetAsk'), { yes: isAdmin ? 'امسح' : ZQ.t('wipe'), danger: true })) { preview.reset(); ZQ.api.clearToken(); location.reload(); } }; };
+    bindReset();
   };
 
   /* ───────── التذييل الثابت ───────── */
   ZQ.WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.43 9.43 0 1 1 7.99 4.42zm8.02-17.45A11.27 11.27 0 0 0 12.04.75C5.8.75.72 5.83.72 12.07c0 2 .52 3.94 1.51 5.66L.62 23.25l5.65-1.48a11.3 11.3 0 0 0 5.77 1.47h.01c6.24 0 11.32-5.08 11.32-11.32 0-3.02-1.18-5.87-3.31-8z"/></svg>';
   ZQ.adminFootLink = function () {
-    return '<a class="foot-admin" href="admin.html">لوحة التحكم</a>';
+    return '<a class="foot-admin" href="admin.html">' + esc(ZQ.t('adminPanel')) + '</a>';
   };
   ZQ.footerHTML = function () {
     const link = 'https://wa.me/966552721966?text=' + encodeURIComponent('السلام عليكم، شفت منيو إلكترونية من تصميمكم وأبغى أستفسر عنها');
-    return '<a class="zq-credit" href="' + link + '" target="_blank" rel="noopener">تصميم: <b>zarraqai</b> ' + ZQ.WA_ICON + '</a>';
+    return '<a class="zq-credit" href="' + link + '" target="_blank" rel="noopener">' + esc(ZQ.t('designCredit')) + ' <b>zarraqai</b> ' + ZQ.WA_ICON + '</a>';
   };
 })(window);

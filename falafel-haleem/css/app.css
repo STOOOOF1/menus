@@ -302,13 +302,13 @@ main{max-width:var(--maxw);margin:0 auto;padding:4px 12px 120px}
 .sk-card{height:250px;border-radius:var(--r)}
 
 /* ───── التذييل الثابت ───── */
-.foot{text-align:center;padding:26px 16px 30px;color:var(--muted);font-size:13px}
+.foot{text-align:center;padding:26px 16px calc(118px + env(safe-area-inset-bottom));color:var(--muted);font-size:13px}
 .foot .addr{margin-bottom:10px}
 .zq-credit{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;background:var(--card);box-shadow:var(--sh1);text-decoration:none;color:var(--ink2);font-size:13px;font-weight:500}
 .zq-credit b{font-weight:800;color:var(--ink)}
 .zq-credit svg{color:#1FA855}
-.foot-admin{display:block;margin-top:12px;font-size:11px;color:var(--muted);opacity:.5;text-decoration:none}
-.foot-admin:hover,.foot-admin:focus-visible{opacity:.9;text-decoration:underline}
+.foot-admin{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;padding:10px 16px;font-size:12.5px;color:var(--muted);opacity:.78;text-decoration:underline;text-underline-offset:3px}
+.foot-admin:hover,.foot-admin:focus-visible{opacity:1;text-decoration:underline}
 
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}

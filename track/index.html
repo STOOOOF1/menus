@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F766E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="المتابعة">
 <title>متابعة القوائم</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="../shared/fonts/tajawal.css">
 <style>
   :root{--p:#0F766E;--bg:#F6F7F5;--card:#fff;--ink:#1C2321;--mute:#66706D;--line:#E3E7E5;
@@ -48,6 +56,8 @@
   .rep input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:14px;background:var(--bg);outline:none}
   .rep input:focus{border-color:var(--p)}
   .empty{text-align:center;color:var(--mute);padding:40px 10px;background:var(--card);border-radius:16px}
+  .install{display:none;width:100%;margin-top:16px;border:0;border-radius:12px;padding:14px;background:var(--p);color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+  .install.show{display:block}
   .tools{display:flex;gap:8px;justify-content:center;margin-top:22px;flex-wrap:wrap}
   .tools button,.tools label{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer}
   .hint{text-align:center;color:var(--mute);font-size:12px;margin-top:10px;line-height:1.7}
@@ -60,6 +70,8 @@
   <div class="stats" id="stats"></div>
   <input class="search" id="q" type="search" placeholder="ابحث باسم المحل…">
   <div class="list" id="list"></div>
+  <button class="install" id="installBtn">📲 تثبيت التطبيق على الجوال</button>
+  <p class="hint" id="installHint">لتثبيتها تطبيقًا على أندرويد: افتح قائمة المتصفح ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>
   <div class="tools">
     <button id="exp">نسخة احتياطية</button>
     <label>استرجاع<input type="file" id="imp" accept=".json,application/json" hidden></label>
@@ -207,6 +219,35 @@ document.getElementById('imp').onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
   try { data = JSON.parse(await f.text()); save(data); render(); toast('تم الاسترجاع'); } catch { toast('الملف غير صالح'); }
 };
+
+/* ── تطبيق قابل للتثبيت (PWA) ── */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+let installPrompt = null;
+const installBtn = document.getElementById('installBtn');
+const installHint = document.getElementById('installHint');
+const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+if (isStandalone) installHint.style.display = 'none';
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  installPrompt = e;
+  installBtn.classList.add('show');
+  installHint.style.display = 'none';
+});
+installBtn.onclick = async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  const choice = await installPrompt.userChoice.catch(() => null);
+  installPrompt = null;
+  installBtn.classList.remove('show');
+  if (choice && choice.outcome === 'accepted') toast('جارٍ تثبيت التطبيق…');
+};
+window.addEventListener('appinstalled', () => {
+  installBtn.classList.remove('show');
+  installHint.style.display = 'none';
+  toast('تم تثبيت التطبيق ✅');
+});
 
 (async () => {
   try {

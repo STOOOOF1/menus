@@ -61,13 +61,34 @@
   .tools{display:flex;gap:8px;justify-content:center;margin-top:22px;flex-wrap:wrap}
   .tools button,.tools label{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer}
   .hint{text-align:center;color:var(--mute);font-size:12px;margin-top:10px;line-height:1.7}
-  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1C2321;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px}
+  .tab{border:0;background:none;border-radius:10px;padding:12px 6px;font-size:15px;font-weight:800;cursor:pointer;color:var(--mute)}
+  .tab.on{background:var(--p);color:#fff}
+  .guide{display:none;margin-top:14px}
+  .guide.show{display:block}
+  .gsec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+  .gsec h2{font-size:17px;font-weight:800;color:var(--p);margin-bottom:8px}
+  .gsec h3{font-size:15px;font-weight:800;margin:14px 0 6px}
+  .gsec p,.gsec li{font-size:14.5px;line-height:1.9}
+  .gsec ul{padding-inline-start:20px}
+  .gsec .when{color:var(--mute);font-size:13.5px}
+  .say{background:var(--bg);border:1px solid var(--line);border-inline-start:5px solid var(--p);border-radius:12px;padding:12px;margin:8px 0}
+  .say p{font-size:15px;line-height:1.9}
+  .say button{margin-top:8px;border:1px solid var(--p);color:var(--p);background:var(--card);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;cursor:pointer}
+  .dont{border-inline-start:6px solid var(--s3)}
+  .dont h2{color:var(--s3)}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1C2321;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:9}
 </style>
 </head>
 <body>
 <header><h1>متابعة القوائم</h1><p>حالة التواصل مع كل محل</p></header>
 <div class="wrap">
   <div class="stats" id="stats"></div>
+  <nav class="tabs" role="tablist">
+    <button class="tab on" id="tabShops" role="tab" aria-selected="true">المحلات</button>
+    <button class="tab" id="tabGuide" role="tab" aria-selected="false">🧭 توجيهات المناديب</button>
+  </nav>
+  <div id="shopsPane">
   <input class="search" id="q" type="search" placeholder="ابحث باسم المحل…">
   <div class="list" id="list"></div>
   <button class="install" id="installBtn">📲 تثبيت التطبيق على الجوال</button>
@@ -77,6 +98,98 @@
     <label>استرجاع<input type="file" id="imp" accept=".json,application/json" hidden></label>
   </div>
   <p class="hint">الحالات تُحفظ في هذا المتصفح فقط. خذ نسخة احتياطية بين حين وآخر، وانقلها بها إلى جهاز آخر.</p>
+  </div>
+  <section class="guide" id="guidePane" aria-label="توجيهات المناديب">
+    <div class="gsec">
+      <h2>١) قبل الزيارة</h2>
+      <ul>
+        <li>افتح بطاقة المحل هنا وجهّز ثلاثة أشياء في جوالك: رابط المعاينة، رابط لوحة التحكم، والرقم التجريبي <b>1234</b>. جرّب فتحها قبل ما تتحرك حتى لا يضيع الوقت عند المحل.</li>
+        <li>اعرف اسم المسؤول إن أمكن، واسأل عنه بالاسم عند الدخول.</li>
+        <li>اختر وقتًا هادئًا: تجنّب ذروة الغداء والعشاء، فالمسؤول المشغول لا يسمع ولا يجرّب.</li>
+        <li>اشحن جوالك، وخلّ رابط المعاينة مفتوحًا وجاهزًا للعرض فورًا.</li>
+      </ul>
+    </div>
+
+    <div class="gsec">
+      <h2>٢) افتتاحية الزيارة — ثلاثة أساليب</h2>
+      <h3>أسلوب مباشر قصير</h3>
+      <p class="when">متى؟ إذا المسؤول مشغول أو المحل فيه زبائن، حتى لا تأخذ من وقته.</p>
+      <div class="say"><p>السلام عليكم، أنا فلان من zarraqai. جهّزنا لمحلكم منيو إلكترونية جاهزة للتجربة، تاخذ من وقتك دقيقتين تشوفها على جوالك؟</p><button data-copy>📋 نسخ</button></div>
+      <h3>أسلوب ودي</h3>
+      <p class="when">متى؟ إذا المحل هادئ والمسؤول فاضي، ابدأ بتعريف وثناء صادق على المحل.</p>
+      <div class="say"><p>السلام عليكم ورحمة الله، يعطيكم العافية على شغلكم. أنا فلان من zarraqai، نسوي منيوهات إلكترونية للمحلات، وجهّزت لكم نسخة خاصة بمحلكم بمنتجاتكم وأسعاركم، ودي تشوفها وتقول لي رأيك.</p><button data-copy>📋 نسخ</button></div>
+      <h3>أسلوب السؤال عن المشكلة</h3>
+      <p class="when">متى؟ إذا تبي تعرف وضعه الحالي أولًا وتخليه هو يتكلم عن حاجته.</p>
+      <div class="say"><p>السلام عليكم، سؤال سريع: طلباتكم اللي تجيكم واتساب أو مكالمات، كيف تستقبلونها الحين؟ الزبون يرسل طلبه مكتوب ولا تشرحون له المنيو كل مرة؟</p><button data-copy>📋 نسخ</button></div>
+      <p class="when">اسمع جوابه زين، فالرد اللي يجي بعدها يتبني على كلامه هو، لا على كلام محفوظ.</p>
+    </div>
+
+    <div class="gsec">
+      <h2>٣) عرض المنيو عمليًا — خلّه يجرّب بيده</h2>
+      <ul>
+        <li>اطلب بنفسك من جوال المسؤول إن سمح، أو من جوالك قدامه: اختر منتجًا واضغط زر الزائد الدائري بجانب السعر، وورّه كيف يتحول لعدّاد كمية في مكانه.</li>
+        <li>أكمل الطلب وورّه وصوله جاهزًا مرتبًا على واتساب المحل، بالأصناف والكميات والمجموع.</li>
+        <li>افتح لوحة التحكم بالرقم التجريبي 1234، وعدّل سعر منتج قدامه ثم ارجع للمنيو وورّه التغيير ظهر فورًا.</li>
+        <li>افتح قسم «الهوية والطباعة»: غيّر لون المنيو، وورّه المنيو الورقية ولوحة QR تتولد من بياناته وتتعدل من اللوحة نفسها.</li>
+        <li>نبّهه بصدق: هذه معاينة تجريبية، الحفظ والطلبات فيها على متصفح الزائر، والتشغيل الحقيقي عند الشراء يكون على حساب المحل نفسه.</li>
+      </ul>
+      <div class="say"><p>جرّب بنفسك: اضغط الزائد على أي منتج، وبعدها أكمل الطلب وشوف كيف يوصلك على الواتساب جاهز. وإذا بغيت تغيّر سعر أو لون، كلها من لوحة التحكم بيدك، ما تحتاج ترجع لنا.</p><button data-copy>📋 نسخ</button></div>
+    </div>
+
+    <div class="gsec">
+      <h2>٤) شرح العرض بلا مبالغة</h2>
+      <div class="say"><p>العرض كامل بـ100 ريال مرة واحدة، سعر تأسيسي لأول عشرة عملاء، بلا اشتراك شهري وبلا عمولة على طلباتك. يشمل المنيو الإلكترونية بصور منتجاتك، وطلب واتساب، ولوحة تحكم برقم سري تعدّل فيها المنتجات والأسعار والصور والألوان، وإدارة الطلبات، وكوبونات خصم، واستلام في السيارة، ومنيو ورقية ولوحة QR للطباعة.</p><button data-copy>📋 نسخ</button></div>
+      <p>ووضّح حدود خارج السعر من البداية حتى لا يصير سوء فهم بعدين:</p>
+      <ul>
+        <li>الدومين الخاص باسم المحل، وتصوير المنتجات، والميزات الخاصة غير الموجودة في القالب، وأي تعديلات بعد جلسة التسليم: هذه باتفاق جديد.</li>
+        <li>المعاينة اللي شافها تجريبية، وعند الشراء تُنشر المنيو على حساب المحل نفسه ويصير الحفظ والطلبات حقيقية ومشتركة.</li>
+      </ul>
+      <div class="say"><p>حتى أكون واضح معك من الحين: المئة تشمل كل اللي شفته، واللي خارجها الدومين الخاص وتصوير المنتجات وأي ميزة خاصة تطلبها بعدين، وهذي نتفق عليها لوحدها إن احتجتها.</p><button data-copy>📋 نسخ</button></div>
+    </div>
+
+    <div class="gsec">
+      <h2>٥) ردود على الاعتراضات — أسلوبان لكل اعتراض</h2>
+      <h3>«عندنا منيو / تطبيق جاهز»</h3>
+      <div class="say"><p>ممتاز، ما نبي نلغي اللي عندكم. الفرق هنا إن الطلب يوصلكم واتساب جاهز، وتعدّلون الأسعار والألوان والورقية بأنفسكم من اللوحة، ومرة واحدة بلا اشتراك. جرّبوا المعاينة وقارنوا بأنفسكم.</p><button data-copy>📋 نسخ</button></div>
+      <div class="say"><p>تمام، خلوا اللي عندكم. هذي ممكن تكون قناة ثانية خفيفة للزبون اللي يمسح QR داخل المحل ويطلب على واتسابكم مباشرة، بلا عمولة تنخصم من طلباته.</p><button data-copy>📋 نسخ</button></div>
+      <h3>«غالي»</h3>
+      <div class="say"><p>هي مئة ريال مرة واحدة فقط، ما فيه اشتراك شهري ولا عمولة، وسعر تأسيسي لأول عشرة عملاء وبعدها يرتفع. يعني طلبين أو ثلاثة زيادة تغطيها وتبقى لك.</p><button data-copy>📋 نسخ</button></div>
+      <div class="say"><p>أفهمك، عشان كذا سويناها تجربة مجانية أولًا: شوفها وجرّبها، وإذا ما شفت قيمتها لا تدفع شيء.</p><button data-copy>📋 نسخ</button></div>
+      <h3>«ما نحتاج»</h3>
+      <div class="say"><p>ممكن، ومو لازم تقرر الحين. أترك لك رابط المعاينة تجرّبه بوقتك، وإذا جاك زبون يسأل عن المنيو أو طلب واتساب، بتتذكرها.</p><button data-copy>📋 نسخ</button></div>
+      <div class="say"><p>طيب سؤال واحد: إذا زبون برا المحل بغى يطلب، كيف يعرف منتجاتكم وأسعاركم الحين؟ المنيو هذي تجاوب عنه وترسل طلبه جاهز.</p><button data-copy>📋 نسخ</button></div>
+      <h3>«بنفكر / نرد عليك»</h3>
+      <div class="say"><p>خذ راحتك، بس خلنا نحدد موعد متابعة حتى ما يضيع الموضوع: أراجعك يوم كذا الساعة كذا، يناسبك؟</p><button data-copy>📋 نسخ</button></div>
+      <div class="say"><p>تمام، أرسل لك رابط المعاينة واتساب تجرّبه مع الشباب، وأتابع معك بعد يومين بسؤال واحد: نكمل ولا نوقف؟</p><button data-copy>📋 نسخ</button></div>
+      <h3>«الزبائن ما يطلبون إلكتروني»</h3>
+      <div class="say"><p>عشان كذا الطلب ما يروح لتطبيق غريب، يوصلكم على واتسابكم اللي تستعملونه أصلًا. الزبون بس يختار من المنيو بدل ما يكتب طلبه من الصفر.</p><button data-copy>📋 نسخ</button></div>
+      <div class="say"><p>حتى اللي يطلب بالاتصال، تقدر ترسل له رابط المنيو يشوف الأسعار والصور ويختار، فيقل الشرح والأخطاء في الطلب.</p><button data-copy>📋 نسخ</button></div>
+      <h3>«عندنا واتساب يكفي»</h3>
+      <div class="say"><p>الواتساب هو أساسها أصلًا، المنيو ما تلغيه. الفرق إن الطلب يوصلك مرتبًا بالأصناف والكميات والمجموع بدل رسائل متقطعة وأسئلة عن الأسعار.</p><button data-copy>📋 نسخ</button></div>
+      <div class="say"><p>صحيح يكفي للتواصل، لكن كل زبون جديد بتشرح له المنيو من جديد. هنا يفتح الرابط ويختار بنفسه، وأنت تستلم الطلب جاهز.</p><button data-copy>📋 نسخ</button></div>
+    </div>
+
+    <div class="gsec">
+      <h2>٦) إغلاق الزيارة</h2>
+      <ul>
+        <li>اطلب قرارًا واضحًا أو موعد متابعة محددًا باليوم والساعة، لا تتركها «إن شاء الله» مفتوحة.</li>
+        <li>قبل ما تطلع من المحل، سجّل الحالة في صفحة المتابعة: تمت الزيارة، أو تم الاتفاق، أو رفض، أو لا استجابة.</li>
+        <li>اكتب ملاحظة فيها اسم المسؤول، وموعد المتابعة المتفق عليه، وأي طلب خاص قاله.</li>
+      </ul>
+      <div class="say"><p>طيب، وش قرارك؟ إذا عجبتك نكمل ونجهزها على حساب محلك، وإذا تحتاج وقت حدد لي يوم أراجعك فيه وأنا ألتزم به.</p><button data-copy>📋 نسخ</button></div>
+    </div>
+
+    <div class="gsec dont">
+      <h2>٧) ممنوعات</h2>
+      <ul>
+        <li>لا وعود بميزات غير موجودة في المنيو أو اللوحة.</li>
+        <li>لا تخفيض من عندك، السعر ثابت ولا يتغير إلا بإذن أبو وتين.</li>
+        <li>لا تأخذ الرقم السري ولا بيانات حساب المحل، ولا تطلبها أصلًا.</li>
+        <li>لا ترسل رسالة باسم أبو وتين دون إذنه.</li>
+        <li>احترم وقت المحل، وإذا رفض بوضوح اشكره واطلع، لا إلحاح ولا جدال.</li>
+      </ul>
+    </div>
+  </section>
 </div>
 <script>
 const ST = {
@@ -219,6 +332,33 @@ document.getElementById('imp').onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
   try { data = JSON.parse(await f.text()); save(data); render(); toast('تم الاسترجاع'); } catch { toast('الملف غير صالح'); }
 };
+
+/* ── تبويبا المحلات وتوجيهات المناديب ── */
+const tabShops = document.getElementById('tabShops');
+const tabGuide = document.getElementById('tabGuide');
+const shopsPane = document.getElementById('shopsPane');
+const guidePane = document.getElementById('guidePane');
+function showTab(guide) {
+  tabShops.classList.toggle('on', !guide);
+  tabGuide.classList.toggle('on', guide);
+  tabShops.setAttribute('aria-selected', String(!guide));
+  tabGuide.setAttribute('aria-selected', String(guide));
+  shopsPane.style.display = guide ? 'none' : '';
+  guidePane.classList.toggle('show', guide);
+  document.getElementById('stats').style.display = guide ? 'none' : '';
+}
+tabShops.onclick = () => showTab(false);
+tabGuide.onclick = () => showTab(true);
+document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
+  const text = b.closest('.say').querySelector('p').textContent.trim();
+  try { await navigator.clipboard.writeText(text); toast('نُسخ النص ✅'); }
+  catch {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('نُسخ النص ✅'); } catch { toast('تعذّر النسخ، انسخه يدويًا'); }
+    ta.remove();
+  }
+});
 
 /* ── تطبيق قابل للتثبيت (PWA) ── */
 if ('serviceWorker' in navigator) {

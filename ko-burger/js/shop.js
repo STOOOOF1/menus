@@ -449,22 +449,17 @@
     const curb = last.type === 'curbside';
     const inv = window.ZQInvoice ? ZQInvoice.settings(store) : { enabled: false };
     const meta = { no: res.no, ts: last.ts, lang: ZQ.lang };
-    const canShare = inv.enabled && order && res.priced && ZQInvoice.canShare(store, order, res.priced, meta);
     box.innerHTML = '<div class="done"><div class="ok-ic">' + ICONS.check + '</div><h2>' + esc(t('doneTitle')) + '</h2><div class="no">#' + res.no + '</div>' +
       '<p>' + esc(t('doneSub', { total: ZQ.moneyText(res.total, store) })) + '</p>' +
       '<a class="btn wa block" id="wa" target="_blank" rel="noopener" href="' + ZQ.waLink(store.whatsapp, res.whatsappText) + '">' + ZQ.WA_ICON + ' ' + esc(t('sendWa')) + '</a>' +
-      (inv.enabled ? '<button class="btn ghost block" id="invpr" type="button">' + esc(t('printInvoice')) + ' (' + inv.thermalWidth + 'mm)</button>' +
-        '<button class="btn ghost block" id="invpv" type="button">' + esc(t('previewInvoice')) + '</button><div id="invbox" style="margin-top:10px"></div>' +
+      (inv.enabled ? '<button class="btn ghost block" id="invpv" type="button">' + esc(t('previewInvoice')) + '</button><div id="invbox" style="margin-top:10px"></div>' +
         '<button class="btn ghost block" id="invdl" type="button">' + esc(t('downloadInvoice')) + '</button>' +
-        (canShare ? '<button class="btn ghost block" id="invsh" type="button">' + esc(t('shareInvoice')) + '</button>' : '') +
         '<p class="inv-note" id="invnote"></p>' : '') +
       (curb ? '<div class="arrive" id="arr"><p>' + esc(t('arrivedAsk')) + '</p><button class="btn primary block" id="iam" type="button">' + esc(t('arrived')) + '</button></div>' : '') +
       '<button class="btn ghost block" id="again" type="button">' + esc(t('newOrder')) + '</button></div>';
     if (inv.enabled && order && res.priced) {
-      $('#invpr', box).onclick = () => ZQInvoice.print(store, order, res.priced, meta);
       $('#invpv', box).onclick = () => { const b = $('#invbox', box); b.innerHTML = b.innerHTML ? '' : ZQInvoice.previewHTML(store, order, res.priced, meta); };
       $('#invdl', box).onclick = () => { try { ZQInvoice.download(store, order, res.priced, meta); } catch (e) { ZQ.toast(t('invoiceDownloadFail'), 'err'); } };
-      if (canShare) $('#invsh', box).onclick = async () => { try { await ZQInvoice.share(store, order, res.priced, meta); } catch (e) { if (e && e.name !== 'AbortError') ZQ.toast(t('shareFail'), 'err'); } };
       if (inv.autoDownload) {
         /* تحميل تلقائي بعد اعتماد الطلب، دون حجب إرسال الواتساب */
         setTimeout(() => {

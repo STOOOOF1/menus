@@ -3,6 +3,16 @@
 (function (G) {
   'use strict';
   const VAT_RATE = 0.15;
+  /* إعدادات الضريبة والفاتورة: store.vatRate نسبة مئوية (افتراضي 15)،
+     store.pricesIncludeVat (والقديم vatIncluded للتوافق)، store.vatNumber اختياري */
+  function vatRate(store) {
+    const v = num(store && store.vatRate);
+    return v === null ? 15 : Math.min(100, Math.max(0, v));
+  }
+  function pricesIncludeVat(store) {
+    if (store && store.pricesIncludeVat !== undefined) return store.pricesIncludeVat !== false;
+    return !store || store.vatIncluded !== false;
+  }
   const r2 = (n) => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
   const clip = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n);
   const num = (v) => (v === null || v === undefined || v === '' || isNaN(Number(v)) ? null : Number(v));
@@ -143,10 +153,14 @@
     }
     const deliveryFee = order.type === 'delivery' ? r2(num(store.deliveryFee) || 0) : 0;
     const base = r2(subtotal - discount + deliveryFee);
-    const vat = store.vatIncluded === false ? r2(base * VAT_RATE) : 0;
+    const rate = vatRate(store) / 100;
+    const incl = pricesIncludeVat(store);
+    const vat = incl ? 0 : r2(base * rate);
     const total = r2(base + vat);
-    const vatInside = store.vatIncluded === false ? 0 : r2(base - base / (1 + VAT_RATE));
-    return { ok: errors.length === 0, errors, lines, subtotal, discount, coupon, couponError, deliveryFee, vat, vatInside, total,
+    const vatInside = incl ? r2(base - base / (1 + rate)) : 0;
+    const vatAmount = incl ? vatInside : vat;
+    return { ok: errors.length === 0, errors, lines, subtotal, discount, coupon, couponError, deliveryFee, vat, vatInside,
+      vatAmount, vatRate: vatRate(store), pricesIncludeVat: incl, beforeVat: r2(total - vatAmount), total,
       count: lines.reduce((a, l) => a + l.qty, 0) };
   }
 
@@ -238,13 +252,19 @@
     L.push('المجموع: ' + fmt(priced.subtotal) + ' ' + cur);
     if (priced.discount) L.push('الخصم' + (priced.coupon ? ' (' + priced.coupon.code + ')' : '') + ': −' + fmt(priced.discount) + ' ' + cur);
     if (priced.deliveryFee) L.push('التوصيل: ' + fmt(priced.deliveryFee) + ' ' + cur);
-    if (priced.vat) L.push('الضريبة 15%: ' + fmt(priced.vat) + ' ' + cur);
-    L.push('💰 *الإجمالي: ' + fmt(priced.total) + ' ' + cur + '*' + (store.vatIncluded === false ? '' : ' (شامل الضريبة)'));
+    const rate = priced.vatRate != null ? priced.vatRate : vatRate(store);
+    const vatAmount = priced.vatAmount != null ? priced.vatAmount : (priced.vat || priced.vatInside || 0);
+    L.push(bar);
+    L.push('🧾 *' + (store.vatNumber ? 'فاتورة ضريبية مبسطة' : 'إيصال طلب') + (meta && meta.no ? ' #' + meta.no : '') + '*');
+    if (store.vatNumber) L.push('الرقم الضريبي: ' + String(store.vatNumber).replace(/\D/g, ''));
+    L.push('المجموع قبل الضريبة: ' + fmt(priced.beforeVat != null ? priced.beforeVat : r2(priced.total - vatAmount)) + ' ' + cur);
+    L.push('ضريبة القيمة المضافة ' + rate + '%: ' + fmt(vatAmount) + ' ' + cur);
+    L.push('💰 *الإجمالي شامل الضريبة: ' + fmt(priced.total) + ' ' + cur + '*');
     if (order.note) L.push('📝 ملاحظة: ' + order.note);
     return L.join('\n');
   }
 
-  const api = { VAT_RATE, ORDER_TYPES, TYPE_ORDER, PAYMENT, ASK_PAYMENT, r2, clip, num, fmt, minPrice, isOrderable,
+  const api = { VAT_RATE, vatRate, pricesIncludeVat, ORDER_TYPES, TYPE_ORDER, PAYMENT, ASK_PAYMENT, r2, clip, num, fmt, minPrice, isOrderable,
     enabledTypes, enabledPayments, unitPrice, checkCoupon, priceOrder, validateOrder, whatsappText, normPhone , choiceGroups, badgesOf };
   G.ZQPricing = api;
 })(typeof globalThis !== 'undefined' ? globalThis : window);

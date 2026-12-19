@@ -587,8 +587,12 @@
       sw('orderTypes.delivery', ot.delivery, T.delivery.icon + ' ' + T.delivery.label, 'الاسم والجوال والعنوان') +
       (ot.delivery ? '<div class="grid2" style="margin-top:8px">' + fld('deliveryFee', 'رسوم التوصيل', store.deliveryFee || 0, 'inputmode="decimal" data-t="num"') + fld('minOrder', 'الحد الأدنى للتوصيل', store.minOrder || 0, 'inputmode="decimal" data-t="num"') + '</div>' : '') +
       '</div>' +
-      '<div class="acard"><h3>💳 الدفع والضريبة</h3>' + sw('paymentMethods.cash', store.paymentMethods.cash, 'كاش 💵', 'عند الاستلام') + sw('paymentMethods.card', store.paymentMethods.card, 'شبكة 💳', 'عند الاستلام') +
-      sw('vatIncluded', store.vatIncluded !== false, 'الأسعار شاملة الضريبة', 'عند الإيقاف تُضاف 15% في السلة') + '</div>' +
+      '<div class="acard"><h3>💳 الدفع والضريبة والفاتورة</h3>' + sw('paymentMethods.cash', store.paymentMethods.cash, 'كاش 💵', 'عند الاستلام') + sw('paymentMethods.card', store.paymentMethods.card, 'شبكة 💳', 'عند الاستلام') +
+      fld('vatNumber', 'الرقم الضريبي <small>(اختياري، 15 رقمًا؛ بدونه تسمى إيصال طلب)</small>', store.vatNumber || '', 'inputmode="numeric" maxlength="15" dir="ltr" style="text-align:right" placeholder="3101xxxxxxxxx03"') +
+      '<div class="grid2">' + fld('vatRate', 'نسبة الضريبة %', store.vatRate == null ? 15 : store.vatRate, 'inputmode="decimal" data-t="num" maxlength="5"') + '</div>' +
+      sw('pricesIncludeVat', P.pricesIncludeVat(store), 'الأسعار شاملة الضريبة', 'عند الإيقاف تُضاف الضريبة في السلة والفاتورة') +
+      sw('invoiceEnabled', store.invoiceEnabled !== false, 'إصدار فاتورة للزبون', 'تظهر أزرار تحميلها ومشاركتها بعد اعتماد الطلب') +
+      sw('invoiceAutoDownload', store.invoiceAutoDownload !== false, 'تحميل الفاتورة تلقائيًا', 'تُحمَّل عند الزبون فور اعتماد طلبه') + '</div>' +
       '<div class="acard"><h3>🏷️ كوبونات الخصم</h3><div id="cps"></div><button class="btn sm soft" id="cpa" type="button">+ كوبون جديد</button></div>' +
       '<div class="acard"><h3>🔐 الرقم السري</h3><form id="pinf">' + pinFormHTML(false) + '</form></div>' +
       '<button class="btn ghost block" id="lo" type="button">🚪 تسجيل الخروج</button>';
@@ -600,6 +604,9 @@
         if (t === 'num') v = Math.max(0, Number(String(v).replace(/[^\d.]/g, '')) || 0);
         if (t === 'int') v = Math.max(0, parseInt(v, 10) || 0);
         if (el.dataset.k === 'whatsapp') { v = String(v).replace(/\D/g, ''); waWarn(v); }
+        if (el.dataset.k === 'vatNumber') { v = String(v).replace(/\D/g, '').slice(0, 15); el.value = v; }
+        if (el.dataset.k === 'vatRate') v = Math.min(100, v);
+        if (el.dataset.k === 'pricesIncludeVat') store.vatIncluded = v;
         setPath(store, el.dataset.k, v);
         if (el.dataset.k === 'name') $('#tname').textContent = v || 'متجري';
         if (el.dataset.k === 'orderTypes.tables' && v && !store.tables.count) store.tables.count = 10;

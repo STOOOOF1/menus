@@ -314,3 +314,4 @@ main{max-width:var(--maxw);margin:0 auto;padding:4px 12px 120px}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
   .done .ok-ic svg{stroke-dashoffset:0}
 }
+.done .inv-note{font-size:12.5px;margin:8px 0 0}

@@ -296,9 +296,9 @@
     h += '<div class="sum"><div><span>المجموع</span><span>' + ZQ.money(pr.subtotal, store) + '</span></div>' +
       (pr.discount ? '<div class="disc"><span>الخصم</span><span>−' + ZQ.money(pr.discount, store) + '</span></div>' : '') +
       (S.type === 'delivery' ? '<div><span>التوصيل</span><span>' + (pr.deliveryFee ? ZQ.money(pr.deliveryFee, store) : 'مجاني') + '</span></div>' : '') +
-      (pr.vat ? '<div><span>ضريبة القيمة المضافة 15%</span><span>' + ZQ.money(pr.vat, store) + '</span></div>' : '') +
+      (pr.vat ? '<div><span>ضريبة القيمة المضافة ' + pr.vatRate + '%</span><span>' + ZQ.money(pr.vat, store) + '</span></div>' : '') +
       '<div class="tot"><span>الإجمالي</span><span>' + ZQ.money(pr.total, store) + '</span></div>' +
-      (store.vatIncluded !== false ? '<div class="vatn">الأسعار شاملة الضريبة</div>' : '') + '</div>';
+      (pr.pricesIncludeVat ? '<div class="vatn">الأسعار شاملة الضريبة ' + pr.vatRate + '% (' + ZQ.money(pr.vatAmount, store) + ')</div>' : '') + '</div>';
     if (S.type === 'delivery' && Number(store.minOrder) && pr.subtotal < Number(store.minOrder)) h += '<div class="closed-note">الحد الأدنى لطلب التوصيل ' + ZQ.moneyText(store.minOrder, store) + '</div>';
     h += '<div id="errs"></div>';
     const open = store.isOpen !== false;
@@ -411,21 +411,38 @@
       const last = { key: res.key, secret: res.secret, no: res.no, type: S.type, ts: Date.now(), arrived: false };
       if (S.type === 'curbside') LS.set('zq_last_order', last);
       S.cart = []; S.note = ''; couponInfo = null; S.coupon = ''; saveCart(); updateCartBar(); refreshBadges();
-      renderDone(res, last);
+      renderDone(res, last, order);
     } catch (e) {
       btn.disabled = false; renderCart();
       showErrs((e.data && e.data.errors) || [e.message || 'تعذّر إرسال الطلب، حاول مرة أخرى']);
     }
   }
 
-  function renderDone(res, last) {
+  function renderDone(res, last, order) {
     const box = $('#cart', sheet.body);
     const curb = last.type === 'curbside';
+    const inv = window.ZQInvoice ? ZQInvoice.settings(store) : { enabled: false };
+    const meta = { no: res.no, ts: last.ts };
+    const canShare = inv.enabled && order && res.priced && ZQInvoice.canShare(store, order, res.priced, meta);
     box.innerHTML = '<div class="done"><div class="ok-ic">' + ICONS.check + '</div><h2>تم استلام طلبك</h2><div class="no">#' + res.no + '</div>' +
-      '<p>الإجمالي ' + ZQ.moneyText(res.total, store) + '. أرسل الطلب على واتساب المحل ليصلهم بالتفاصيل كاملة.</p>' +
-      '<a class="btn wa block" id="wa" target="_blank" rel="noopener" href="' + ZQ.waLink(store.whatsapp, res.whatsappText) + '">' + ZQ.WA_ICON + ' أرسل الطلب على واتساب</a>' +
+      '<p>الإجمالي ' + ZQ.moneyText(res.total, store) + '. أرسل الطلب على واتساب المحل ليصلهم بالتفاصيل والفاتورة كاملة.</p>' +
+      '<a class="btn wa block" id="wa" target="_blank" rel="noopener" href="' + ZQ.waLink(store.whatsapp, res.whatsappText) + '">' + ZQ.WA_ICON + ' أرسل الطلب والفاتورة على واتساب</a>' +
+      (inv.enabled ? '<button class="btn ghost block" id="invdl" type="button">🧾 تحميل الفاتورة</button>' +
+        (canShare ? '<button class="btn ghost block" id="invsh" type="button">📤 مشاركة ملف الفاتورة (واتساب)</button>' : '') +
+        '<p class="inv-note" id="invnote"></p>' : '') +
       (curb ? '<div class="arrive" id="arr"><p>🚗 إذا وصلت عند المحل اضغط الزر ونطلع لك الطلب</p><button class="btn primary block" id="iam" type="button">وصلت 🚗</button></div>' : '') +
       '<button class="btn ghost block" id="again" type="button">طلب جديد</button></div>';
+    if (inv.enabled && order && res.priced) {
+      $('#invdl', box).onclick = () => { try { ZQInvoice.download(store, order, res.priced, meta); } catch (e) { ZQ.toast('تعذّر تحميل الفاتورة', 'err'); } };
+      if (canShare) $('#invsh', box).onclick = async () => { try { await ZQInvoice.share(store, order, res.priced, meta); } catch (e) { if (e && e.name !== 'AbortError') ZQ.toast('تعذّرت المشاركة، حمّل الفاتورة وأرفقها يدويًا', 'err'); } };
+      if (inv.autoDownload) {
+        /* تحميل تلقائي بعد اعتماد الطلب، دون حجب إرسال الواتساب */
+        setTimeout(() => {
+          try { ZQInvoice.download(store, order, res.priced, meta); const n = $('#invnote', box); if (n) n.textContent = 'حُمّلت فاتورتك تلقائيًا، وزر التحميل فوق إن احتجتها مرة أخرى.'; }
+          catch (e) { const n = $('#invnote', box); if (n) n.textContent = 'اضغط «تحميل الفاتورة» لحفظ فاتورتك.'; }
+        }, 600);
+      }
+    }
     $('#again', box).onclick = () => sheet.close();
     if (curb) $('#iam', box).onclick = (e) => sendArrived(e.currentTarget, $('#arr', box));
   }

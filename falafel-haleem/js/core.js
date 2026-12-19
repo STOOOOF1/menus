@@ -308,7 +308,7 @@
       const no = LS.get(PV.seq, 1000) + 1; LS.set(PV.seq, no);
       const key = 'o-' + Date.now() + '-' + uid(), secret = uid() + uid();
       const order = Object.assign({ key, no, createdAt: Date.now(), status: 'new', arrived: false, secret }, v.clean,
-        { lines: v.priced.lines, subtotal: v.priced.subtotal, discount: v.priced.discount, coupon: v.priced.coupon, deliveryFee: v.priced.deliveryFee, vat: v.priced.vat, total: v.priced.total });
+        { lines: v.priced.lines, subtotal: v.priced.subtotal, discount: v.priced.discount, coupon: v.priced.coupon, deliveryFee: v.priced.deliveryFee, vat: v.priced.vat, vatAmount: v.priced.vatAmount, vatRate: v.priced.vatRate, beforeVat: v.priced.beforeVat, total: v.priced.total });
       const all = LS.get(PV.orders, []); all.push(order); LS.set(PV.orders, all.slice(-300));
       return { ok: true, key, no, secret, total: v.priced.total, priced: v.priced, whatsappText: P.whatsappText(m.store, v.clean, v.priced, { no }) };
     },

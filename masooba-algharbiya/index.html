@@ -1,16 +1,28 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>معصوبة الغربية</title>
-<meta name="description" content="القائمة الإلكترونية لمعصوبة الغربية — اطلب عبر واتساب">
-<meta name="theme-color" content="#7A4A22">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="../shared/css/style.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5B6B4C">
+<meta name="description" content="المنيو الإلكترونية — اطلب بسهولة من جوالك">
+<title>المنيو</title>
+<link rel="preload" href="../shared/fonts/Tajawal-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍽️%3C/text%3E%3C/svg%3E">
 </head>
-<body>
-<div id="app"></div>
-<script type="module" src="../shared/js/shop.mjs"></script>
+<body data-page="shop">
+<div id="app">
+  <div class="sk sk-hero" aria-hidden="true"></div>
+  <main aria-busy="true" aria-label="جارٍ التحميل">
+    <div class="grid" style="margin-top:16px"><div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-card"></div></div>
+  </main>
+</div>
+<noscript><p style="text-align:center;padding:30px">فعّل JavaScript لعرض المنيو.</p></noscript>
+<script src="js/pricing.js"></script>
+<script src="js/vendor/qrcode.js"></script>
+<script src="js/core.js"></script>
+<script src="js/invoice.js"></script>
+<script src="js/shop.js"></script>
 </body>
 </html>

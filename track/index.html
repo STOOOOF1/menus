@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../shared/fonts/tajawal.css">
 <style>
   :root{--p:#0F766E;--bg:#F6F7F5;--card:#fff;--ink:#1C2321;--mute:#66706D;--line:#E3E7E5;
-    --s1:#2563EB;--s2:#16A34A;--s3:#DC2626;--s4:#9CA3AF}
+    --s1:#2563EB;--s2:#16A34A;--s3:#DC2626;--s4:#9CA3AF;--s5:#7C3AED}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:30px}
   a{color:inherit;text-decoration:none}
@@ -17,7 +17,7 @@
   header h1{font-size:23px;font-weight:800}
   header p{opacity:.85;font-size:14px;margin-top:4px}
   .wrap{max-width:760px;margin:0 auto;padding:0 14px}
-  .stats{margin-top:-38px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:var(--card);border-radius:16px;padding:10px;box-shadow:0 6px 24px rgba(0,0,0,.07)}
+  .stats{margin-top:-38px;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;background:var(--card);border-radius:16px;padding:10px;box-shadow:0 6px 24px rgba(0,0,0,.07)}
   .stat{border:0;background:none;border-radius:10px;padding:6px 2px;text-align:center;cursor:pointer}
   .stat b{display:block;font-size:20px;font-weight:800}
   .stat span{font-size:12px;color:var(--mute)}
@@ -36,12 +36,17 @@
   .links a.wa{border-color:#25D366;color:#128C4A}
   .links button{font-size:13px;font-weight:700;border:1px solid var(--p);color:var(--p);background:var(--card);border-radius:999px;padding:6px 12px;cursor:pointer}
   .links button:disabled{opacity:.55;cursor:wait}
-  .btns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+  .btns{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+  @media(max-width:560px){.stats{grid-template-columns:repeat(3,1fr)}.btns{grid-template-columns:repeat(3,1fr)}}
   .st{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:10px 2px;font-size:13px;font-weight:700;cursor:pointer;color:var(--mute)}
   .st.on{background:var(--c);border-color:var(--c);color:#fff}
   .when{font-size:12px;color:var(--mute);margin-top:8px}
   .note{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:14px;background:var(--bg);outline:none;resize:vertical;min-height:40px}
   .note:focus{border-color:var(--p)}
+  .rep{display:flex;align-items:center;gap:8px;margin-top:10px}
+  .rep label{font-size:13px;font-weight:700;color:var(--mute);flex:none}
+  .rep input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:14px;background:var(--bg);outline:none}
+  .rep input:focus{border-color:var(--p)}
   .empty{text-align:center;color:var(--mute);padding:40px 10px;background:var(--card);border-radius:16px}
   .tools{display:flex;gap:8px;justify-content:center;margin-top:22px;flex-wrap:wrap}
   .tools button,.tools label{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer}
@@ -66,7 +71,8 @@ const ST = {
   sent:     { label: 'تم المراسلة', c: 'var(--s1)' },
   visited:  { label: 'تمت الزيارة', c: 'var(--s2)' },
   refused:  { label: 'رفض',          c: 'var(--s3)' },
-  noreply:  { label: 'لا استجابة',   c: 'var(--s4)' }
+  noreply:  { label: 'لا استجابة',   c: 'var(--s4)' },
+  agreed:   { label: 'تم الاتفاق',   c: 'var(--s5)' }
 };
 const KEY = 'zarraqai:track';
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
@@ -78,9 +84,10 @@ const base = new URL('../', location.href).href;
 
 let menus = [], data = load(), filter = 'all';
 
-function offer(m, phone) {
+function offer(m, phone, rep) {
   const link = base + m.slug + '/';
-  const t = `السلام عليكم ورحمة الله 🌷\nأخوكم مصطفى من zarraqai.\n\nجهّزت لـ«${m.name}» منيو إلكترونية كاملة، تفضّلوا شوفوها وجرّبوها:\n👈 ${link}\n\nالزبون يفتحها من جواله أو يمسح الـQR، يختار طلبه، ويوصلكم الطلب جاهز على واتساب.\n\n💰 كل هذا بـ 100 ريال فقط مرة واحدة، بلا اشتراك وبلا عمولة، وهو سعر تأسيسي لأول عشرة عملاء. ويشمل: لوحة تحكم برقم سري تعدّلون فيها المنتجات والأسعار والصور والألوان بأنفسكم، وإدارة الطلبات، وكوبونات خصم، واستلام في السيارة، ومنيو ورقية ولوحة QR للطباعة تُدار من اللوحة نفسها.\n\nإذا أعجبتكم راسلوني هنا، وبالتوفيق 🍔`;
+  const sender = (rep || '').trim() || 'مصطفى';
+  const t = `السلام عليكم ورحمة الله 🌷\nأخوكم ${sender} من zarraqai.\n\nجهّزت لـ«${m.name}» منيو إلكترونية كاملة، تفضّلوا شوفوها وجرّبوها:\n👈 ${link}\n\nالزبون يفتحها من جواله أو يمسح الـQR، يختار طلبه، ويوصلكم الطلب جاهز على واتساب.\n\n💰 كل هذا بـ 100 ريال فقط مرة واحدة، بلا اشتراك وبلا عمولة، وهو سعر تأسيسي لأول عشرة عملاء. ويشمل: لوحة تحكم برقم سري تعدّلون فيها المنتجات والأسعار والصور والألوان بأنفسكم، وإدارة الطلبات، وكوبونات خصم، واستلام في السيارة، ومنيو ورقية ولوحة QR للطباعة تُدار من اللوحة نفسها.\n\nإذا أعجبتكم راسلوني هنا، وبالتوفيق 🍔`;
   return `https://wa.me/${phone}?text=${encodeURIComponent(t)}`;
 }
 
@@ -101,9 +108,10 @@ function render() {
     return `<div class="card" style="--c:${esc(m.color || '#0F766E')};--sc:${s ? s.c : 'var(--line)'}">
       <div class="top"><div class="logo">${esc(m.logo || '🍽️')}</div>
         <div><div class="name">${esc(m.name)}</div><div class="meta">${[TYPES[m.type], m.city, m.visible === false ? 'مخفية من الفهرس' : ''].filter(Boolean).map(esc).join(' · ')}</div></div></div>
-      <div class="links"><a href="../${esc(m.slug)}/" target="_blank">فتح القائمة</a>${Array.isArray(m.files) && m.files.length ? `<button data-zip="${esc(m.slug)}">⬇️ تنزيل المنيو مضغوطًا</button>` : ''}${m.phone ? `<a class="wa" href="${offer(m, m.phone)}" target="_blank">رسالة العرض</a>` : ''}${/^https:\/\//.test(m.location || '') ? `<a href="${esc(m.location)}" target="_blank" rel="noopener">📍 الموقع</a>` : `<a href="https://www.google.com/maps/search/${encodeURIComponent(m.name + ' ' + (m.city || ''))}" target="_blank" rel="noopener" style="color:var(--mute)">📍 بحث في الخرائط</a>`}</div>
+      <div class="links"><a href="../${esc(m.slug)}/" target="_blank">فتح القائمة</a>${Array.isArray(m.files) && m.files.length ? `<button data-zip="${esc(m.slug)}">⬇️ تنزيل المنيو مضغوطًا</button>` : ''}${m.phone ? `<a class="wa" data-wa="${esc(m.slug)}" href="${offer(m, m.phone, d.rep)}" target="_blank">رسالة العرض</a>` : ''}${/^https:\/\//.test(m.location || '') ? `<a href="${esc(m.location)}" target="_blank" rel="noopener">📍 الموقع</a>` : `<a href="https://www.google.com/maps/search/${encodeURIComponent(m.name + ' ' + (m.city || ''))}" target="_blank" rel="noopener" style="color:var(--mute)">📍 بحث في الخرائط</a>`}</div>
       <div class="btns">${Object.entries(ST).map(([k, v]) => `<button class="st ${d.status === k ? 'on' : ''}" style="--c:${v.c}" data-s="${esc(m.slug)}" data-k="${k}">${v.label}</button>`).join('')}</div>
       ${d.at ? `<div class="when">آخر تحديث: ${new Date(d.at).toLocaleString('ar-SA-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' })}</div>` : ''}
+      <div class="rep"><label for="rep-${esc(m.slug)}">المندوب</label><input id="rep-${esc(m.slug)}" data-rep="${esc(m.slug)}" type="text" value="${esc(d.rep || '')}" placeholder="اسم المندوب الذي سيذهب للمحل"></div>
       <textarea class="note" data-n="${esc(m.slug)}" placeholder="ملاحظة (اسم المسؤول، موعد الزيارة…)">${esc(d.note || '')}</textarea>
     </div>`;
   }).join('') : '<div class="empty">لا توجد قوائم هنا</div>';
@@ -116,6 +124,17 @@ function render() {
   document.querySelectorAll('[data-zip]').forEach(b => b.onclick = () => {
     const m = menus.find(x => x.slug === b.dataset.zip);
     if (m) downloadMenuZip(m, b);
+  });
+  document.querySelectorAll('[data-rep]').forEach(inp => {
+    inp.oninput = () => {
+      const slug = inp.dataset.rep;
+      const d = data[slug] || (data[slug] = {});
+      d.rep = inp.value.trim(); save(data);
+      const m = menus.find(x => x.slug === slug);
+      const a = document.querySelector(`[data-wa="${CSS.escape(slug)}"]`);
+      if (m && m.phone && a) a.href = offer(m, m.phone, d.rep);
+    };
+    inp.onchange = () => toast('حُفظ اسم المندوب');
   });
   document.querySelectorAll('.note').forEach(t => t.onchange = () => {
     const d = data[t.dataset.n] || (data[t.dataset.n] = {});

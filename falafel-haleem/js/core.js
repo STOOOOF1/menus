@@ -271,11 +271,18 @@
   const delay = (ms) => new Promise((r) => setTimeout(r, ms));
   async function pvMenu() {
     let m = LS.get(PV.menu, null);
-    if (m) return m;
-    try { const r = await fetch('menu.json', { cache: 'no-store' }); if (!r.ok) throw 0; m = await r.json(); }
-    catch (e) { await ZQ.loadSeed(); m = JSON.parse(JSON.stringify(W.ZQ_SEED || { store: { name: 'متجر' }, categories: [], products: [] })); }
-    LS.set(PV.menu, m);
-    return m;
+    try {
+      const r = await fetch('menu.json', { cache: 'no-store' }); if (!r.ok) throw 0;
+      const fresh = await r.json();
+      /* تصحيح بيانات المحل المنشورة يصل لزائر سابق: إصدار بيانات أعلى يستبدل نسخة المعاينة القديمة */
+      if (!m || Number(fresh.store && fresh.store.dataVersion || 0) > Number(m.store && m.store.dataVersion || 0)) { m = fresh; LS.set(PV.menu, m); }
+      return m;
+    } catch (e) {
+      if (m) return m;
+      await ZQ.loadSeed(); m = JSON.parse(JSON.stringify(W.ZQ_SEED || { store: { name: 'متجر' }, categories: [], products: [] }));
+      LS.set(PV.menu, m);
+      return m;
+    }
   }
   const pvAdmin = () => sessionStorage.getItem(skey(TOKEN_KEY)) === 'preview';
   const preview = {

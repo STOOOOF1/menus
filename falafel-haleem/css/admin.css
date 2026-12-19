@@ -256,3 +256,42 @@ body[data-page="admin"]{background:#F3F1ED}
 .sp-st .sp-qr{width:130px;margin:0 auto 6px;box-shadow:none;padding:0}
 .sp-st b{display:block;color:var(--p-ink)}.sp-st small{color:var(--muted);font-weight:600}
 @media print{.pprev,.sprev{background:#fff;padding:0}.pp-page{max-width:none;box-shadow:none}.sp-card{box-shadow:none;break-after:page}}
+
+/* الهوية والطباعة على الجوال: لا تمرير أفقي ولا معاينة أوسع من الشاشة */
+@media(max-width:640px){
+  .view{padding:14px 10px 28px;overflow-x:clip}
+  .acard{padding:14px 12px;min-width:0}
+  .look,.look>*,.mockcol{min-width:0;max-width:100%}
+  .mockframe{width:100%;max-width:340px;padding:8px;border-radius:28px}
+  .mock{height:520px;border-radius:22px}
+  .swatches{grid-template-columns:1fr 1fr}
+  .swb{min-width:0;padding:9px}.swb b,.swb small{overflow-wrap:anywhere}
+  .themes{grid-template-columns:1fr 1fr}.thb{min-width:0;padding:10px}
+  .custom-c{flex-wrap:wrap}.custom-c .inp{flex:1;min-width:110px;max-width:none}
+  .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .segb{min-width:0;width:100%;padding:8px 6px;white-space:normal;line-height:1.35}
+  .grid2{grid-template-columns:1fr}
+  .btnrow>.btn,.btnrow>a.btn{flex:1 1 140px;white-space:normal;text-align:center}
+  .qrwrap{flex-direction:column;align-items:stretch;gap:12px}
+  .qrbox{width:min(190px,72vw);height:auto;aspect-ratio:1;margin:0 auto}
+  .qrinfo{min-width:0;width:100%}
+  .pprev,.sprev{padding:8px;overflow-x:hidden;overflow-y:auto}
+  .pp-page,.pp-page.pp-a5,.pp-page.pp-fold{width:100%;max-width:100%;padding:12px;font-size:12.5px}
+  .pp-h{margin:-12px -12px 10px;padding:10px 12px;gap:8px}
+  .pp-logo{width:38px;height:38px;font-size:21px}.pp-grow{min-width:0}.pp-grow b{font-size:16px;overflow-wrap:anywhere}
+  .pp-qr{width:48px;flex:none}
+  .pp-cols{column-count:1!important;column-rule:0}
+  .pp-i>img{width:38px;height:38px}
+  .pp-r>span:first-child{min-width:0;overflow-wrap:anywhere}
+  .sp-wrap{gap:10px}
+  .sp-card{width:min(280px,100%)}
+  .sp-stick .sp-st{width:min(190px,100%)}
+  .sp-qr{width:min(170px,72vw)}
+  .sp-steps{flex-wrap:wrap;padding:0 8px}
+  .nav button{font-size:10.5px;line-height:1.25;padding-inline:2px;overflow-wrap:anywhere}
+}
+@media(max-width:380px){
+  .swatches,.themes{grid-template-columns:1fr}
+  .seg{grid-template-columns:1fr 1fr}
+  .view h2.vt{font-size:20px}
+}

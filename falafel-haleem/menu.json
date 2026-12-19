@@ -1,7 +1,7 @@
 {
  "store": {
   "name": "فلافل حليم",
-  "tagline": "فلافل وساندوتشات طازجة",
+  "tagline": "",
   "logo": "🥙",
   "logoImage": "",
   "currency": "ر.س",
@@ -45,16 +45,8 @@
    "invite": "امسح الرمز واطلب من جوالك",
    "colorMode": "brand"
   },
-  "coupons": [
-   {
-    "code": "WELCOME10",
-    "type": "percent",
-    "value": 10,
-    "minOrder": 20,
-    "maxDiscount": 15,
-    "active": true
-   }
-  ]
+  "coupons": [],
+  "dataVersion": 2
  },
  "categories": [
   {
@@ -131,8 +123,7 @@
    "imageSource": "generated",
    "available": true,
    "needsReview": false,
-   "order": 1,
-   "badge": "popular"
+   "order": 1
   },
   {
    "id": "p2",
@@ -216,8 +207,7 @@
    "imageSource": "generated",
    "available": true,
    "needsReview": false,
-   "order": 3,
-   "badge": "popular"
+   "order": 3
   },
   {
    "id": "p4",
@@ -303,7 +293,7 @@
    "addons": [],
    "addonGroups": [],
    "emoji": "🥙",
-   "image": "../shared/library/shawarma.webp",
+   "image": "../shared/library/falafel.webp",
    "imageSource": "library",
    "available": true,
    "needsReview": false,
@@ -386,8 +376,7 @@
    "imageSource": "library",
    "available": true,
    "needsReview": false,
-   "order": 12,
-   "badge": "popular"
+   "order": 12
   },
   {
    "id": "p13",

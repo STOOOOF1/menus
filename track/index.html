@@ -34,6 +34,8 @@
   .links{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
   .links a{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
   .links a.wa{border-color:#25D366;color:#128C4A}
+  .links button{font-size:13px;font-weight:700;border:1px solid var(--p);color:var(--p);background:var(--card);border-radius:999px;padding:6px 12px;cursor:pointer}
+  .links button:disabled{opacity:.55;cursor:wait}
   .btns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
   .st{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:10px 2px;font-size:13px;font-weight:700;cursor:pointer;color:var(--mute)}
   .st.on{background:var(--c);border-color:var(--c);color:#fff}
@@ -78,7 +80,7 @@ let menus = [], data = load(), filter = 'all';
 
 function offer(m, phone) {
   const link = base + m.slug + '/';
-  const t = `السلام عليكم ورحمة الله 🌷\nأخوكم مصطفى من zarraqai.\n\nجهّزت لـ«${m.name}» منيو إلكترونية كاملة، تفضّلوا شوفوها وجرّبوها:\n👈 ${link}\n\nالزبون يفتحها من جواله أو يمسح الـQR، يختار طلبه، ويوصلكم الطلب جاهز على واتساب.\n\n💰 المنيو الإلكترونية المرتبطة بواتسابكم مباشرة بـ 100 ريال فقط، تدفعونها مرة واحدة.${m.hasPrint ? '\n🎁 والمنيو الورقية PDF (فيها رمز QR وجاهزة للطباعة) هدية مجانية لكم.' : ''}\n\n✨ وفيه إضافات اختيارية بأسعار رمزية جدًا: لوحة تحكم، وإدارة الطلبات، والاستلام في السيارة، ودومين خاص باسمكم… وغيرها حسب حاجتكم.\n\nإذا أعجبتكم راسلوني هنا، وبالتوفيق 🍔`;
+  const t = `السلام عليكم ورحمة الله 🌷\nأخوكم مصطفى من zarraqai.\n\nجهّزت لـ«${m.name}» منيو إلكترونية كاملة، تفضّلوا شوفوها وجرّبوها:\n👈 ${link}\n\nالزبون يفتحها من جواله أو يمسح الـQR، يختار طلبه، ويوصلكم الطلب جاهز على واتساب.\n\n💰 كل هذا بـ 100 ريال فقط مرة واحدة، بلا اشتراك وبلا عمولة، وهو سعر تأسيسي لأول عشرة عملاء. ويشمل: لوحة تحكم برقم سري تعدّلون فيها المنتجات والأسعار والصور والألوان بأنفسكم، وإدارة الطلبات، وكوبونات خصم، واستلام في السيارة، ومنيو ورقية ولوحة QR للطباعة تُدار من اللوحة نفسها.\n\nإذا أعجبتكم راسلوني هنا، وبالتوفيق 🍔`;
   return `https://wa.me/${phone}?text=${encodeURIComponent(t)}`;
 }
 
@@ -99,7 +101,7 @@ function render() {
     return `<div class="card" style="--c:${esc(m.color || '#0F766E')};--sc:${s ? s.c : 'var(--line)'}">
       <div class="top"><div class="logo">${esc(m.logo || '🍽️')}</div>
         <div><div class="name">${esc(m.name)}</div><div class="meta">${[TYPES[m.type], m.city, m.visible === false ? 'مخفية من الفهرس' : ''].filter(Boolean).map(esc).join(' · ')}</div></div></div>
-      <div class="links"><a href="../${esc(m.slug)}/" target="_blank">فتح القائمة</a>${m.phone ? `<a class="wa" href="${offer(m, m.phone)}" target="_blank">رسالة العرض</a>` : ''}${/^https:\/\//.test(m.location || '') ? `<a href="${esc(m.location)}" target="_blank" rel="noopener">📍 الموقع</a>` : `<a href="https://www.google.com/maps/search/${encodeURIComponent(m.name + ' ' + (m.city || ''))}" target="_blank" rel="noopener" style="color:var(--mute)">📍 بحث في الخرائط</a>`}</div>
+      <div class="links"><a href="../${esc(m.slug)}/" target="_blank">فتح القائمة</a>${Array.isArray(m.files) && m.files.length ? `<button data-zip="${esc(m.slug)}">⬇️ تنزيل المنيو مضغوطًا</button>` : ''}${m.phone ? `<a class="wa" href="${offer(m, m.phone)}" target="_blank">رسالة العرض</a>` : ''}${/^https:\/\//.test(m.location || '') ? `<a href="${esc(m.location)}" target="_blank" rel="noopener">📍 الموقع</a>` : `<a href="https://www.google.com/maps/search/${encodeURIComponent(m.name + ' ' + (m.city || ''))}" target="_blank" rel="noopener" style="color:var(--mute)">📍 بحث في الخرائط</a>`}</div>
       <div class="btns">${Object.entries(ST).map(([k, v]) => `<button class="st ${d.status === k ? 'on' : ''}" style="--c:${v.c}" data-s="${esc(m.slug)}" data-k="${k}">${v.label}</button>`).join('')}</div>
       ${d.at ? `<div class="when">آخر تحديث: ${new Date(d.at).toLocaleString('ar-SA-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' })}</div>` : ''}
       <textarea class="note" data-n="${esc(m.slug)}" placeholder="ملاحظة (اسم المسؤول، موعد الزيارة…)">${esc(d.note || '')}</textarea>
@@ -111,10 +113,68 @@ function render() {
     d.status = d.status === b.dataset.k ? '' : b.dataset.k;
     d.at = Date.now(); save(data); render();
   });
+  document.querySelectorAll('[data-zip]').forEach(b => b.onclick = () => {
+    const m = menus.find(x => x.slug === b.dataset.zip);
+    if (m) downloadMenuZip(m, b);
+  });
   document.querySelectorAll('.note').forEach(t => t.onchange = () => {
     const d = data[t.dataset.n] || (data[t.dataset.n] = {});
     d.note = t.value.trim(); save(data); toast('حُفظت الملاحظة');
   });
+}
+
+/* ── تنزيل المنيو مضغوطًا: ZIP يُبنى في المتصفح بلا مكتبات خارجية ──
+   GitHub Pages ثابت ولا يعرف ملفات المجلد، فقائمة ملفات كل منيو مسجلة
+   في menus.json (حقل files) شاملة اعتماديات shared/، وتُجلب وتُضغط هنا.
+   بنية المضغوط تحفظ المسارات كما هي (<slug>/ وshared/) فتعمل الروابط النسبية. */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c; } return t; })();
+const crc32 = u8 => { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_T[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zipStore(entries) { // entries: [{name, data:Uint8Array}] بلا ضغط (STORE)
+  const enc = new TextEncoder(), chunks = [], central = []; let offset = 0;
+  const now = new Date(), dosT = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
+  const dosD = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+  for (const e of entries) {
+    const name = enc.encode(e.name), crc = crc32(e.data), size = e.data.length;
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true);
+    lh.setUint16(10, dosT, true); lh.setUint16(12, dosD, true);
+    lh.setUint32(14, crc, true); lh.setUint32(18, size, true); lh.setUint32(22, size, true);
+    lh.setUint16(26, name.length, true);
+    chunks.push(new Uint8Array(lh.buffer), name, e.data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true);
+    ch.setUint16(8, 0x0800, true); ch.setUint16(12, dosT, true); ch.setUint16(14, dosD, true);
+    ch.setUint32(16, crc, true); ch.setUint32(20, size, true); ch.setUint32(24, size, true);
+    ch.setUint16(28, name.length, true); ch.setUint32(42, offset, true);
+    central.push(new Uint8Array(ch.buffer), name);
+    offset += 30 + name.length + size;
+  }
+  const cdSize = central.reduce((a, c) => a + c.length, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true);
+  end.setUint16(8, entries.length, true); end.setUint16(10, entries.length, true);
+  end.setUint32(12, cdSize, true); end.setUint32(16, offset, true);
+  return new Blob([...chunks, ...central, new Uint8Array(end.buffer)], { type: 'application/zip' });
+}
+async function downloadMenuZip(m, btn) {
+  const files = m.files || [];
+  btn.disabled = true;
+  const entries = [], failed = [];
+  for (let i = 0; i < files.length; i++) {
+    btn.textContent = `⏳ جارٍ تجهيز المضغوط… ${i + 1}/${files.length}`;
+    try {
+      const r = await fetch('../' + files[i], { cache: 'no-cache' });
+      if (!r.ok) throw new Error(r.status);
+      entries.push({ name: files[i], data: new Uint8Array(await r.arrayBuffer()) });
+    } catch { failed.push(files[i]); }
+  }
+  btn.disabled = false; btn.textContent = '⬇️ تنزيل المنيو مضغوطًا';
+  if (failed.length) { toast(`تعذّر جلب ${failed.length} ملف، لم يُنزَّل مضغوط ناقص: ${failed[0]}`); return; }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(zipStore(entries));
+  a.download = m.slug + '-menu.zip';
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast(`نُزّل مضغوط «${m.name}» (${entries.length} ملفًا)`);
 }
 
 document.getElementById('q').oninput = render;

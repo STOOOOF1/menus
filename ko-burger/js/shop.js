@@ -30,27 +30,32 @@
     try {
       await ZQ.api.init();
       menu = await ZQ.api.menu();
+      if (!menu || typeof menu !== 'object') throw new Error('bad menu');
+      if (ZQ.api.mode === 'preview') document.body.classList.add('has-pv');
+      store = (menu.store && typeof menu.store === 'object') ? menu.store : {};
+      ZQ.initLang(store);
+      ZQ.applyStore(store);
+      document.title = (L(store, 'name') || t('menu')) + ' | ' + t('menu');
+      cats = (Array.isArray(menu.categories) ? menu.categories : []).filter((c) => c && typeof c === 'object' && !c.hidden).sort((a, b) => (a.order || 0) - (b.order || 0));
+      prods = (Array.isArray(menu.products) ? menu.products : []).filter((p) => p && typeof p === 'object' && !p.hidden).sort((a, b) => (a.order || 0) - (b.order || 0));
+      cartKey = 'zq_cart_' + encodeURIComponent(store.name || 'x').slice(0, 40);
+      /* بيانات محفوظة من إصدار سابق قد تكون فاسدة الشكل: تجاهلها بدل إيقاف المنيو */
+      const savedRaw = LS.get(cartKey, {});
+      const saved = (savedRaw && typeof savedRaw === 'object' && !Array.isArray(savedRaw)) ? savedRaw : {};
+      S.cart = (Array.isArray(saved.cart) ? saved.cart : []).filter((l) => l && typeof l === 'object' && P.isOrderable(prods.find((p) => p.id === l.productId)));
+      const custRaw = LS.get('zq_customer', {});
+      const cust = (custRaw && typeof custRaw === 'object' && !Array.isArray(custRaw)) ? custRaw : {};
+      if (cust.customer && typeof cust.customer === 'object') Object.assign(S.customer, cust.customer);
+      if (cust.car && typeof cust.car === 'object') Object.assign(S.car, cust.car);
+      const types = P.enabledTypes(store);
+      const tableNo = parseInt(qs.get('table'), 10);
+      if (tableNo > 0 && store.orderTypes && store.orderTypes.tables) { S.type = 'tables'; S.table = tableNo; S.tableFromUrl = true; }
+      else if (store.orderTypes && store.orderTypes.dinein && tableNo > 0) { S.type = 'dinein'; }
+      else S.type = types.indexOf(saved.type) > -1 ? saved.type : types[0] || null;
+      const pays = P.enabledPayments(store);
+      S.payment = pays.indexOf(cust.payment) > -1 ? cust.payment : (pays.length === 1 ? pays[0] : null);
+      render();
     } catch (e) { return renderError(e); }
-    if (ZQ.api.mode === 'preview') document.body.classList.add('has-pv');
-    store = menu.store || {};
-    ZQ.initLang(store);
-    ZQ.applyStore(store);
-    document.title = (L(store, 'name') || t('menu')) + ' | ' + t('menu');
-    cats = (menu.categories || []).filter((c) => !c.hidden).sort((a, b) => (a.order || 0) - (b.order || 0));
-    prods = (menu.products || []).filter((p) => !p.hidden).sort((a, b) => (a.order || 0) - (b.order || 0));
-    cartKey = 'zq_cart_' + encodeURIComponent(store.name || 'x').slice(0, 40);
-    const saved = LS.get(cartKey, {});
-    S.cart = (saved.cart || []).filter((l) => P.isOrderable(prods.find((p) => p.id === l.productId)));
-    const cust = LS.get('zq_customer', {});
-    Object.assign(S.customer, cust.customer || {}); Object.assign(S.car, cust.car || {});
-    const types = P.enabledTypes(store);
-    const t = parseInt(qs.get('table'), 10);
-    if (t > 0 && store.orderTypes && store.orderTypes.tables) { S.type = 'tables'; S.table = t; S.tableFromUrl = true; }
-    else if (store.orderTypes && store.orderTypes.dinein && t > 0) { S.type = 'dinein'; }
-    else S.type = types.indexOf(saved.type) > -1 ? saved.type : types[0] || null;
-    const pays = P.enabledPayments(store);
-    S.payment = pays.indexOf(cust.payment) > -1 ? cust.payment : (pays.length === 1 ? pays[0] : null);
-    render();
   }
 
   function renderError(e) {

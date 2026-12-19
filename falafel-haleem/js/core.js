@@ -312,12 +312,15 @@
   /* المعاينة: نفس واجهة الخادم لكن في localStorage، لتجربة القالب بلا خادم */
   const PV = { menu: 'zq_pv_menu', orders: 'zq_pv_orders', pin: 'zq_pv_pin', seq: 'zq_pv_seq' };
   const delay = (ms) => new Promise((r) => setTimeout(r, ms));
+  const validMenu = (m) => m && typeof m === 'object' && m.store && typeof m.store === 'object' && Array.isArray(m.categories) && Array.isArray(m.products);
   async function pvMenu() {
     let m = LS.get(PV.menu, null);
+    if (!validMenu(m)) m = null; /* نسخة معاينة قديمة فاسدة لا توقف المنيو */
     try {
       const r = await fetch('menu.json', { cache: 'no-store' }); if (!r.ok) throw 0;
       const fresh = await r.json();
       /* تصحيح بيانات المحل المنشورة يصل لزائر سابق: إصدار بيانات أعلى يستبدل نسخة المعاينة القديمة */
+      if (!validMenu(fresh)) throw 0;
       if (!m || Number(fresh.store && fresh.store.dataVersion || 0) > Number(m.store && m.store.dataVersion || 0)) { m = fresh; LS.set(PV.menu, m); }
       return m;
     } catch (e) {

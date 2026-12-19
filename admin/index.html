@@ -143,7 +143,7 @@ async function start() {
     stores = JSON.parse(await readFile('menus.json'));
     try {
       const cat = JSON.parse(await readFile('shared/library/catalog.json'));
-      library = (cat.items || []).filter(i => i.ready).map(i => ({ id: i.id, name: i.name, match: i.match || '', url: `../shared/library/${i.id}.webp` }));
+      library = (cat.items || []).filter(i => i.ready).map(i => ({ id: i.id, name: i.name, match: i.match || '', exclude: i.exclude || '', url: `../shared/library/${i.id}.webp` }));
     } catch { library = []; }
   } catch (e) {
     if (e.status === 401) { localStorage.removeItem(KEY); token = ''; return loginView('انتهت صلاحية المفتاح، أدخل مفتاحًا جديدًا.'); }
@@ -200,8 +200,10 @@ function renderMenu() {
 function editProduct(id) {
   const p = menu.products.find(x => x.id === id); if (!p) return;
   const v = view(p);
-  const words = (p.name || '').split(/\s+/);
-  const sugg = library.filter(l => l.match.split(/[|،,]/).some(w => w.trim() && p.name.includes(w.trim())) || words.some(w => w.length > 2 && l.name.split(/\s+/).includes(w)));
+  const norm = t => (t || '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ـ/g, '').trim();
+  const pname = norm(p.name);
+  const hit = l => { try { const m = new RegExp(norm(l.match)).exec(pname); if (!m) return -1; if (l.exclude && new RegExp(norm(l.exclude)).test(pname)) return -1; return m.index; } catch { return -1; } };
+  const sugg = library.map((l, k) => ({ l, k, at: hit(l) })).filter(x => x.at >= 0).sort((a, b) => a.at - b.at || a.k - b.k).map(x => x.l);
   const libList = [...sugg, ...library.filter(l => !sugg.includes(l))];
   $('#sheet').innerHTML = `<h2>${esc(p.name)}</h2>
     <div class="big">${v.url ? `<img src="${esc(v.url)}" alt="">` : esc(p.emoji || '🍽️')}</div>

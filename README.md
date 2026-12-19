@@ -2,8 +2,8 @@
 
 كل القوائم الإلكترونية (منيو) **البسيطة** (صفحة بسلة وواتساب، بلا خادم) في مستودع واحد على GitHub Pages.
 
-- الفهرس: https://stooooof1.github.io/menus/
-- قائمة كل محل: `https://stooooof1.github.io/menus/<store-slug>/`
+- الفهرس: https://stoooof1.github.io/menus/
+- قائمة كل محل: `https://stoooof1.github.io/menus/<store-slug>/`
 
 ## البنية
 
@@ -45,7 +45,7 @@ shared/         كود القالب المشترك بين كل القوائم (c
 `shared/library/` صور موحّدة الأسلوب للأصناف المتكررة (كبدة، تونة، برجر، عصيرات…)، تُستعمل لأي منتج ليس له صورة من المحل.
 
 - `catalog.json`: الأصناف، وكلمات مطابقتها، ووصف التوليد، وهل صورتها جاهزة.
-- صفحة المكتبة (لتوليد الناقص بنسخ الأوصاف): https://stooooof1.github.io/menus/shared/library/
+- صفحة المكتبة (لتوليد الناقص بنسخ الأوصاف): https://stoooof1.github.io/menus/shared/library/
 - الأداة `tools/library.py`:
   - `ingest <مجلد>` يُدخل الصور المولّدة (اسم الملف رقم الصنف مثل `07.png`).
   - `apply --all` يربط منتجات كل المنيوهات التي بلا صورة بصورة المكتبة (`imageSource: "library"`)، ولا يلمس صور المحل.

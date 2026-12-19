@@ -33,6 +33,10 @@
   .stat b{color:var(--c,var(--ink))}
   .search{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;background:var(--card);outline:none}
   .search:focus{border-color:var(--p)}
+  .cities{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .city{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:800;cursor:pointer;color:var(--mute)}
+  .city b{font-weight:800}
+  .city.on{background:var(--p);border-color:var(--p);color:#fff}
   .list{display:grid;gap:12px;margin-top:12px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;border-inline-start:6px solid var(--sc,var(--line))}
   .top{display:flex;gap:12px;align-items:center}
@@ -89,7 +93,8 @@
     <button class="tab" id="tabGuide" role="tab" aria-selected="false">🧭 توجيهات المناديب</button>
   </nav>
   <div id="shopsPane">
-  <input class="search" id="q" type="search" placeholder="ابحث باسم المحل…">
+  <div class="cities" id="cities" role="group" aria-label="تصنيف المدن"></div>
+  <input class="search" id="q" type="search" placeholder="ابحث باسم المحل أو المدينة أو الحي…">
   <div class="list" id="list"></div>
   <button class="install" id="installBtn">📲 تثبيت التطبيق على الجوال</button>
   <p class="hint" id="installHint">لتثبيتها تطبيقًا على أندرويد: افتح قائمة المتصفح ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>
@@ -207,7 +212,15 @@ const toast = t => { const d = document.createElement('div'); d.className = 'toa
 const TYPES = { restaurant: 'مطعم', cafe: 'مقهى', grocery: 'بقالة', chicken: 'دجاج', sweets: 'حلويات' };
 const base = new URL('../', location.href).href;
 
-let menus = [], data = load(), filter = 'all';
+let menus = [], data = load(), filter = 'all', cityFilter = 'all';
+/* مدينة المحل من حقل city في menus.json؛ الفارغ أو غير المثبت «غير محددة» */
+const cityOf = m => {
+  const c = String(m.city || '').trim();
+  if (!c) return 'غير محددة';
+  if (c.includes('المدينة المنورة')) return 'المدينة المنورة';
+  if (c.includes('جدة')) return 'جدة';
+  return c;
+};
 
 function offer(m, phone, rep) {
   const link = base + m.slug + '/';
@@ -226,13 +239,26 @@ function render() {
     `<button class="stat ${filter === k ? 'on' : ''}" data-f="${k}" style="--c:${c}"><b>${counts[k]}</b><span>${l}</span></button>`).join('');
   document.querySelectorAll('.stat').forEach(b => b.onclick = () => { filter = filter === b.dataset.f ? 'all' : b.dataset.f; render(); });
 
-  const shown = menus.filter(m => (filter === 'all' || (data[m.slug]?.status) === filter) && (!q || m.name.includes(q) || m.slug.includes(q)));
+  /* فلتر المدن: الكل، المدينة المنورة، جدة، أي مدينة أخرى مسجلة، وغير محددة إن وجدت */
+  const cityCounts = {};
+  menus.forEach(m => { const c = cityOf(m); cityCounts[c] = (cityCounts[c] || 0) + 1; });
+  const cityNames = ['المدينة المنورة', 'جدة',
+    ...Object.keys(cityCounts).filter(c => !['المدينة المنورة', 'جدة', 'غير محددة'].includes(c)).sort(),
+    ...(cityCounts['غير محددة'] ? ['غير محددة'] : [])];
+  document.getElementById('cities').innerHTML =
+    [['all', 'الكل', menus.length], ...cityNames.map(c => [c, c, cityCounts[c] || 0])]
+      .map(([k, l, n]) => `<button class="city ${cityFilter === k ? 'on' : ''}" data-city="${esc(k)}">${esc(l)} <b>(${n})</b></button>`).join('');
+  document.querySelectorAll('.city').forEach(b => b.onclick = () => { cityFilter = b.dataset.city; render(); });
+
+  const shown = menus.filter(m => (filter === 'all' || (data[m.slug]?.status) === filter)
+    && (cityFilter === 'all' || cityOf(m) === cityFilter)
+    && (!q || m.name.includes(q) || m.slug.includes(q) || cityOf(m).includes(q) || String(m.area || '').includes(q)));
   document.getElementById('list').innerHTML = shown.length ? shown.map(m => {
     const d = data[m.slug] || {};
     const s = ST[d.status];
     return `<div class="card" style="--c:${esc(m.color || '#0F766E')};--sc:${s ? s.c : 'var(--line)'}">
       <div class="top"><div class="logo">${esc(m.logo || '🍽️')}</div>
-        <div><div class="name">${esc(m.name)}</div><div class="meta">${[TYPES[m.type], m.city, m.visible === false ? 'مخفية من الفهرس' : ''].filter(Boolean).map(esc).join(' · ')}</div></div></div>
+        <div><div class="name">${esc(m.name)}</div><div class="meta">${[TYPES[m.type], '📍 ' + cityOf(m), m.area, m.visible === false ? 'مخفية من الفهرس' : ''].filter(Boolean).map(esc).join(' · ')}</div></div></div>
       <div class="links"><a href="../${esc(m.slug)}/" target="_blank">فتح القائمة</a>${Array.isArray(m.files) && m.files.length ? `<button data-zip="${esc(m.slug)}">⬇️ تنزيل المنيو مضغوطًا</button>` : ''}${m.phone ? `<a class="wa" data-wa="${esc(m.slug)}" href="${offer(m, m.phone, d.rep)}" target="_blank">رسالة العرض</a>` : ''}${/^https:\/\//.test(m.location || '') ? `<a href="${esc(m.location)}" target="_blank" rel="noopener">📍 الموقع</a>` : `<a href="https://www.google.com/maps/search/${encodeURIComponent(m.name + ' ' + (m.city || ''))}" target="_blank" rel="noopener" style="color:var(--mute)">📍 بحث في الخرائط</a>`}</div>
       <div class="btns">${Object.entries(ST).map(([k, v]) => `<button class="st ${d.status === k ? 'on' : ''}" style="--c:${v.c}" data-s="${esc(m.slug)}" data-k="${k}">${v.label}</button>`).join('')}</div>
       ${d.at ? `<div class="when">آخر تحديث: ${new Date(d.at).toLocaleString('ar-SA-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' })}</div>` : ''}

@@ -1,7 +1,7 @@
 /* متابعة قوائم zarraqai — service worker
    البيانات (menus.json وmenu.json كل محل) شبكة أولًا حتى لا تقدّم النسخة المخزنة،
    والصفحة نفسها شبكة أولًا مع رجوع للمخزن دون اتصال، والأصول الثابتة مخزن أولًا. */
-const CACHE = 'zarraqai-track-v3';
+const CACHE = 'zarraqai-track-v4';
 const CORE = [
   './',
   './index.html',

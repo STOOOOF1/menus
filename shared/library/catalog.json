@@ -1344,6 +1344,86 @@
    "ready": true,
    "size": 800,
    "source": "generated alrayan 2026-12-20"
+  },
+  {
+   "id": "saltah",
+   "name": "سلتة",
+   "file": "saltah.webp",
+   "match": "سلتة|saltah",
+   "exclude": "فحسة",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-20261220"
+  },
+  {
+   "id": "fahsa",
+   "name": "فحسة",
+   "file": "fahsa.webp",
+   "match": "فحسة|fahsa",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-20261220"
+  },
+  {
+   "id": "aqda-meat",
+   "name": "عقدة لحم",
+   "file": "aqda-meat.webp",
+   "match": "عقدة|aqda",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-20261220"
+  },
+  {
+   "id": "okra-idam",
+   "name": "إيدام بامية",
+   "file": "okra-idam.webp",
+   "match": "بامية|okra",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-20261220"
+  },
+  {
+   "id": "chicken-muthbi",
+   "name": "دجاج مظبي",
+   "file": "chicken-muthbi.webp",
+   "match": "مظبي|muthbi",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-20261220"
+  },
+  {
+   "id": "chicken-madfon",
+   "name": "دجاج مدفون",
+   "file": "chicken-madfon.webp",
+   "match": "مدفون|مدفن|madfon",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-20261220"
+  },
+  {
+   "id": "taqati",
+   "name": "تقاطيع بلدي",
+   "file": "taqati.webp",
+   "match": "تقاطيع|taqati",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-20261220"
+  },
+  {
+   "id": "hashi-meat",
+   "name": "لحم حاشي",
+   "file": "hashi-meat.webp",
+   "match": "حاشي|hashi",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-20261220"
   }
  ],
  "groups": {

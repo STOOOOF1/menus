@@ -1705,6 +1705,536 @@
    "ready": true,
    "size": 800,
    "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "arabic-rice",
+   "name": "arabic-rice",
+   "file": "arabic-rice.webp",
+   "match": "arabic-rice",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "bashawer-rice-plain",
+   "name": "bashawer-rice-plain",
+   "file": "bashawer-rice-plain.webp",
+   "match": "bashawer-rice-plain",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "broast-2pc",
+   "name": "broast-2pc",
+   "file": "broast-2pc.webp",
+   "match": "broast-2pc",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "broast-4pc",
+   "name": "broast-4pc",
+   "file": "broast-4pc.webp",
+   "match": "broast-4pc",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "crispy-burger-meal",
+   "name": "crispy-burger-meal",
+   "file": "crispy-burger-meal.webp",
+   "match": "crispy-burger-meal",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "crispy-burger",
+   "name": "crispy-burger",
+   "file": "crispy-burger.webp",
+   "match": "crispy-burger",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "egg-cheese-sandwich-1",
+   "name": "egg-cheese-sandwich-1",
+   "file": "egg-cheese-sandwich-1.webp",
+   "match": "egg-cheese-sandwich-1",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "egg-cheese-sandwich-2",
+   "name": "egg-cheese-sandwich-2",
+   "file": "egg-cheese-sandwich-2.webp",
+   "match": "egg-cheese-sandwich-2",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "falafel-plate-arabic",
+   "name": "falafel-plate-arabic",
+   "file": "falafel-plate-arabic.webp",
+   "match": "falafel-plate-arabic",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "falafel-plate-large",
+   "name": "falafel-plate-large",
+   "file": "falafel-plate-large.webp",
+   "match": "falafel-plate-large",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "falafel-plate-medium",
+   "name": "falafel-plate-medium",
+   "file": "falafel-plate-medium.webp",
+   "match": "falafel-plate-medium",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "fries-large",
+   "name": "fries-large",
+   "file": "fries-large.webp",
+   "match": "fries-large",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "fries-small",
+   "name": "fries-small",
+   "file": "fries-small.webp",
+   "match": "fries-small",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "garlic-sauce-plain",
+   "name": "garlic-sauce-plain",
+   "file": "garlic-sauce-plain.webp",
+   "match": "garlic-sauce-plain",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "garlic-sauce-spicy",
+   "name": "garlic-sauce-spicy",
+   "file": "garlic-sauce-spicy.webp",
+   "match": "garlic-sauce-spicy",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "grilled-burger-meal",
+   "name": "grilled-burger-meal",
+   "file": "grilled-burger-meal.webp",
+   "match": "grilled-burger-meal",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "grilled-chicken-burger",
+   "name": "grilled-chicken-burger",
+   "file": "grilled-chicken-burger.webp",
+   "match": "grilled-chicken-burger",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "half-chicken-kuzi",
+   "name": "half-chicken-kuzi",
+   "file": "half-chicken-kuzi.webp",
+   "match": "half-chicken-kuzi",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "half-chicken-madghout-rice",
+   "name": "half-chicken-madghout-rice",
+   "file": "half-chicken-madghout-rice.webp",
+   "match": "half-chicken-madghout-rice",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "half-chicken-mandi-plain",
+   "name": "half-chicken-mandi-plain",
+   "file": "half-chicken-mandi-plain.webp",
+   "match": "half-chicken-mandi-plain",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "half-chicken-mandi-rice",
+   "name": "half-chicken-mandi-rice",
+   "file": "half-chicken-mandi-rice.webp",
+   "match": "half-chicken-mandi-rice",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "half-chicken-muqalqal",
+   "name": "half-chicken-muqalqal",
+   "file": "half-chicken-muqalqal.webp",
+   "match": "half-chicken-muqalqal",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "half-chicken-zurbiyan",
+   "name": "half-chicken-zurbiyan",
+   "file": "half-chicken-zurbiyan.webp",
+   "match": "half-chicken-zurbiyan",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "half-goat-bashawer",
+   "name": "نصف تيس بشاور",
+   "file": "half-goat-bashawer.webp",
+   "match": "half-goat-bashawer",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "half-shawaya-rice",
+   "name": "half-shawaya-rice",
+   "file": "half-shawaya-rice.webp",
+   "match": "half-shawaya-rice",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "laban-qarya-bottle",
+   "name": "laban-qarya-bottle",
+   "file": "laban-qarya-bottle.webp",
+   "match": "laban-qarya-bottle",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "laban-salad",
+   "name": "laban-salad",
+   "file": "laban-salad.webp",
+   "match": "laban-salad",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "laban-taif-cup",
+   "name": "laban-taif-cup",
+   "file": "laban-taif-cup.webp",
+   "match": "laban-taif-cup",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "mixed-kunafa",
+   "name": "mixed-kunafa",
+   "file": "mixed-kunafa.webp",
+   "match": "mixed-kunafa",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "musabbah-meal",
+   "name": "musabbah-meal",
+   "file": "musabbah-meal.webp",
+   "match": "musabbah-meal",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "quarter-chicken-plain",
+   "name": "quarter-chicken-plain",
+   "file": "quarter-chicken-plain.webp",
+   "match": "quarter-chicken-plain",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "quarter-chicken-rice",
+   "name": "quarter-chicken-rice",
+   "file": "quarter-chicken-rice.webp",
+   "match": "quarter-chicken-rice",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "quarter-goat-bashawer",
+   "name": "ربع تيس بشاور",
+   "file": "quarter-goat-bashawer.webp",
+   "match": "quarter-goat-bashawer",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "red-salad",
+   "name": "red-salad",
+   "file": "red-salad.webp",
+   "match": "red-salad",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "single-sambosa",
+   "name": "single-sambosa",
+   "file": "single-sambosa.webp",
+   "match": "single-sambosa",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "single-soda-can",
+   "name": "single-soda-can",
+   "file": "single-soda-can.webp",
+   "match": "single-soda-can",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "small-rice-bowl",
+   "name": "small-rice-bowl",
+   "file": "small-rice-bowl.webp",
+   "match": "small-rice-bowl",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "small-salad",
+   "name": "small-salad",
+   "file": "small-salad.webp",
+   "match": "small-salad",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "soda-family-bottle",
+   "name": "soda-family-bottle",
+   "file": "soda-family-bottle.webp",
+   "match": "soda-family-bottle",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "soda-medium-can",
+   "name": "soda-medium-can",
+   "file": "soda-medium-can.webp",
+   "match": "soda-medium-can",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "soda-small-can",
+   "name": "soda-small-can",
+   "file": "soda-small-can.webp",
+   "match": "soda-small-can",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "special-salad",
+   "name": "special-salad",
+   "file": "special-salad.webp",
+   "match": "special-salad",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "strips-6pc",
+   "name": "strips-6pc",
+   "file": "strips-6pc.webp",
+   "match": "strips-6pc",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "strips-meal",
+   "name": "strips-meal",
+   "file": "strips-meal.webp",
+   "match": "strips-meal",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "whole-chicken-kuzi",
+   "name": "whole-chicken-kuzi",
+   "file": "whole-chicken-kuzi.webp",
+   "match": "whole-chicken-kuzi",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "whole-chicken-madghout-rice",
+   "name": "whole-chicken-madghout-rice",
+   "file": "whole-chicken-madghout-rice.webp",
+   "match": "whole-chicken-madghout-rice",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "whole-chicken-mandi-rice",
+   "name": "whole-chicken-mandi-rice",
+   "file": "whole-chicken-mandi-rice.webp",
+   "match": "whole-chicken-mandi-rice",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "whole-chicken-muqalqal",
+   "name": "whole-chicken-muqalqal",
+   "file": "whole-chicken-muqalqal.webp",
+   "match": "whole-chicken-muqalqal",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "whole-chicken-muthbi-rice",
+   "name": "whole-chicken-muthbi-rice",
+   "file": "whole-chicken-muthbi-rice.webp",
+   "match": "whole-chicken-muthbi-rice",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "whole-chicken-zurbiyan",
+   "name": "whole-chicken-zurbiyan",
+   "file": "whole-chicken-zurbiyan.webp",
+   "match": "whole-chicken-zurbiyan",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "whole-goat-bashawer",
+   "name": "تيس كامل بشاور",
+   "file": "whole-goat-bashawer.webp",
+   "match": "whole-goat-bashawer",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "whole-shawaya-rice",
+   "name": "whole-shawaya-rice",
+   "file": "whole-shawaya-rice.webp",
+   "match": "whole-shawaya-rice",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
+  },
+  {
+   "id": "zinger-meal",
+   "name": "zinger-meal",
+   "file": "zinger-meal.webp",
+   "match": "zinger-meal",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated menu-image-fix 2026-12-20"
   }
  ],
  "groups": {

@@ -1,0 +1,244 @@
+{
+ "version": 266,
+ "items": [
+  {
+   "id": "avocado",
+   "file": "../shared/library/avocado.webp",
+   "match": [
+    "أفوكا",
+    "افوكا"
+   ]
+  },
+  {
+   "id": "cheese-fries",
+   "file": "../shared/library/cheese-fries.webp",
+   "match": [
+    "بطاطس جبن",
+    "بطاطس بالجبن"
+   ]
+  },
+  {
+   "id": "cheese-sandwich",
+   "file": "../shared/library/cheese-sandwich.webp",
+   "match": [
+    "جبن",
+    "جبنتين"
+   ]
+  },
+  {
+   "id": "chicken-fries",
+   "file": "../shared/library/chicken-fries.webp",
+   "match": [
+    "تشيكن فرايز",
+    "فرايز دجاج"
+   ]
+  },
+  {
+   "id": "chicken-strips-sandwich",
+   "file": "../shared/library/chicken-strips-sandwich.webp",
+   "match": [
+    "ستربس",
+    "استربس"
+   ]
+  },
+  {
+   "id": "chicken",
+   "file": "../shared/library/chicken.webp",
+   "match": [
+    "^دجاج"
+   ]
+  },
+  {
+   "id": "crinkle-fries",
+   "file": "../shared/library/crinkle-fries.webp",
+   "match": [
+    "كرنشي",
+    "مموج"
+   ]
+  },
+  {
+   "id": "crispy-burger",
+   "file": "../shared/library/crispy-burger.webp",
+   "match": [
+    "crispy-burger"
+   ]
+  },
+  {
+   "id": "falafel-plate-large",
+   "file": "../shared/library/falafel-plate-large.webp",
+   "match": [
+    "falafel-plate-large"
+   ]
+  },
+  {
+   "id": "falafel-sandwich",
+   "file": "../shared/library/falafel-sandwich.webp",
+   "match": [
+    "ساندوتش فلافل",
+    "سندويش فلافل"
+   ]
+  },
+  {
+   "id": "falafel",
+   "file": "../shared/library/falafel.webp",
+   "match": [
+    "فلافل",
+    "طعمي"
+   ]
+  },
+  {
+   "id": "fries",
+   "file": "../shared/library/fries.webp",
+   "match": [
+    "بطاطس",
+    "فرايز"
+   ]
+  },
+  {
+   "id": "grilled-chicken-burger",
+   "file": "../shared/library/grilled-chicken-burger.webp",
+   "match": [
+    "grilled-chicken-burger"
+   ]
+  },
+  {
+   "id": "hummus",
+   "file": "../shared/library/hummus.webp",
+   "match": [
+    "حمص"
+   ]
+  },
+  {
+   "id": "juice-mix",
+   "file": "../shared/library/juice-mix.webp",
+   "match": [
+    "خلطة"
+   ]
+  },
+  {
+   "id": "karak",
+   "file": "../shared/library/karak.webp",
+   "match": [
+    "كرك",
+    "شاي حليب",
+    "عدني"
+   ]
+  },
+  {
+   "id": "lemon-mint",
+   "file": "../shared/library/lemon-mint.webp",
+   "match": [
+    "ليمون"
+   ]
+  },
+  {
+   "id": "liver",
+   "file": "../shared/library/liver.webp",
+   "match": [
+    "كبد"
+   ]
+  },
+  {
+   "id": "malees",
+   "file": "../shared/library/malees.webp",
+   "match": [
+    "مليس"
+   ]
+  },
+  {
+   "id": "mango",
+   "file": "../shared/library/mango.webp",
+   "match": [
+    "مانجو"
+   ]
+  },
+  {
+   "id": "mishkal-sandwich",
+   "file": "../shared/library/mishkal-sandwich.webp",
+   "match": [
+    "ساندوتش مشكل",
+    "مشكل السلطان",
+    "سندويش مشكل"
+   ]
+  },
+  {
+   "id": "mojito",
+   "file": "../shared/library/mojito.webp",
+   "match": [
+    "موهيتو"
+   ]
+  },
+  {
+   "id": "musabbah-sandwich",
+   "file": "../shared/library/musabbah-sandwich.webp",
+   "match": [
+    "ساندوتش مسحب",
+    "سندوتش مسحب",
+    "ساندويتش مسحب"
+   ]
+  },
+  {
+   "id": "orange",
+   "file": "../shared/library/orange.webp",
+   "match": [
+    "برتقال"
+   ]
+  },
+  {
+   "id": "pomegranate",
+   "file": "../shared/library/pomegranate.webp",
+   "match": [
+    "رمان"
+   ]
+  },
+  {
+   "id": "shakshuka",
+   "file": "../shared/library/shakshuka.webp",
+   "match": [
+    "شكشوك"
+   ]
+  },
+  {
+   "id": "shawarma",
+   "file": "../shared/library/shawarma.webp",
+   "match": [
+    "شاورما",
+    "^عربي ",
+    "صحن فرط"
+   ]
+  },
+  {
+   "id": "single-soda-can",
+   "file": "../shared/library/single-soda-can.webp",
+   "match": [
+    "single-soda-can"
+   ]
+  },
+  {
+   "id": "tuna",
+   "file": "../shared/library/tuna.webp",
+   "match": [
+    "تون"
+   ]
+  },
+  {
+   "id": "water",
+   "file": "../shared/library/water.webp",
+   "match": [
+    "^ماء",
+    "^مياه",
+    "^موية"
+   ]
+  },
+  {
+   "id": "zinger",
+   "file": "../shared/library/zinger.webp",
+   "match": [
+    "زنجر",
+    "برجر دجاج",
+    "دجاج برجر",
+    "مكسيكي دجاج"
+   ]
+  }
+ ]
+}

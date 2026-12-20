@@ -1,0 +1,108 @@
+{
+ "version": 266,
+ "items": [
+  {
+   "id": "cheese-sandwich",
+   "file": "../shared/library/cheese-sandwich.webp",
+   "match": [
+    "جبن",
+    "جبنتين"
+   ]
+  },
+  {
+   "id": "falafel",
+   "file": "../shared/library/falafel.webp",
+   "match": [
+    "فلافل",
+    "طعمي"
+   ]
+  },
+  {
+   "id": "foul",
+   "file": "../shared/library/foul.webp",
+   "match": [
+    "^فول",
+    "قلابة"
+   ]
+  },
+  {
+   "id": "fried-eggs",
+   "file": "../shared/library/fried-eggs.webp",
+   "match": [
+    "بيض",
+    "عيون"
+   ]
+  },
+  {
+   "id": "fries",
+   "file": "../shared/library/fries.webp",
+   "match": [
+    "بطاطس",
+    "فرايز"
+   ]
+  },
+  {
+   "id": "liver",
+   "file": "../shared/library/liver.webp",
+   "match": [
+    "كبد"
+   ]
+  },
+  {
+   "id": "mango",
+   "file": "../shared/library/mango.webp",
+   "match": [
+    "مانجو"
+   ]
+  },
+  {
+   "id": "orange",
+   "file": "../shared/library/orange.webp",
+   "match": [
+    "برتقال"
+   ]
+  },
+  {
+   "id": "shakshuka",
+   "file": "../shared/library/shakshuka.webp",
+   "match": [
+    "شكشوك"
+   ]
+  },
+  {
+   "id": "soda",
+   "file": "../shared/library/soda.webp",
+   "match": [
+    "بيبسي",
+    "كولا",
+    "سبرايت",
+    "غازي",
+    "ميرندا",
+    "سفن"
+   ]
+  },
+  {
+   "id": "tea",
+   "file": "../shared/library/tea.webp",
+   "match": [
+    "^شاي"
+   ]
+  },
+  {
+   "id": "tuna",
+   "file": "../shared/library/tuna.webp",
+   "match": [
+    "تون"
+   ]
+  },
+  {
+   "id": "water",
+   "file": "../shared/library/water.webp",
+   "match": [
+    "^ماء",
+    "^مياه",
+    "^موية"
+   ]
+  }
+ ]
+}

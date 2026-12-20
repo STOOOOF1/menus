@@ -64,7 +64,7 @@
     }).join('');
     const cust = [c.name ? esc(t('waName')) + ': ' + esc(c.name) : '', c.phone ? esc(t('waPhone')) + ': <span dir="ltr">' + esc(c.phone) + '</span>' : '',
       order.type === 'delivery' && c.address ? esc(t('waAddress')) + ': ' + esc(c.address) : '',
-      order.type === 'tables' && order.table ? esc(t('table')) + ': ' + esc(order.table) : '',
+      order.type === 'tables' && order.table ? esc(t('table')) + ': ' + esc(order.table) + (order.tableLabel ? ' — ' + esc(order.tableLabel) : '') : '',
       order.car ? esc(t('waCar')) + ': ' + esc([order.car.brand, order.car.color, order.car.plate ? t('waPlate') + ' ' + order.car.plate : ''].filter(Boolean).join(' • ')) : '',
       order.payment ? esc(t('waPayment')) + ': ' + esc(P.PAYMENT[order.payment] ? t('pay_' + order.payment) : order.payment) : ''].filter(Boolean);
     return '<!doctype html><html lang="' + lang + '" dir="' + (lang === 'en' ? 'ltr' : 'rtl') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +

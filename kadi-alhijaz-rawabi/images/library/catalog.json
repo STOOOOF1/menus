@@ -1,0 +1,96 @@
+{
+ "version": 266,
+ "items": [
+  {
+   "id": "falafel",
+   "file": "../shared/library/falafel.webp",
+   "match": [
+    "فلافل",
+    "طعمي"
+   ]
+  },
+  {
+   "id": "green-salad",
+   "file": "../shared/library/green-salad.webp",
+   "match": [
+    "سلطة خضار",
+    "سلطة الريان",
+    "سلطة حمراء",
+    "سلطة صغير"
+   ]
+  },
+  {
+   "id": "laban-salad",
+   "file": "../shared/library/laban-salad.webp",
+   "match": [
+    "laban-salad"
+   ]
+  },
+  {
+   "id": "mixed-vegetables-idam",
+   "file": "../shared/library/mixed-vegetables-idam.webp",
+   "match": [
+    "مشكل خضار"
+   ]
+  },
+  {
+   "id": "musaqaa",
+   "file": "../shared/library/musaqaa.webp",
+   "match": [
+    "مصقعة"
+   ]
+  },
+  {
+   "id": "nafar-meat-mandi",
+   "file": "../shared/library/nafar-meat-mandi.webp",
+   "match": [
+    "نفر لحم مندي"
+   ]
+  },
+  {
+   "id": "okra-idam",
+   "file": "../shared/library/okra-idam.webp",
+   "match": [
+    "بامية",
+    "okra"
+   ]
+  },
+  {
+   "id": "plain-mandi-rice",
+   "file": "../shared/library/plain-mandi-rice.webp",
+   "match": [
+    "رز.*سادة",
+    "رز عربي",
+    "رز صغير"
+   ]
+  },
+  {
+   "id": "single-sambosa",
+   "file": "../shared/library/single-sambosa.webp",
+   "match": [
+    "single-sambosa"
+   ]
+  },
+  {
+   "id": "small-rice-bowl",
+   "file": "../shared/library/small-rice-bowl.webp",
+   "match": [
+    "small-rice-bowl"
+   ]
+  },
+  {
+   "id": "whole-chicken-mandi-rice",
+   "file": "../shared/library/whole-chicken-mandi-rice.webp",
+   "match": [
+    "whole-chicken-mandi-rice"
+   ]
+  },
+  {
+   "id": "whole-goat-mandi",
+   "file": "../shared/library/whole-goat-mandi.webp",
+   "match": [
+    "تيس مندي كامل"
+   ]
+  }
+ ]
+}

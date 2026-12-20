@@ -105,7 +105,7 @@ function render(){
         <div><div class="name">${esc(m.name)}</div><div class="meta">${meta}</div></div></div>
       <div class="btns">
         <a class="btn main" href="${slug}/">افتح القائمة</a>
-        ${m.hasPrint ? `<a class="btn" href="${slug}/menu.pdf" target="_blank" rel="noopener">الورقية</a>` : ''}
+        ${m.hasPrint ? `<a class="btn" href="${slug}/print.html" target="_blank" rel="noopener">الورقية</a>` : ''}
         ${/^https:\/\//.test(m.location || '') ? `<a class="btn" href="${esc(m.location)}" target="_blank" rel="noopener">📍 الموقع</a>` : ''}
       </div></article>`;
   }).join('');

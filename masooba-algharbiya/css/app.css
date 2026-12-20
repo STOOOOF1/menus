@@ -326,3 +326,12 @@ main{max-width:var(--maxw);margin:0 auto;padding:4px 12px 120px}
 html[lang="ur"] body{line-height:1.95}
 html[lang="ur"] .btn,html[lang="ur"] .pill,html[lang="ur"] .cat{line-height:1.7}
 [dir="ltr"] .inp[dir="ltr"]{text-align:left}
+
+/* شريط طاولة QR: تأكيد الرقم + نادل/حساب */
+.tablebar{max-width:var(--maxw);margin:10px auto 0;padding:0 12px}
+.tablebar .tb-q,.tablebar .tb-ok{background:var(--p-soft);border:1.5px solid var(--p);border-radius:16px;padding:12px 14px;font-size:15px}
+.tablebar .tb-q{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.tablebar .tb-ok{font-weight:800;color:var(--p-ink)}
+.tb-btns{display:flex;gap:8px;flex-wrap:wrap}
+.tb-svc{display:flex;gap:8px;margin-top:10px}
+.tb-svc .btn{flex:1;min-height:46px;font-size:15px}

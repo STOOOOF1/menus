@@ -1,0 +1,105 @@
+{
+ "version": 266,
+ "items": [
+  {
+   "id": "beef-burger",
+   "file": "../shared/library/beef-burger.webp",
+   "match": [
+    "برجر",
+    "همبرجر",
+    "سماش",
+    "سلايدر"
+   ]
+  },
+  {
+   "id": "broast",
+   "file": "../shared/library/broast.webp",
+   "match": [
+    "بروست"
+   ]
+  },
+  {
+   "id": "falafel-sandwich",
+   "file": "../shared/library/falafel-sandwich.webp",
+   "match": [
+    "ساندوتش فلافل",
+    "سندويش فلافل"
+   ]
+  },
+  {
+   "id": "fries",
+   "file": "../shared/library/fries.webp",
+   "match": [
+    "بطاطس",
+    "فرايز"
+   ]
+  },
+  {
+   "id": "mango",
+   "file": "../shared/library/mango.webp",
+   "match": [
+    "مانجو"
+   ]
+  },
+  {
+   "id": "mashab",
+   "file": "../shared/library/mashab.webp",
+   "match": [
+    "صحن مسحب",
+    "مسحب فريزر",
+    "فريزر"
+   ]
+  },
+  {
+   "id": "mishkal-sandwich",
+   "file": "../shared/library/mishkal-sandwich.webp",
+   "match": [
+    "ساندوتش مشكل",
+    "مشكل السلطان",
+    "سندويش مشكل"
+   ]
+  },
+  {
+   "id": "orange",
+   "file": "../shared/library/orange.webp",
+   "match": [
+    "برتقال"
+   ]
+  },
+  {
+   "id": "shawarma",
+   "file": "../shared/library/shawarma.webp",
+   "match": [
+    "شاورما",
+    "^عربي ",
+    "صحن فرط"
+   ]
+  },
+  {
+   "id": "single-soda-can",
+   "file": "../shared/library/single-soda-can.webp",
+   "match": [
+    "single-soda-can"
+   ]
+  },
+  {
+   "id": "water",
+   "file": "../shared/library/water.webp",
+   "match": [
+    "^ماء",
+    "^مياه",
+    "^موية"
+   ]
+  },
+  {
+   "id": "zinger",
+   "file": "../shared/library/zinger.webp",
+   "match": [
+    "زنجر",
+    "برجر دجاج",
+    "دجاج برجر",
+    "مكسيكي دجاج"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "version": 266,
+ "items": [
+  {
+   "id": "areeka",
+   "file": "../shared/library/areeka.webp",
+   "match": [
+    "عريكة",
+    "مرسي"
+   ]
+  },
+  {
+   "id": "foul",
+   "file": "../shared/library/foul.webp",
+   "match": [
+    "^فول",
+    "قلابة"
+   ]
+  },
+  {
+   "id": "karak",
+   "file": "../shared/library/karak.webp",
+   "match": [
+    "كرك",
+    "شاي حليب",
+    "عدني"
+   ]
+  },
+  {
+   "id": "lahsa",
+   "file": "../shared/library/lahsa.webp",
+   "match": [
+    "لحس"
+   ]
+  },
+  {
+   "id": "lentils",
+   "file": "../shared/library/lentils.webp",
+   "match": [
+    "عدس"
+   ]
+  },
+  {
+   "id": "liver",
+   "file": "../shared/library/liver.webp",
+   "match": [
+    "كبد"
+   ]
+  },
+  {
+   "id": "masoob",
+   "file": "../shared/library/masoob.webp",
+   "match": [
+    "معصوب"
+   ]
+  },
+  {
+   "id": "muqalqal",
+   "file": "../shared/library/muqalqal.webp",
+   "match": [
+    "مقلقل",
+    "مفروم"
+   ]
+  },
+  {
+   "id": "mutabbaq",
+   "file": "../shared/library/mutabbaq.webp",
+   "match": [
+    "مطبق",
+    "فطيرة"
+   ]
+  },
+  {
+   "id": "shakshuka",
+   "file": "../shared/library/shakshuka.webp",
+   "match": [
+    "شكشوك"
+   ]
+  },
+  {
+   "id": "soda",
+   "file": "../shared/library/soda.webp",
+   "match": [
+    "بيبسي",
+    "كولا",
+    "سبرايت",
+    "غازي",
+    "ميرندا",
+    "سفن"
+   ]
+  },
+  {
+   "id": "tamees",
+   "file": "../shared/library/tamees.webp",
+   "match": [
+    "تميس"
+   ]
+  },
+  {
+   "id": "tea",
+   "file": "../shared/library/tea.webp",
+   "match": [
+    "^شاي"
+   ]
+  },
+  {
+   "id": "tuna",
+   "file": "../shared/library/tuna.webp",
+   "match": [
+    "تون"
+   ]
+  },
+  {
+   "id": "water",
+   "file": "../shared/library/water.webp",
+   "match": [
+    "^ماء",
+    "^مياه",
+    "^موية"
+   ]
+  }
+ ]
+}

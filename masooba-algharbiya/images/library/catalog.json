@@ -1,92 +1,167 @@
 {
- "version": 1,
+ "version": 266,
  "items": [
   {
-   "id": "falafel",
-   "file": "../shared/library/falafel.webp",
+   "id": "areeka",
+   "file": "../shared/library/areeka.webp",
    "match": [
-    "فلافل"
+    "عريكة",
+    "مرسي"
    ]
   },
   {
-   "id": "shawarma",
-   "file": "../shared/library/shawarma.webp",
+   "id": "beans",
+   "file": "../shared/library/beans.webp",
    "match": [
-    "شاورما",
-    "عربي"
+    "فاصوليا"
    ]
   },
   {
-   "id": "cheese-sandwich",
-   "file": "../shared/library/cheese-sandwich.webp",
+   "id": "fatta",
+   "file": "../shared/library/fatta.webp",
    "match": [
-    "جبن",
-    "بيض"
-   ]
-  },
-  {
-   "id": "mashab",
-   "file": "../shared/library/mashab.webp",
-   "match": [
-    "مسحب"
-   ]
-  },
-  {
-   "id": "zinger",
-   "file": "../shared/library/zinger.webp",
-   "match": [
-    "زنجر"
-   ]
-  },
-  {
-   "id": "soda",
-   "file": "../shared/library/soda.webp",
-   "match": [
-    "غازي",
-    "بيبسي"
-   ]
-  },
-  {
-   "id": "mango",
-   "file": "../shared/library/mango.webp",
-   "match": [
-    "مانجو"
-   ]
-  },
-  {
-   "id": "hibiscus",
-   "file": "../shared/library/hibiscus.webp",
-   "match": [
-    "كركدية"
-   ]
-  },
-  {
-   "id": "fries",
-   "file": "../shared/library/fries.webp",
-   "match": [
-    "بطاطس"
-   ]
-  },
-  {
-   "id": "water",
-   "file": "../shared/library/water.webp",
-   "match": [
-    "ماء",
-    "مياه"
+    "فتة"
    ]
   },
   {
    "id": "foul",
    "file": "../shared/library/foul.webp",
    "match": [
-    "فول"
+    "^فول",
+    "قلابة"
    ]
   },
   {
    "id": "fried-eggs",
    "file": "../shared/library/fried-eggs.webp",
    "match": [
-    "بيض"
+    "بيض",
+    "عيون"
+   ]
+  },
+  {
+   "id": "ginger",
+   "file": "../shared/library/ginger.webp",
+   "match": [
+    "زنجبيل"
+   ]
+  },
+  {
+   "id": "karak",
+   "file": "../shared/library/karak.webp",
+   "match": [
+    "كرك",
+    "شاي حليب",
+    "عدني"
+   ]
+  },
+  {
+   "id": "laban",
+   "file": "../shared/library/laban.webp",
+   "match": [
+    "^لبن",
+    "زبادي"
+   ]
+  },
+  {
+   "id": "lahsa",
+   "file": "../shared/library/lahsa.webp",
+   "match": [
+    "لحس"
+   ]
+  },
+  {
+   "id": "lentils",
+   "file": "../shared/library/lentils.webp",
+   "match": [
+    "عدس"
+   ]
+  },
+  {
+   "id": "liver",
+   "file": "../shared/library/liver.webp",
+   "match": [
+    "كبد"
+   ]
+  },
+  {
+   "id": "masoob",
+   "file": "../shared/library/masoob.webp",
+   "match": [
+    "معصوب"
+   ]
+  },
+  {
+   "id": "muqalqal",
+   "file": "../shared/library/muqalqal.webp",
+   "match": [
+    "مقلقل",
+    "مفروم"
+   ]
+  },
+  {
+   "id": "mutabbaq-sweet",
+   "file": "../shared/library/mutabbaq-sweet.webp",
+   "match": [
+    "مطبق.*(حلو",
+    "نوتيلا",
+    "موز(?!ا?ري)",
+    "تايلندي)"
+   ]
+  },
+  {
+   "id": "mutabbaq",
+   "file": "../shared/library/mutabbaq.webp",
+   "match": [
+    "مطبق",
+    "فطيرة"
+   ]
+  },
+  {
+   "id": "peas",
+   "file": "../shared/library/peas.webp",
+   "match": [
+    "بازا?ليا"
+   ]
+  },
+  {
+   "id": "shakshuka",
+   "file": "../shared/library/shakshuka.webp",
+   "match": [
+    "شكشوك"
+   ]
+  },
+  {
+   "id": "soda",
+   "file": "../shared/library/soda.webp",
+   "match": [
+    "بيبسي",
+    "كولا",
+    "سبرايت",
+    "غازي",
+    "ميرندا",
+    "سفن"
+   ]
+  },
+  {
+   "id": "tamees",
+   "file": "../shared/library/tamees.webp",
+   "match": [
+    "تميس"
+   ]
+  },
+  {
+   "id": "tea",
+   "file": "../shared/library/tea.webp",
+   "match": [
+    "^شاي"
+   ]
+  },
+  {
+   "id": "tuna",
+   "file": "../shared/library/tuna.webp",
+   "match": [
+    "تون"
    ]
   }
  ]

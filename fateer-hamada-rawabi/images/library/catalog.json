@@ -1,0 +1,48 @@
+{
+ "version": 266,
+ "items": [
+  {
+   "id": "fries",
+   "file": "../shared/library/fries.webp",
+   "match": [
+    "بطاطس",
+    "فرايز"
+   ]
+  },
+  {
+   "id": "orange",
+   "file": "../shared/library/orange.webp",
+   "match": [
+    "برتقال"
+   ]
+  },
+  {
+   "id": "pizza",
+   "file": "../shared/library/pizza.webp",
+   "match": [
+    "بيتزا"
+   ]
+  },
+  {
+   "id": "soda",
+   "file": "../shared/library/soda.webp",
+   "match": [
+    "بيبسي",
+    "كولا",
+    "سبرايت",
+    "غازي",
+    "ميرندا",
+    "سفن"
+   ]
+  },
+  {
+   "id": "water",
+   "file": "../shared/library/water.webp",
+   "match": [
+    "^ماء",
+    "^مياه",
+    "^موية"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "version": 266,
+ "items": [
+  {
+   "id": "apple",
+   "file": "../shared/library/apple.webp",
+   "match": [
+    "تفاح"
+   ]
+  },
+  {
+   "id": "avocado",
+   "file": "../shared/library/avocado.webp",
+   "match": [
+    "أفوكا",
+    "افوكا"
+   ]
+  },
+  {
+   "id": "awar-qalb-juice",
+   "file": "../shared/library/awar-qalb-juice.webp",
+   "match": [
+    "عوار قلب"
+   ]
+  },
+  {
+   "id": "banana-milk",
+   "file": "../shared/library/banana-milk.webp",
+   "match": [
+    "حليب موز",
+    "موز بالحليب",
+    "ميلك شيك موز"
+   ]
+  },
+  {
+   "id": "beet",
+   "file": "../shared/library/beet.webp",
+   "match": [
+    "بنجر",
+    "شمندر"
+   ]
+  },
+  {
+   "id": "carrot",
+   "file": "../shared/library/carrot.webp",
+   "match": [
+    "جزر"
+   ]
+  },
+  {
+   "id": "cocktail",
+   "file": "../shared/library/cocktail.webp",
+   "match": [
+    "كوكتيل",
+    "قطع"
+   ]
+  },
+  {
+   "id": "grape",
+   "file": "../shared/library/grape.webp",
+   "match": [
+    "عنب"
+   ]
+  },
+  {
+   "id": "guava",
+   "file": "../shared/library/guava.webp",
+   "match": [
+    "جواف"
+   ]
+  },
+  {
+   "id": "isfahani-juice",
+   "file": "../shared/library/isfahani-juice.webp",
+   "match": [
+    "عصير اصفهاني"
+   ]
+  },
+  {
+   "id": "juice-mix",
+   "file": "../shared/library/juice-mix.webp",
+   "match": [
+    "خلطة"
+   ]
+  },
+  {
+   "id": "kiwi",
+   "file": "../shared/library/kiwi.webp",
+   "match": [
+    "كيوي"
+   ]
+  },
+  {
+   "id": "lemon-mint",
+   "file": "../shared/library/lemon-mint.webp",
+   "match": [
+    "ليمون"
+   ]
+  },
+  {
+   "id": "mango",
+   "file": "../shared/library/mango.webp",
+   "match": [
+    "مانجو"
+   ]
+  },
+  {
+   "id": "melon",
+   "file": "../shared/library/melon.webp",
+   "match": [
+    "شمام"
+   ]
+  },
+  {
+   "id": "milkshake",
+   "file": "../shared/library/milkshake.webp",
+   "match": [
+    "ميلك شيك"
+   ]
+  },
+  {
+   "id": "orange",
+   "file": "../shared/library/orange.webp",
+   "match": [
+    "برتقال"
+   ]
+  },
+  {
+   "id": "oreo-shake",
+   "file": "../shared/library/oreo-shake.webp",
+   "match": [
+    "ميلك شيك أوريو"
+   ]
+  },
+  {
+   "id": "pineapple",
+   "file": "../shared/library/pineapple.webp",
+   "match": [
+    "أناناس",
+    "اناناس"
+   ]
+  },
+  {
+   "id": "pomegranate",
+   "file": "../shared/library/pomegranate.webp",
+   "match": [
+    "رمان"
+   ]
+  },
+  {
+   "id": "strawberry",
+   "file": "../shared/library/strawberry.webp",
+   "match": [
+    "فراول"
+   ]
+  },
+  {
+   "id": "watermelon",
+   "file": "../shared/library/watermelon.webp",
+   "match": [
+    "حبحب",
+    "بطيخ"
+   ]
+  }
+ ]
+}

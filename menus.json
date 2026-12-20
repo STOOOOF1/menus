@@ -1193,5 +1193,48 @@
    "shared/library/soda.webp",
    "shared/library/water.webp"
   ]
+ },
+ {
+  "slug": "fateer-hamada-rawabi",
+  "name": "فطيرة حمادة",
+  "type": "restaurant",
+  "city": "المدينة المنورة",
+  "area": "الروابي",
+  "location": "https://maps.app.goo.gl/SVKRiFRjJHcUMSwJ7",
+  "logo": "🍕",
+  "logoImage": "",
+  "color": "#C1272D",
+  "products": 15,
+  "hasPrint": true,
+  "added": "2026-12-20",
+  "updated": "2026-12-20",
+  "visible": true,
+  "files": [
+   "fateer-hamada-rawabi/admin.html",
+   "fateer-hamada-rawabi/css/admin.css",
+   "fateer-hamada-rawabi/css/app.css",
+   "fateer-hamada-rawabi/css/print.css",
+   "fateer-hamada-rawabi/fonts/fonts.css",
+   "fateer-hamada-rawabi/index.html",
+   "fateer-hamada-rawabi/js/admin.js",
+   "fateer-hamada-rawabi/js/core.js",
+   "fateer-hamada-rawabi/js/invoice.js",
+   "fateer-hamada-rawabi/js/pricing.js",
+   "fateer-hamada-rawabi/js/print.js",
+   "fateer-hamada-rawabi/js/shop.js",
+   "fateer-hamada-rawabi/js/vendor/qrcode.js",
+   "fateer-hamada-rawabi/menu.json",
+   "fateer-hamada-rawabi/print.html",
+   "fateer-hamada-rawabi/sign.html",
+   "shared/fonts/Tajawal-Bold.woff2",
+   "shared/fonts/Tajawal-ExtraBold.woff2",
+   "shared/fonts/Tajawal-Medium.woff2",
+   "shared/fonts/Tajawal-Regular.woff2",
+   "shared/library/pizza.webp",
+   "shared/library/fries.webp",
+   "shared/library/soda.webp",
+   "shared/library/orange.webp",
+   "shared/library/water.webp"
+  ]
  }
 ]

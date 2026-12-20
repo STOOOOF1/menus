@@ -1,0 +1,162 @@
+{
+ "version": 266,
+ "items": [
+  {
+   "id": "beans",
+   "file": "../shared/library/beans.webp",
+   "match": [
+    "فاصوليا"
+   ]
+  },
+  {
+   "id": "burma-meat",
+   "file": "../shared/library/burma-meat.webp",
+   "match": [
+    "برمة"
+   ]
+  },
+  {
+   "id": "chicken-kuzi",
+   "file": "../shared/library/chicken-kuzi.webp",
+   "match": [
+    "دجاج كوزي"
+   ]
+  },
+  {
+   "id": "chicken-madghout",
+   "file": "../shared/library/chicken-madghout.webp",
+   "match": [
+    "دجاج مضغوط"
+   ]
+  },
+  {
+   "id": "chicken-shawaya",
+   "file": "../shared/library/chicken-shawaya.webp",
+   "match": [
+    "شواية"
+   ]
+  },
+  {
+   "id": "chicken-zurbiyan",
+   "file": "../shared/library/chicken-zurbiyan.webp",
+   "match": [
+    "دجاج زربيان"
+   ]
+  },
+  {
+   "id": "foul",
+   "file": "../shared/library/foul.webp",
+   "match": [
+    "^فول",
+    "قلابة"
+   ]
+  },
+  {
+   "id": "fried-eggs",
+   "file": "../shared/library/fried-eggs.webp",
+   "match": [
+    "بيض",
+    "عيون"
+   ]
+  },
+  {
+   "id": "kabsa",
+   "file": "../shared/library/kabsa.webp",
+   "match": [
+    "^رز",
+    "كبسة",
+    "كبسه",
+    "مندي",
+    "مضغوط",
+    "بخاري"
+   ]
+  },
+  {
+   "id": "lahsa",
+   "file": "../shared/library/lahsa.webp",
+   "match": [
+    "لحس"
+   ]
+  },
+  {
+   "id": "lentils",
+   "file": "../shared/library/lentils.webp",
+   "match": [
+    "عدس"
+   ]
+  },
+  {
+   "id": "liver",
+   "file": "../shared/library/liver.webp",
+   "match": [
+    "كبد"
+   ]
+  },
+  {
+   "id": "meat-madghout",
+   "file": "../shared/library/meat-madghout.webp",
+   "match": [
+    "لحم مضغوط",
+    "تيس مضغوط"
+   ]
+  },
+  {
+   "id": "molokhia",
+   "file": "../shared/library/molokhia.webp",
+   "match": [
+    "ملوخية"
+   ]
+  },
+  {
+   "id": "muqalqal",
+   "file": "../shared/library/muqalqal.webp",
+   "match": [
+    "مقلقل",
+    "مفروم"
+   ]
+  },
+  {
+   "id": "musaqaa",
+   "file": "../shared/library/musaqaa.webp",
+   "match": [
+    "مصقعة"
+   ]
+  },
+  {
+   "id": "peas",
+   "file": "../shared/library/peas.webp",
+   "match": [
+    "بازا?ليا"
+   ]
+  },
+  {
+   "id": "plain-roasted-chicken",
+   "file": "../shared/library/plain-roasted-chicken.webp",
+   "match": [
+    "ربع دجاج",
+    "دجاج.*سادة"
+   ]
+  },
+  {
+   "id": "sambosa",
+   "file": "../shared/library/sambosa.webp",
+   "match": [
+    "سمبوسة"
+   ]
+  },
+  {
+   "id": "shakshuka",
+   "file": "../shared/library/shakshuka.webp",
+   "match": [
+    "شكشوك"
+   ]
+  },
+  {
+   "id": "tuna",
+   "file": "../shared/library/tuna.webp",
+   "match": [
+    "تون"
+   ]
+  }
+ ]
+}

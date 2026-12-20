@@ -1,0 +1,121 @@
+{
+ "version": 266,
+ "items": [
+  {
+   "id": "chicken-madghout",
+   "file": "../shared/library/chicken-madghout.webp",
+   "match": [
+    "دجاج مضغوط"
+   ]
+  },
+  {
+   "id": "chicken-shawaya",
+   "file": "../shared/library/chicken-shawaya.webp",
+   "match": [
+    "شواية"
+   ]
+  },
+  {
+   "id": "fries",
+   "file": "../shared/library/fries.webp",
+   "match": [
+    "بطاطس",
+    "فرايز"
+   ]
+  },
+  {
+   "id": "hummus",
+   "file": "../shared/library/hummus.webp",
+   "match": [
+    "حمص"
+   ]
+  },
+  {
+   "id": "kabsa",
+   "file": "../shared/library/kabsa.webp",
+   "match": [
+    "^رز",
+    "كبسة",
+    "كبسه",
+    "مندي",
+    "مضغوط",
+    "بخاري"
+   ]
+  },
+  {
+   "id": "kunafa",
+   "file": "../shared/library/kunafa.webp",
+   "match": [
+    "كناف"
+   ]
+  },
+  {
+   "id": "laban",
+   "file": "../shared/library/laban.webp",
+   "match": [
+    "^لبن",
+    "زبادي"
+   ]
+  },
+  {
+   "id": "lamb-mandi",
+   "file": "../shared/library/lamb-mandi.webp",
+   "match": [
+    "مندي لحم",
+    "نفر لحم مندي"
+   ]
+  },
+  {
+   "id": "meat-madghout",
+   "file": "../shared/library/meat-madghout.webp",
+   "match": [
+    "لحم مضغوط",
+    "تيس مضغوط"
+   ]
+  },
+  {
+   "id": "mixed-vegetable-idam",
+   "file": "../shared/library/mixed-vegetable-idam.webp",
+   "match": [
+    "مشكل خضار",
+    "مشكل فرن",
+    "إيدام"
+   ]
+  },
+  {
+   "id": "molokhia",
+   "file": "../shared/library/molokhia.webp",
+   "match": [
+    "ملوخية"
+   ]
+  },
+  {
+   "id": "sambosa",
+   "file": "../shared/library/sambosa.webp",
+   "match": [
+    "سمبوسة"
+   ]
+  },
+  {
+   "id": "soda",
+   "file": "../shared/library/soda.webp",
+   "match": [
+    "بيبسي",
+    "كولا",
+    "سبرايت",
+    "غازي",
+    "ميرندا",
+    "سفن"
+   ]
+  },
+  {
+   "id": "water",
+   "file": "../shared/library/water.webp",
+   "match": [
+    "^ماء",
+    "^مياه",
+    "^موية"
+   ]
+  }
+ ]
+}

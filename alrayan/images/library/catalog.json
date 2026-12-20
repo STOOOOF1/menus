@@ -1,0 +1,170 @@
+{
+ "version": 266,
+ "items": [
+  {
+   "id": "burma-meat",
+   "file": "../shared/library/burma-meat.webp",
+   "match": [
+    "برمة"
+   ]
+  },
+  {
+   "id": "chicken-muthbi-plain",
+   "file": "../shared/library/chicken-muthbi-plain.webp",
+   "match": [
+    "دجاج مظبي سادة"
+   ]
+  },
+  {
+   "id": "chicken-muthbi",
+   "file": "../shared/library/chicken-muthbi.webp",
+   "match": [
+    "مظبي",
+    "muthbi"
+   ]
+  },
+  {
+   "id": "green-salad",
+   "file": "../shared/library/green-salad.webp",
+   "match": [
+    "سلطة خضار",
+    "سلطة الريان",
+    "سلطة حمراء",
+    "سلطة صغير"
+   ]
+  },
+  {
+   "id": "half-goat-madghout",
+   "file": "../shared/library/half-goat-madghout.webp",
+   "match": [
+    "نصف تيس مضغوط"
+   ]
+  },
+  {
+   "id": "half-goat-mandi",
+   "file": "../shared/library/half-goat-mandi.webp",
+   "match": [
+    "نصف تيس مندي"
+   ]
+  },
+  {
+   "id": "hashi-meat",
+   "file": "../shared/library/hashi-meat.webp",
+   "match": [
+    "حاشي",
+    "hashi"
+   ]
+  },
+  {
+   "id": "kunafa",
+   "file": "../shared/library/kunafa.webp",
+   "match": [
+    "كناف"
+   ]
+  },
+  {
+   "id": "meat-bashawer-rice",
+   "file": "../shared/library/meat-bashawer-rice.webp",
+   "match": [
+    "لحم مع رز بشاور",
+    "تيس مع رز بشاور"
+   ]
+  },
+  {
+   "id": "meat-madghout",
+   "file": "../shared/library/meat-madghout.webp",
+   "match": [
+    "لحم مضغوط",
+    "تيس مضغوط"
+   ]
+  },
+  {
+   "id": "mixed-vegetables-idam",
+   "file": "../shared/library/mixed-vegetables-idam.webp",
+   "match": [
+    "مشكل خضار"
+   ]
+  },
+  {
+   "id": "molokhia",
+   "file": "../shared/library/molokhia.webp",
+   "match": [
+    "ملوخية"
+   ]
+  },
+  {
+   "id": "musaqaa",
+   "file": "../shared/library/musaqaa.webp",
+   "match": [
+    "مصقعة"
+   ]
+  },
+  {
+   "id": "nafar-meat-mandi",
+   "file": "../shared/library/nafar-meat-mandi.webp",
+   "match": [
+    "نفر لحم مندي"
+   ]
+  },
+  {
+   "id": "oven-mixed-vegetables",
+   "file": "../shared/library/oven-mixed-vegetables.webp",
+   "match": [
+    "مشكل فرن"
+   ]
+  },
+  {
+   "id": "plain-mandi-rice",
+   "file": "../shared/library/plain-mandi-rice.webp",
+   "match": [
+    "رز.*سادة",
+    "رز عربي",
+    "رز صغير"
+   ]
+  },
+  {
+   "id": "quarter-goat-madghout",
+   "file": "../shared/library/quarter-goat-madghout.webp",
+   "match": [
+    "ربع تيس مضغوط"
+   ]
+  },
+  {
+   "id": "quarter-goat-mandi",
+   "file": "../shared/library/quarter-goat-mandi.webp",
+   "match": [
+    "ربع تيس مندي"
+   ]
+  },
+  {
+   "id": "tahini-salad",
+   "file": "../shared/library/tahini-salad.webp",
+   "match": [
+    "طحينة"
+   ]
+  },
+  {
+   "id": "water",
+   "file": "../shared/library/water.webp",
+   "match": [
+    "^ماء",
+    "^مياه",
+    "^موية"
+   ]
+  },
+  {
+   "id": "whole-goat-madghout",
+   "file": "../shared/library/whole-goat-madghout.webp",
+   "match": [
+    "تيس كامل مضغوط"
+   ]
+  },
+  {
+   "id": "whole-goat-mandi",
+   "file": "../shared/library/whole-goat-mandi.webp",
+   "match": [
+    "تيس مندي كامل"
+   ]
+  }
+ ]
+}

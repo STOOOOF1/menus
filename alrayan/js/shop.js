@@ -11,7 +11,7 @@
   const qs = new URLSearchParams(location.search);
   let menu, store, cats = [], prods = [], couponInfo = null, sheet = null;
   let cartKey = 'zq_cart';
-  const S = { cart: [], type: null, table: null, customer: { name: '', phone: '', address: '' }, car: { brand: '', color: '', plate: '' }, payment: null, coupon: '', note: '' };
+  const S = { cart: [], type: null, table: null, tableLabel: '', tableConfirmed: false, customer: { name: '', phone: '', address: '' }, car: { brand: '', color: '', plate: '' }, payment: null, coupon: '', note: '' };
 
   const BRANDS = [['تويوتا', 'Toyota'], ['هيونداي', 'Hyundai'], ['نيسان', 'Nissan'], ['كيا', 'Kia'], ['شفروليه', 'Chevrolet'], ['فورد', 'Ford'], ['لكزس', 'Lexus'], ['جي إم سي', 'GMC'],
     ['مازدا', 'Mazda'], ['هوندا', 'Honda'], ['ميتسوبيشي', 'Mitsubishi'], ['مرسيدس', 'Mercedes'], ['بي إم دبليو', 'BMW'], ['جيلي', 'Geely'], ['شانجان', 'Changan'], ['إم جي', 'MG'],
@@ -49,7 +49,11 @@
       if (cust.car && typeof cust.car === 'object') Object.assign(S.car, cust.car);
       const types = P.enabledTypes(store);
       const tableNo = parseInt(qs.get('table'), 10);
-      if (tableNo > 0 && store.orderTypes && store.orderTypes.tables) { S.type = 'tables'; S.table = tableNo; S.tableFromUrl = true; }
+      /* رابط QR الطاولة يثبّت الطلب محليًا على طاولته: الرقم من الرابط ولا يغيّره الزبون */
+      if (tableNo > 0 && store.orderTypes && store.orderTypes.tables && P.validTableNo(store, tableNo)) {
+        S.type = 'tables'; S.table = tableNo; S.tableLabel = P.tableName(store, tableNo); S.tableFromUrl = true;
+        try { S.tableConfirmed = sessionStorage.getItem('zq:' + ZQ.scope + ':table_ok_' + tableNo) === '1'; } catch (e) { /* */ }
+      }
       else if (store.orderTypes && store.orderTypes.dinein && tableNo > 0) { S.type = 'dinein'; }
       else S.type = types.indexOf(saved.type) > -1 ? saved.type : types[0] || null;
       const pays = P.enabledPayments(store);
@@ -59,7 +63,7 @@
   }
 
   function renderError(e) {
-    app.innerHTML = '<div class="empty" style="padding-top:90px"><div class="ei">📡</div><h3>' + esc(t('loadFail')) + '</h3><p>' + esc(t('checkConn')) +
+    app.innerHTML = '<div class="empty" style="padding-top:90px"><div class="ei">📡</div><h3>' + esc(t('loadFail')) + '</h3><p>' + esc(e && e.message ? e.message : t('checkConn')) +
       '</p><button class="btn primary" id="retry">' + esc(t('retry')) + '</button></div><footer class="foot">' + ZQ.adminFootLink() + ZQ.footerHTML() + '</footer>';
     $('#retry').onclick = () => location.reload();
   }
@@ -84,7 +88,7 @@
     const wa = String(store.whatsapp || '').replace(/\D/g, '');
     const logo = store.logoImage ? '<img src="' + esc(store.logoImage) + '" alt="">' : esc(store.logo || '🍽️');
     let hint = '';
-    if (S.type === 'tables' && S.table) hint = esc(t('yourTableOrder')) + ' <span class="tablebadge">🍽️ ' + esc(t('table')) + ' ' + S.table + '</span>';
+    if (S.type === 'tables' && S.table) hint = esc(t('yourTableOrder')) + ' <span class="tablebadge">🍽️ ' + esc(t('table')) + ' ' + esc(P.tableDisplay(store, S.table)) + '</span>';
     else if (types.length) hint = esc(t('available')) + types.map((k) => esc(typeHint(k))).join(ZQ.lang === 'en' ? ', ' : '، ');
     app.innerHTML =
       '<header class="hero"><div class="hero-in"><div class="logo">' + logo + '</div><div><h1>' + esc(L(store, 'name') || t('menu')) + '</h1>' +
@@ -99,7 +103,7 @@
       '<div class="bar"><div class="bar-in"><label class="search" id="srch"><span class="sr">' + esc(t('searchMenu')) + '</span><span class="si">' + ICONS.search + '</span>' +
       '<input id="q" type="search" placeholder="' + esc(t('searchPh')) + '" autocomplete="off" enterkeyhint="search"><button class="sx" type="button" aria-label="' + esc(t('clearSearch')) + '">✕</button></label>' +
       '<nav class="cats" id="cats" aria-label="' + esc(t('categories')) + '"></nav></div></div>' +
-      (hint ? '<p class="hint">' + hint + '</p>' : '') +
+      (hint ? '<p class="hint">' + hint + '</p>' : '') + (S.tableFromUrl ? tableBarHTML() : '') +
       '<main id="list"></main>' +
       '<footer class="foot">' + (store.hours ? '<div class="addr">🕒 ' + esc(store.hours) + '</div>' : '') + ZQ.langSwitchHTML(store) + ZQ.adminFootLink() + ZQ.footerHTML() + '</footer>' +
       '<div class="cartbar" id="cartbar"><button type="button" aria-label="' + esc(t('viewCart')) + '"><span class="cnt" id="cb-n">0</span><span>' + esc(t('viewCart')) + '</span><span class="tot" id="cb-t"></span></button></div>';
@@ -115,7 +119,54 @@
     $('.sx').onclick = () => { q.value = ''; $('#srch').classList.remove('has'); renderList(''); q.focus(); };
     renderList('');
     updateCartBar();
+    bindTableBar(app);
     floatArrive();
+  }
+
+  /* شريط الطاولة: تأكيد الرقم قبل الطلب + نادل/حساب. الرقم مثبت من QR ولا يُعدَّل. */
+  function tableBarHTML() {
+    const disp = P.tableDisplay(store, S.table);
+    return '<div class="tablebar" id="tablebar">' +
+      (S.tableConfirmed
+        ? '<div class="tb-ok">🍽️ ' + esc(t('table')) + ' ' + esc(disp) + '</div>'
+        : '<div class="tb-q"><b>' + esc(t('tableConfirmQ', { table: disp })) + '</b>' +
+          '<span class="tb-btns"><button class="btn primary sm" type="button" id="tb-yes">' + esc(t('tableConfirmYes')) + '</button>' +
+          '<button class="btn ghost sm" type="button" id="tb-no">' + esc(t('tableNotMine')) + '</button></span></div>') +
+      '<div class="tb-svc"><button class="btn soft" type="button" data-svc="waiter">🔔 ' + esc(t('callWaiter')) + '</button>' +
+      '<button class="btn soft" type="button" data-svc="bill">🧾 ' + esc(t('askBill')) + '</button></div></div>';
+  }
+  function setTableConfirmed() {
+    S.tableConfirmed = true;
+    try { sessionStorage.setItem('zq:' + ZQ.scope + ':table_ok_' + S.table, '1'); } catch (e) { /* */ }
+  }
+  async function confirmTable() {
+    if (S.tableConfirmed) return true;
+    const ok = await ZQ.ask(t('tableConfirmQ', { table: P.tableDisplay(store, S.table) }),
+      { yes: t('tableConfirmYes'), no: t('tableNotMine'), icon: '🍽️' });
+    if (ok) { setTableConfirmed(); render(); return true; }
+    ZQ.toast(t('tableNotMineNote'), 'err');
+    return false;
+  }
+  function bindTableBar(root) {
+    const yes = $('#tb-yes', root), no = $('#tb-no', root);
+    if (yes) yes.onclick = () => { setTableConfirmed(); render(); };
+    if (no) no.onclick = () => ZQ.toast(t('tableNotMineNote'), 'err');
+    $$('[data-svc]', root).forEach((b) => b.onclick = () => serviceRequest(b.dataset.svc, b));
+  }
+  async function serviceRequest(kind, btn) {
+    if (!(await confirmTable())) return;
+    if (btn) { btn.disabled = true; }
+    try {
+      const res = await ZQ.api.serviceRequest({ kind, table: S.table, lang: ZQ.lang });
+      const disp = P.tableDisplay(store, S.table);
+      const waText = res.whatsappText || P.serviceWhatsappText(store, { kind, table: S.table, tableLabel: S.tableLabel, lang: ZQ.lang });
+      const sh = ZQ.openSheet('<div class="done"><div class="ok-ic">' + ICONS.check + '</div><h2>' +
+        esc(t(kind === 'bill' ? 'billSent' : 'waiterSent', { table: disp })) + '</h2>' +
+        '<a class="btn wa block" target="_blank" rel="noopener" href="' + ZQ.waLink(store.whatsapp, waText) + '">' + ZQ.WA_ICON + ' ' + esc(t('tellWaToo')) + '</a>' +
+        '<button class="btn ghost block" type="button" id="svc-ok">' + esc(t('confirm')) + '</button></div>', { cls: 'small' });
+      $('#svc-ok', sh.body).onclick = () => sh.close();
+    } catch (e) { ZQ.toast(e.message || t('checkConn'), 'err'); }
+    if (btn) btn.disabled = false;
   }
 
   function renderList(query) {
@@ -307,7 +358,7 @@
     else {
       h += '<div class="blk"><h3>' + esc(t('orderType')) + '</h3>';
       if (types.length > 1 && !S.tableFromUrl) h += '<div class="seg" role="group" aria-label="' + esc(t('orderType')) + '">' + types.map((k) => '<button type="button" data-t="' + k + '" aria-pressed="' + (S.type === k) + '">' + T[k].icon + ' ' + esc(t('type_' + k)) + '</button>').join('') + '</div>';
-      else h += '<div class="pill on" style="margin-bottom:12px">' + T[S.type].icon + ' ' + esc(t('type_' + S.type)) + (S.type === 'tables' && S.table ? ' — ' + esc(t('table')) + ' ' + S.table : '') + '</div>';
+      else h += '<div class="pill on" style="margin-bottom:12px">' + T[S.type].icon + ' ' + esc(t('type_' + S.type)) + (S.type === 'tables' && S.table ? ' — ' + esc(t('table')) + ' ' + esc(P.tableDisplay(store, S.table)) : '') + '</div>';
       h += fieldsHTML() + '</div>';
       if (P.ASK_PAYMENT[S.type] && pays.length) {
         h += '<div class="blk"><h3>' + esc(t('paymentMethod')) + ' <small style="color:var(--muted);font-weight:500;font-size:12px">' + esc(S.type === 'delivery' ? t('onReceipt') : t('onHandover')) + '</small></h3><div class="pills" data-pay>' +
@@ -340,7 +391,14 @@
     const f = (id, label, val, attrs) => '<label class="field"><span>' + label + '</span><input class="inp" id="' + id + '" value="' + esc(val || '') + '" ' + (attrs || '') + '></label>';
     let h = '';
     if (ty === 'tables') {
-      h += f('ftable', esc(t('tableNo')), S.table || '', 'inputmode="numeric" pattern="[0-9]*" maxlength="3"' + (S.tableFromUrl ? ' readonly' : '') + ' placeholder="' + esc(t('example5')) + '"');
+      h += f('ftable', esc(t('tableNo')) + (S.tableLabel ? ' — ' + esc(S.tableLabel) : ''), S.table || '', 'inputmode="numeric" pattern="[0-9]*" maxlength="3"' + (S.tableFromUrl ? ' readonly aria-readonly="true"' : '') + ' placeholder="' + esc(t('example5')) + '"');
+      if (S.tableFromUrl) {
+        h += '<div class="hint" style="padding:0;margin:-4px 0 10px">🔒 ' + esc(t('tableLocked')) + '</div>';
+        if (!S.tableConfirmed) h += '<div class="errs" style="margin-bottom:10px"><div>' + esc(t('tableConfirmQ', { table: P.tableDisplay(store, S.table) })) +
+          '</div><button class="btn primary sm" type="button" id="ct-yes" style="margin-top:8px">' + esc(t('tableConfirmYes')) + '</button></div>';
+        h += '<div class="tb-svc" style="margin-bottom:12px"><button class="btn soft" type="button" data-svc="waiter">🔔 ' + esc(t('callWaiter')) + '</button>' +
+          '<button class="btn soft" type="button" data-svc="bill">🧾 ' + esc(t('askBill')) + '</button></div>';
+      }
       h += f('fname', esc(t('name')) + ' <small>(' + esc(t('optional')) + ')</small>', c.name, 'maxlength="40" autocomplete="name"');
       return h;
     }
@@ -379,7 +437,10 @@
     bind('fname', (v) => { S.customer.name = v; });
     bind('fphone', (v) => { S.customer.phone = v; });
     bind('faddr', (v) => { S.customer.address = v; });
-    bind('ftable', (v) => { S.table = parseInt(v, 10) || null; });
+    bind('ftable', (v) => { if (!S.tableFromUrl) { S.table = parseInt(v, 10) || null; S.tableLabel = S.table ? P.tableName(store, S.table) : ''; } });
+    const cty = $('#ct-yes', box);
+    if (cty) cty.onclick = () => { setTableConfirmed(); renderCart(); render(); };
+    $$('[data-svc]', box).forEach((b) => b.onclick = () => serviceRequest(b.dataset.svc, b));
     bind('fplate', (v) => { S.car.plate = v; });
     bind('onote', (v) => { S.note = v; });
     bind('bother', (v) => { S.car.brand = v.trim(); });
@@ -425,6 +486,9 @@
     if (list.length) e.scrollIntoView({ block: 'center', behavior: ZQ.reduceMotion() ? 'auto' : 'smooth' });
   }
   async function submit() {
+    if (S.tableFromUrl && !S.tableConfirmed && !(await confirmTable())) {
+      return showErrs([t('errTableConfirm', { table: P.tableDisplay(store, S.table) })]);
+    }
     const order = buildOrder();
     const v = P.validateOrder(menu, order, { couponInfo });
     if (!v.ok) return showErrs(v.errors);
@@ -456,6 +520,7 @@
         '<button class="btn ghost block" id="invdl" type="button">' + esc(t('downloadInvoice')) + '</button>' +
         '<p class="inv-note" id="invnote"></p>' : '') +
       (curb ? '<div class="arrive" id="arr"><p>' + esc(t('arrivedAsk')) + '</p><button class="btn primary block" id="iam" type="button">' + esc(t('arrived')) + '</button></div>' : '') +
+      (S.tableFromUrl ? '<div class="tb-svc" style="margin:10px 0"><button class="btn soft" type="button" data-svc="waiter">🔔 ' + esc(t('callWaiter')) + '</button><button class="btn soft" type="button" data-svc="bill">🧾 ' + esc(t('askBill')) + '</button></div>' : '') +
       '<button class="btn ghost block" id="again" type="button">' + esc(t('newOrder')) + '</button></div>';
     if (inv.enabled && order && res.priced) {
       $('#invpv', box).onclick = () => { const b = $('#invbox', box); b.innerHTML = b.innerHTML ? '' : ZQInvoice.previewHTML(store, order, res.priced, meta); };
@@ -468,6 +533,7 @@
         }, 600);
       }
     }
+    $$('[data-svc]', box).forEach((b) => b.onclick = () => serviceRequest(b.dataset.svc, b));
     $('#again', box).onclick = () => sheet.close();
     if (curb) $('#iam', box).onclick = (e) => sendArrived(e.currentTarget, $('#arr', box));
   }

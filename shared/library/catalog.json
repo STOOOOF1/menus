@@ -1160,10 +1160,11 @@
    "name": "تيس مندي صينية",
    "file": "goat-mandi-tray.webp",
    "match": "تيس مندي|ربع تيس|نصف تيس|تيس كامل",
-   "exclude": "مضغوط|بشاور",
+   "exclude": "مضغوط|بشاور|تيس|ذبيحة|خروف كامل",
    "ready": true,
    "size": 800,
-   "source": "generated alrayan 2026-12-20"
+   "source": "generated alrayan 2026-12-20",
+   "note": "الصورة تشبه طائرًا؛ لا تستعمل للتيس أو الذبيحة"
   },
   {
    "id": "mixed-vegetable-idam",
@@ -1424,6 +1425,286 @@
    "ready": true,
    "size": 800,
    "source": "generated-atbaq-tehama-20261220"
+  },
+  {
+   "id": "nafar-meat-mandi-plain",
+   "name": "نفر لحم مندي سادة",
+   "file": "nafar-meat-mandi-plain.webp",
+   "match": "نفر لحم مندي سادة",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "nafar-meat-mandi",
+   "name": "نفر لحم مندي",
+   "file": "nafar-meat-mandi.webp",
+   "match": "نفر لحم مندي",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "quarter-goat-mandi",
+   "name": "ربع تيس مندي",
+   "file": "quarter-goat-mandi.webp",
+   "match": "ربع تيس مندي",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "half-goat-mandi",
+   "name": "نصف تيس مندي",
+   "file": "half-goat-mandi.webp",
+   "match": "نصف تيس مندي",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "whole-goat-mandi",
+   "name": "تيس مندي كامل",
+   "file": "whole-goat-mandi.webp",
+   "match": "تيس مندي كامل",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "quarter-goat-madghout",
+   "name": "ربع تيس مضغوط",
+   "file": "quarter-goat-madghout.webp",
+   "match": "ربع تيس مضغوط",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "half-goat-madghout",
+   "name": "نصف تيس مضغوط",
+   "file": "half-goat-madghout.webp",
+   "match": "نصف تيس مضغوط",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "whole-goat-madghout",
+   "name": "تيس كامل مضغوط",
+   "file": "whole-goat-madghout.webp",
+   "match": "تيس كامل مضغوط",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "chicken-muthbi-plain",
+   "name": "دجاج مظبي سادة",
+   "file": "chicken-muthbi-plain.webp",
+   "match": "دجاج مظبي سادة",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "chicken-madfon-plain",
+   "name": "دجاج مدفون سادة",
+   "file": "chicken-madfon-plain.webp",
+   "match": "دجاج مدفون سادة",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "chicken-shawaya-plain",
+   "name": "دجاج شواية سادة",
+   "file": "chicken-shawaya-plain.webp",
+   "match": "دجاج شواية سادة",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "quarter-shawaya-rice",
+   "name": "ربع شواية مع الرز",
+   "file": "quarter-shawaya-rice.webp",
+   "match": "ربع شواية مع الرز",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "quarter-shawaya-plain",
+   "name": "ربع شواية سادة",
+   "file": "quarter-shawaya-plain.webp",
+   "match": "ربع شواية سادة",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "foul-sanaani",
+   "name": "فول صنعاني",
+   "file": "foul-sanaani.webp",
+   "match": "فول صنعاني",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "beans-egg",
+   "name": "فاصوليا بيض",
+   "file": "beans-egg.webp",
+   "match": "فاصوليا بيض",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "beans-tuna",
+   "name": "فاصوليا تونة",
+   "file": "beans-tuna.webp",
+   "match": "فاصوليا تونة",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "beans-dry",
+   "name": "فاصوليا ناشف",
+   "file": "beans-dry.webp",
+   "match": "فاصوليا ناشف",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "peas-egg",
+   "name": "بازلا بيض",
+   "file": "peas-egg.webp",
+   "match": "بازلا بيض",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "peas-tuna",
+   "name": "بازلا تونة",
+   "file": "peas-tuna.webp",
+   "match": "بازلا تونة",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "oven-eggs",
+   "name": "بيض فرن",
+   "file": "oven-eggs.webp",
+   "match": "بيض فرن",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "lentil-tuna",
+   "name": "عدس تونة",
+   "file": "lentil-tuna.webp",
+   "match": "عدس تونة",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "lentil-egg",
+   "name": "عدس بيض",
+   "file": "lentil-egg.webp",
+   "match": "عدس بيض",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "saltah-tuna",
+   "name": "سلتة تونة",
+   "file": "saltah-tuna.webp",
+   "match": "سلتة تونة",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "saltah-chicken",
+   "name": "سلتة دجاج",
+   "file": "saltah-chicken.webp",
+   "match": "سلتة دجاج",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "aqda-chicken",
+   "name": "عقدة دجاج",
+   "file": "aqda-chicken.webp",
+   "match": "عقدة دجاج",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "aqda-shaybani",
+   "name": "عقدة شيباني",
+   "file": "aqda-shaybani.webp",
+   "match": "عقدة شيباني",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "mixed-vegetables-idam",
+   "name": "مشكل خضار",
+   "file": "mixed-vegetables-idam.webp",
+   "match": "مشكل خضار",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
+  },
+  {
+   "id": "oven-mixed-vegetables",
+   "name": "مشكل فرن",
+   "file": "oven-mixed-vegetables.webp",
+   "match": "مشكل فرن",
+   "exclude": "",
+   "ready": true,
+   "size": 800,
+   "source": "generated-atbaq-tehama-fix-20261220"
   }
  ],
  "groups": {

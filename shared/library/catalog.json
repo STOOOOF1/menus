@@ -2727,6 +2727,54 @@
    "verify": false,
    "ready": true,
    "group": "drinks"
+  },
+  {
+   "n": 135,
+   "id": "fateer-meat",
+   "name": "فطيرة لحم",
+   "tier": 3,
+   "match": "فطيرة.*لحم",
+   "exclude": "",
+   "prompt": "فطيرة لحم",
+   "verify": false,
+   "ready": true,
+   "group": "hamada"
+  },
+  {
+   "n": 136,
+   "id": "pizza-vegetable",
+   "name": "بيتزا خضار",
+   "tier": 3,
+   "match": "بيتزا.*خضار",
+   "exclude": "",
+   "prompt": "بيتزا خضار",
+   "verify": false,
+   "ready": true,
+   "group": "hamada"
+  },
+  {
+   "n": 137,
+   "id": "pizza-tuna",
+   "name": "بيتزا تونة",
+   "tier": 3,
+   "match": "بيتزا.*تونة",
+   "exclude": "",
+   "prompt": "بيتزا تونة",
+   "verify": false,
+   "ready": true,
+   "group": "hamada"
+  },
+  {
+   "n": 138,
+   "id": "fateer-cheese",
+   "name": "فطيرة جبن",
+   "tier": 3,
+   "match": "فطيرة.*جبن",
+   "exclude": "",
+   "prompt": "فطيرة جبن",
+   "verify": false,
+   "ready": true,
+   "group": "hamada"
   }
  ],
  "groups": {

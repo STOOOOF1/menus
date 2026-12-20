@@ -1,0 +1,105 @@
+{
+ "version": 266,
+ "items": [
+  {
+   "id": "broast",
+   "file": "../shared/library/broast.webp",
+   "match": [
+    "بروست"
+   ]
+  },
+  {
+   "id": "chicken-strips-sandwich",
+   "file": "../shared/library/chicken-strips-sandwich.webp",
+   "match": [
+    "ستربس",
+    "استربس"
+   ]
+  },
+  {
+   "id": "falafel-sandwich",
+   "file": "../shared/library/falafel-sandwich.webp",
+   "match": [
+    "ساندوتش فلافل",
+    "سندويش فلافل"
+   ]
+  },
+  {
+   "id": "fries",
+   "file": "../shared/library/fries.webp",
+   "match": [
+    "بطاطس",
+    "فرايز"
+   ]
+  },
+  {
+   "id": "garlic-sauce",
+   "file": "../shared/library/garlic-sauce.webp",
+   "match": [
+    "ثوم"
+   ]
+  },
+  {
+   "id": "grilled-chicken",
+   "file": "../shared/library/grilled-chicken.webp",
+   "match": [
+    "(دجاج",
+    "فروج",
+    "نص",
+    "حبة).*(مشوي",
+    "شواية",
+    "شوايه)",
+    "^شواية"
+   ]
+  },
+  {
+   "id": "lemon-mint",
+   "file": "../shared/library/lemon-mint.webp",
+   "match": [
+    "ليمون"
+   ]
+  },
+  {
+   "id": "mango",
+   "file": "../shared/library/mango.webp",
+   "match": [
+    "مانجو"
+   ]
+  },
+  {
+   "id": "mashab",
+   "file": "../shared/library/mashab.webp",
+   "match": [
+    "صحن مسحب",
+    "مسحب فريزر",
+    "فريزر"
+   ]
+  },
+  {
+   "id": "single-soda-can",
+   "file": "../shared/library/single-soda-can.webp",
+   "match": [
+    "single-soda-can"
+   ]
+  },
+  {
+   "id": "water",
+   "file": "../shared/library/water.webp",
+   "match": [
+    "^ماء",
+    "^مياه",
+    "^موية"
+   ]
+  },
+  {
+   "id": "zinger",
+   "file": "../shared/library/zinger.webp",
+   "match": [
+    "زنجر",
+    "برجر دجاج",
+    "دجاج برجر",
+    "مكسيكي دجاج"
+   ]
+  }
+ ]
+}

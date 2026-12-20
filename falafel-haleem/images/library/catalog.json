@@ -1,49 +1,11 @@
 {
- "version": 1,
+ "version": 266,
  "items": [
   {
-   "id": "falafel",
-   "file": "../shared/library/falafel.webp",
+   "id": "hibiscus",
+   "file": "../shared/library/hibiscus.webp",
    "match": [
-    "فلافل"
-   ]
-  },
-  {
-   "id": "shawarma",
-   "file": "../shared/library/shawarma.webp",
-   "match": [
-    "شاورما",
-    "عربي"
-   ]
-  },
-  {
-   "id": "cheese-sandwich",
-   "file": "../shared/library/cheese-sandwich.webp",
-   "match": [
-    "جبن",
-    "بيض"
-   ]
-  },
-  {
-   "id": "mashab",
-   "file": "../shared/library/mashab.webp",
-   "match": [
-    "مسحب"
-   ]
-  },
-  {
-   "id": "zinger",
-   "file": "../shared/library/zinger.webp",
-   "match": [
-    "زنجر"
-   ]
-  },
-  {
-   "id": "soda",
-   "file": "../shared/library/soda.webp",
-   "match": [
-    "غازي",
-    "بيبسي"
+    "كركديه"
    ]
   },
   {
@@ -54,39 +16,13 @@
    ]
   },
   {
-   "id": "hibiscus",
-   "file": "../shared/library/hibiscus.webp",
+   "id": "zinger",
+   "file": "../shared/library/zinger.webp",
    "match": [
-    "كركدية"
-   ]
-  },
-  {
-   "id": "fries",
-   "file": "../shared/library/fries.webp",
-   "match": [
-    "بطاطس"
-   ]
-  },
-  {
-   "id": "water",
-   "file": "../shared/library/water.webp",
-   "match": [
-    "ماء",
-    "مياه"
-   ]
-  },
-  {
-   "id": "foul",
-   "file": "../shared/library/foul.webp",
-   "match": [
-    "فول"
-   ]
-  },
-  {
-   "id": "fried-eggs",
-   "file": "../shared/library/fried-eggs.webp",
-   "match": [
-    "بيض"
+    "زنجر",
+    "برجر دجاج",
+    "دجاج برجر",
+    "مكسيكي دجاج"
    ]
   }
  ]

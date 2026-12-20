@@ -34,6 +34,14 @@
   .search{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;background:var(--card);outline:none}
   .search:focus{border-color:var(--p)}
   .cities{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .suggest{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .suggest label{font-size:13px;font-weight:800;color:var(--p);flex:none}
+  .suggest input{flex:1;min-width:130px;border:1.5px dashed var(--p);border-radius:10px;padding:9px 10px;font-size:14px;background:#F0FDF9;outline:none}
+  .suggest input:focus{border-style:solid}
+  .take{border:0;background:var(--p);color:#fff;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:800;cursor:pointer;flex:none}
+  .take:disabled{opacity:.5;cursor:default}
+  .sugstate{font-size:12.5px;color:var(--mute);margin-top:6px}
+  .sugstate b{color:var(--p)}
   .city{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:800;cursor:pointer;color:var(--mute)}
   .city b{font-weight:800}
   .city.on{background:var(--p);border-color:var(--p);color:#fff}
@@ -94,7 +102,8 @@
   </nav>
   <div id="shopsPane">
   <div class="cities" id="cities" role="group" aria-label="تصنيف المدن"></div>
-  <input class="search" id="q" type="search" placeholder="ابحث باسم المحل أو المدينة أو الحي…">
+  <div class="cities" id="repFilter" role="group" aria-label="تصنيف المندوب المقترح"></div>
+  <input class="search" id="q" type="search" placeholder="ابحث باسم المحل أو المدينة أو الحي أو المندوب…">
   <div class="list" id="list"></div>
   <button class="install" id="installBtn">📲 تثبيت التطبيق على الجوال</button>
   <p class="hint" id="installHint">لتثبيتها تطبيقًا على أندرويد: افتح قائمة المتصفح ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>
@@ -112,6 +121,7 @@
         <li>اعرف اسم المسؤول إن أمكن، واسأل عنه بالاسم عند الدخول.</li>
         <li>اختر وقتًا هادئًا: تجنّب ذروة الغداء والعشاء، فالمسؤول المشغول لا يسمع ولا يجرّب.</li>
         <li>اشحن جوالك، وخلّ رابط المعاينة مفتوحًا وجاهزًا للعرض فورًا.</li>
+        <li><b>المندوب المقترح في بطاقة كل محل اقتراح تنظيمي فقط لا إلزام:</b> لا مانع أن تأخذ محلًا مقترحًا لغيرك، ومن يسبق لمحل يأخذه بكتابة اسمه والضغط على «أنا آخذه» ويعلّم عليه في المتابعة حتى لا يتكرر العرض على المحل نفسه من مندوبين.</li>
       </ul>
     </div>
 
@@ -280,7 +290,7 @@ const toast = t => { const d = document.createElement('div'); d.className = 'toa
 const TYPES = { restaurant: 'مطعم', cafe: 'مقهى', grocery: 'بقالة', chicken: 'دجاج', sweets: 'حلويات' };
 const base = new URL('../', location.href).href;
 
-let menus = [], data = load(), filter = 'all', cityFilter = 'all';
+let menus = [], data = load(), filter = 'all', cityFilter = 'all', repFilter = 'all';
 /* مدينة المحل من حقل city في menus.json؛ الفارغ أو غير المثبت «غير محددة» */
 const cityOf = m => {
   const c = String(m.city || '').trim();
@@ -296,6 +306,37 @@ function offer(m, phone, rep) {
   const t = `السلام عليكم ورحمة الله 🌷\nأخوكم ${sender} من zarraqai.\n\nجهّزت لـ«${m.name}» منيو إلكترونية كاملة، تفضّلوا شوفوها وجرّبوها:\n👈 ${link}\n\nالزبون يفتحها من جواله أو يمسح الـQR، يختار طلبه، ويوصلكم الطلب جاهز على واتساب.\n\n💰 كل هذا بـ 100 ريال فقط مرة واحدة، بلا اشتراك وبلا عمولة، وهو سعر تأسيسي لأول عشرة عملاء. ويشمل: لوحة تحكم برقم سري تعدّلون فيها المنتجات والأسعار والصور والألوان بأنفسكم، وإدارة الطلبات، وكوبونات خصم، واستلام في السيارة، ومنيو ورقية ولوحة QR للطباعة تُدار من اللوحة نفسها.\n\nإذا أعجبتكم راسلوني هنا، وبالتوفيق 🍔`;
   return `https://wa.me/${phone}?text=${encodeURIComponent(t)}`;
 }
+
+
+/* ── المندوب المقترح: اقتراح تنظيمي لا إلزام ──
+   الاقتراح الصريح المحفوظ (suggested) يقدَّم، وإلا اقتراح افتراضي متوازن
+   بحسب مدينة المحل بين المناديب المعروفين في البيانات (من حقلي المندوب
+   والمقترح)، مع احتساب المحلات المأخوذة فعلًا في الموازنة.
+   المندوب الفعلي (rep) يعني أن المحل أُخذ، وأي مندوب يقدر يأخذ محلًا
+   مقترحًا لغيره بزر «أنا آخذه» فيتغير الاقتراح فورًا لاسمه. */
+const delegatePool = () => [...new Set(menus.flatMap(m => {
+  const d = data[m.slug] || {};
+  return [String(d.rep || '').trim(), String(d.suggested || '').trim()].filter(Boolean);
+}))];
+function autoSuggestions() {
+  const pool = delegatePool(), out = {};
+  if (!pool.length) return out;
+  const byCity = {};
+  menus.forEach(m => { (byCity[cityOf(m)] = byCity[cityOf(m)] || []).push(m); });
+  Object.values(byCity).forEach(list => {
+    const count = {}; pool.forEach(n => count[n] = 0);
+    list.forEach(m => { const r = String(data[m.slug]?.rep || '').trim(); if (r && r in count) count[r]++; });
+    list.forEach(m => {
+      const d = data[m.slug] || {};
+      if (String(d.rep || '').trim() || String(d.suggested || '').trim()) return;
+      const pick = pool.reduce((a, b) => count[b] < count[a] ? b : a, pool[0]);
+      out[m.slug] = pick; count[pick]++;
+    });
+  });
+  return out;
+}
+const suggestionOf = (m, auto) => String(data[m.slug]?.suggested || '').trim() || auto[m.slug] || '';
+const delegateOf = (m, auto) => String(data[m.slug]?.rep || '').trim() || suggestionOf(m, auto);
 
 function render() {
   const q = document.getElementById('q').value.trim();
@@ -316,11 +357,26 @@ function render() {
   document.getElementById('cities').innerHTML =
     [['all', 'الكل', menus.length], ...cityNames.map(c => [c, c, cityCounts[c] || 0])]
       .map(([k, l, n]) => `<button class="city ${cityFilter === k ? 'on' : ''}" data-city="${esc(k)}">${esc(l)} <b>(${n})</b></button>`).join('');
-  document.querySelectorAll('.city').forEach(b => b.onclick = () => { cityFilter = b.dataset.city; render(); });
+  document.querySelectorAll('[data-city]').forEach(b => b.onclick = () => { cityFilter = b.dataset.city; render(); });
+
+  /* فلتر المندوب المقترح مع عدد محلات كل مندوب */
+  const auto = autoSuggestions();
+  const repCounts = {}; let noRep = 0;
+  menus.forEach(m => { const n = delegateOf(m, auto); if (n) repCounts[n] = (repCounts[n] || 0) + 1; else noRep++; });
+  const repNames = delegatePool();
+  if (repFilter !== 'all' && repFilter !== 'none' && !repNames.includes(repFilter)) repFilter = 'all';
+  document.getElementById('repFilter').innerHTML = repNames.length || noRep
+    ? [['all', 'كل المناديب', menus.length], ...repNames.map(n => [n, '🧑 ' + n, repCounts[n] || 0]),
+       ...(noRep ? [['none', 'بلا مقترح', noRep]] : [])]
+        .map(([k, l, n]) => `<button class="city ${repFilter === k ? 'on' : ''}" data-repfilter="${esc(k)}">${esc(l)} <b>(${n})</b></button>`).join('')
+    : '';
+  document.querySelectorAll('[data-repfilter]').forEach(b => b.onclick = () => { repFilter = b.dataset.repfilter; render(); });
 
   const shown = menus.filter(m => (filter === 'all' || (data[m.slug]?.status) === filter)
     && (cityFilter === 'all' || cityOf(m) === cityFilter)
-    && (!q || m.name.includes(q) || m.slug.includes(q) || cityOf(m).includes(q) || String(m.area || '').includes(q)));
+    && (repFilter === 'all' || (repFilter === 'none' ? !delegateOf(m, auto) : delegateOf(m, auto) === repFilter))
+    && (!q || m.name.includes(q) || m.slug.includes(q) || cityOf(m).includes(q) || String(m.area || '').includes(q)
+        || delegateOf(m, auto).includes(q)));
   document.getElementById('list').innerHTML = shown.length ? shown.map(m => {
     const d = data[m.slug] || {};
     const s = ST[d.status];
@@ -330,6 +386,9 @@ function render() {
       <div class="links"><a href="../${esc(m.slug)}/" target="_blank">فتح القائمة</a>${Array.isArray(m.files) && m.files.length ? `<button data-zip="${esc(m.slug)}">⬇️ تنزيل المنيو مضغوطًا</button>` : ''}${m.phone ? `<a class="wa" data-wa="${esc(m.slug)}" href="${offer(m, m.phone, d.rep)}" target="_blank">رسالة العرض</a>` : ''}${/^https:\/\//.test(m.location || '') ? `<a href="${esc(m.location)}" target="_blank" rel="noopener">📍 الموقع</a>` : `<a href="https://www.google.com/maps/search/${encodeURIComponent(m.name + ' ' + (m.city || ''))}" target="_blank" rel="noopener" style="color:var(--mute)">📍 بحث في الخرائط</a>`}</div>
       <div class="btns">${Object.entries(ST).map(([k, v]) => `<button class="st ${d.status === k ? 'on' : ''}" style="--c:${v.c}" data-s="${esc(m.slug)}" data-k="${k}">${v.label}</button>`).join('')}</div>
       ${d.at ? `<div class="when">آخر تحديث: ${new Date(d.at).toLocaleString('ar-SA-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' })}</div>` : ''}
+      ${(() => { const sug = suggestionOf(m, auto), taken = String(d.rep || '').trim();
+        return `<div class="suggest"><label for="sug-${esc(m.slug)}">المندوب المقترح</label><input id="sug-${esc(m.slug)}" data-sug="${esc(m.slug)}" type="text" value="${esc(taken || sug)}" placeholder="اكتب اسم مندوب ليُقترح له"><button class="take" data-take="${esc(m.slug)}" ${taken ? 'disabled' : ''}>أنا آخذه</button></div>
+      <div class="sugstate">${taken ? `✅ أخذه <b>${esc(taken)}</b>` : sug ? `💡 مقترح لـ<b>${esc(sug)}</b> — اقتراح تنظيمي لا إلزام، وأي مندوب يقدر يأخذه بكتابة اسمه والضغط على «أنا آخذه»` : 'لا مندوب مقترح بعد — اكتب اسم مندوب فيُقترح له هذا المحل وتتوازن بقية محلات مدينته بين المناديب'}</div>`; })()}
       <div class="rep"><label for="rep-${esc(m.slug)}">المندوب</label><input id="rep-${esc(m.slug)}" data-rep="${esc(m.slug)}" type="text" value="${esc(d.rep || '')}" placeholder="اسم المندوب الذي سيذهب للمحل"></div>
       <textarea class="note" data-n="${esc(m.slug)}" placeholder="ملاحظة (اسم المسؤول، موعد الزيارة…)">${esc(d.note || '')}</textarea>
     </div>`;
@@ -353,7 +412,22 @@ function render() {
       const a = document.querySelector(`[data-wa="${CSS.escape(slug)}"]`);
       if (m && m.phone && a) a.href = offer(m, m.phone, d.rep);
     };
-    inp.onchange = () => toast('حُفظ اسم المندوب');
+    inp.onchange = () => { const d = data[inp.dataset.rep] || (data[inp.dataset.rep] = {}); if (d.rep) d.suggested = d.rep; save(data); render(); toast('حُفظ اسم المندوب'); };
+  });
+  document.querySelectorAll('[data-sug]').forEach(inp => inp.onchange = () => {
+    const d = data[inp.dataset.sug] || (data[inp.dataset.sug] = {});
+    const v = inp.value.trim();
+    if (v) d.suggested = v; else delete d.suggested;
+    save(data); render(); toast(v ? `صار المحل مقترحًا لـ${v}` : 'حُذف الاقتراح الصريح');
+  });
+  document.querySelectorAll('[data-take]').forEach(b => b.onclick = () => {
+    const slug = b.dataset.take;
+    const inp = document.querySelector(`[data-sug="${CSS.escape(slug)}"]`);
+    const name = (inp?.value || '').trim();
+    if (!name) { toast('اكتب اسمك أولًا في حقل المندوب المقترح'); inp?.focus(); return; }
+    const d = data[slug] || (data[slug] = {});
+    d.rep = name; d.suggested = name; save(data); render();
+    toast(`✅ أخذت المحل يا ${name}، علّم عليه حتى لا يتكرر العرض`);
   });
   document.querySelectorAll('.note').forEach(t => t.onchange = () => {
     const d = data[t.dataset.n] || (data[t.dataset.n] = {});

@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 265,
  "style": "I will send you menu items one by one. For EACH one, create ONE square 1:1 photorealistic food photograph for a restaurant menu app, all in one consistent series style: 45-degree three-quarter angle; the dish centered and fully visible with generous empty margin on all sides (it will be cropped both to a square and to a 16:11 rectangle); plain seamless warm off-white background (#F3EEE6) with no table texture; soft natural daylight from the left and a gentle soft shadow; sharp focus on the food; appetizing, realistic portion as served in a casual Saudi restaurant; simple white ceramic tableware unless the description names another vessel. Catalogue code: in the bottom-right corner write ONLY the item code given (for example #64), very small (about 2% of the image height), in a thin light warm-grey sans-serif (#B5ABA0), like a discreet number in a professional photo catalogue; it sits on the empty background, never on the food. Apart from that code: NO other text, NO letters, NO logos, NO brand names, NO watermarks, NO hands or people, no extra props or garnish beyond what is described.",
  "size": 800,
  "items": [
@@ -2775,6 +2775,174 @@
    "verify": false,
    "ready": true,
    "group": "hamada"
+  },
+  {
+   "n": 139,
+   "id": "chicken-kabli-rice",
+   "name": "دجاج رز كابلي",
+   "tier": 3,
+   "match": "دجاج.*كابلي|كابلي.*دجاج",
+   "exclude": "",
+   "prompt": "",
+   "verify": false,
+   "ready": true,
+   "group": "restaurant"
+  },
+  {
+   "n": 140,
+   "id": "chicken-bukhari-rice",
+   "name": "دجاج رز بخاري",
+   "tier": 3,
+   "match": "دجاج.*بخاري|بخاري.*دجاج",
+   "exclude": "",
+   "prompt": "",
+   "verify": false,
+   "ready": true,
+   "group": "restaurant"
+  },
+  {
+   "n": 141,
+   "id": "chicken-khaleeji-rice",
+   "name": "دجاج رز خليجي",
+   "tier": 3,
+   "match": "دجاج.*خليجي|خليجي.*دجاج",
+   "exclude": "",
+   "prompt": "",
+   "verify": false,
+   "ready": true,
+   "group": "restaurant"
+  },
+  {
+   "n": 142,
+   "id": "chicken-biryani-rice",
+   "name": "دجاج برياني",
+   "tier": 3,
+   "match": "دجاج.*برياني|برياني.*دجاج",
+   "exclude": "",
+   "prompt": "",
+   "verify": false,
+   "ready": true,
+   "group": "restaurant"
+  },
+  {
+   "n": 143,
+   "id": "chicken-chickpea-rice",
+   "name": "دجاج رز بالحمص",
+   "tier": 3,
+   "match": "دجاج.*حمص",
+   "exclude": "",
+   "prompt": "",
+   "verify": false,
+   "ready": true,
+   "group": "restaurant"
+  },
+  {
+   "n": 144,
+   "id": "meat-kabli-rice",
+   "name": "نفر لحم كابلي",
+   "tier": 3,
+   "match": "لحم كابلي",
+   "exclude": "",
+   "prompt": "",
+   "verify": false,
+   "ready": true,
+   "group": "restaurant"
+  },
+  {
+   "n": 145,
+   "id": "meat-bukhari-rice",
+   "name": "نفر لحم بخاري",
+   "tier": 3,
+   "match": "لحم بخاري",
+   "exclude": "",
+   "prompt": "",
+   "verify": false,
+   "ready": true,
+   "group": "restaurant"
+  },
+  {
+   "n": 146,
+   "id": "meat-chickpea-rice",
+   "name": "نفر لحم بالحمص",
+   "tier": 3,
+   "match": "لحم بالحمص",
+   "exclude": "",
+   "prompt": "",
+   "verify": false,
+   "ready": true,
+   "group": "restaurant"
+  },
+  {
+   "n": 147,
+   "id": "achar-madani",
+   "name": "اشار مديني",
+   "tier": 3,
+   "match": "اشار|أشار",
+   "exclude": "",
+   "prompt": "",
+   "verify": false,
+   "ready": true,
+   "group": "restaurant"
+  },
+  {
+   "n": 148,
+   "id": "dakkus-salad",
+   "name": "سلطة دقس",
+   "tier": 3,
+   "match": "دقس",
+   "exclude": "",
+   "prompt": "",
+   "verify": false,
+   "ready": true,
+   "group": "restaurant"
+  },
+  {
+   "n": 149,
+   "id": "pickled-lemon",
+   "name": "مخلل ليمون",
+   "tier": 3,
+   "match": "مخلل ليمون",
+   "exclude": "",
+   "prompt": "",
+   "verify": false,
+   "ready": true,
+   "group": "restaurant"
+  },
+  {
+   "n": 150,
+   "id": "halawa-tahini",
+   "name": "حلاوة طحينية",
+   "tier": 3,
+   "match": "حلاوة",
+   "exclude": "",
+   "prompt": "",
+   "verify": false,
+   "ready": true,
+   "group": "restaurant"
+  },
+  {
+   "n": 151,
+   "id": "puff-pastry",
+   "name": "بف",
+   "tier": 3,
+   "match": "^بف",
+   "exclude": "",
+   "prompt": "",
+   "verify": false,
+   "ready": true,
+   "group": "restaurant"
+  },
+  {
+   "n": 152,
+   "id": "tulumba-two",
+   "name": "طرمبة حبتين",
+   "tier": 3,
+   "match": "طرمبة",
+   "exclude": "",
+   "prompt": "",
+   "verify": false,
+   "ready": true,
+   "group": "restaurant"
   }
  ],
  "groups": {
@@ -2784,5 +2952,6 @@
   "fastfood": "الوجبات السريعة",
   "juices": "العصيرات",
   "drinks": "الشاي والمشروبات"
- }
+ },
+ "updated": "2026-12-20"
 }

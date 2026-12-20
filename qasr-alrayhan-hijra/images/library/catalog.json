@@ -1,0 +1,87 @@
+{
+ "version": 266,
+ "items": [
+  {
+   "id": "coffee",
+   "file": "../shared/library/coffee.webp",
+   "match": [
+    "قهوة",
+    "كوفي",
+    "نسكاف",
+    "لاتيه",
+    "أمريكانو",
+    "اسبريسو",
+    "إسبريسو",
+    "كابتشينو",
+    "كابوتشينو",
+    "فلات",
+    "موكا",
+    "V60"
+   ]
+  },
+  {
+   "id": "fatta",
+   "file": "../shared/library/fatta.webp",
+   "match": [
+    "فتة"
+   ]
+  },
+  {
+   "id": "fries",
+   "file": "../shared/library/fries.webp",
+   "match": [
+    "بطاطس",
+    "فرايز"
+   ]
+  },
+  {
+   "id": "hummus",
+   "file": "../shared/library/hummus.webp",
+   "match": [
+    "حمص"
+   ]
+  },
+  {
+   "id": "kunafa",
+   "file": "../shared/library/kunafa.webp",
+   "match": [
+    "كناف"
+   ]
+  },
+  {
+   "id": "molokhia",
+   "file": "../shared/library/molokhia.webp",
+   "match": [
+    "ملوخية"
+   ]
+  },
+  {
+   "id": "soda",
+   "file": "../shared/library/soda.webp",
+   "match": [
+    "بيبسي",
+    "كولا",
+    "سبرايت",
+    "غازي",
+    "ميرندا",
+    "سفن"
+   ]
+  },
+  {
+   "id": "tea",
+   "file": "../shared/library/tea.webp",
+   "match": [
+    "^شاي"
+   ]
+  },
+  {
+   "id": "water",
+   "file": "../shared/library/water.webp",
+   "match": [
+    "^ماء",
+    "^مياه",
+    "^موية"
+   ]
+  }
+ ]
+}

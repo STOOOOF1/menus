@@ -112,3 +112,4 @@ body{font-family:var(--font);color:var(--ink);background:#8C877E;line-height:1.4
 .mi .pimg{width:16mm;height:16mm;object-fit:cover;border-radius:2.5mm;flex:none}
 .a5 .mi .pimg{width:12mm;height:12mm}
 .mi .cal{font-weight:700;color:var(--p-ink)}
+.tc-url{font-size:8pt;color:#666;text-align:center;margin-top:2mm;word-break:break-all}

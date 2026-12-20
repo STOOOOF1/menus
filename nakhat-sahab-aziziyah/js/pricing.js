@@ -74,7 +74,17 @@
       hint_tables: 'الطلب من طاولتك', hint_delivery: 'التوصيل',
       pay_cash: 'كاش 💵', pay_card: 'شبكة 💳',
       waNewOrder: 'طلب جديد', waOrderType: 'نوع الطلب', waName: 'الاسم', waPhone: 'الجوال', waAddress: 'العنوان',
-      waTable: 'رقم الطاولة', waCar: 'السيارة', waPlate: 'لوحة', waPayment: 'الدفع', waSubtotal: 'المجموع',
+      waTable: 'رقم الطاولة', tableConfirmQ: 'أنت على طاولة {table}؟', tableConfirmYes: 'نعم، هذه طاولتي',
+      tableNotMine: 'ليست طاولتي', tableNotMineNote: 'امسح رمز QR على طاولتك الصحيحة أو نادِ أحد الموظفين؛ لا يمكن تغيير رقم الطاولة من هنا',
+      tableLocked: 'رقم الطاولة مثبت من رمز QR على الطاولة ولا يمكن تغييره',
+      callWaiter: 'نادِ النادل', askBill: 'اطلب الحساب',
+      waiterSent: 'وصل طلبك للمحل، النادل في طريقه إلى طاولة {table}',
+      billSent: 'وصل طلبك للمحل، سيصلك حساب طاولة {table}',
+      serviceWaWaiter: 'السلام عليكم، أحتاج النادل على طاولة {table}',
+      serviceWaBill: 'السلام عليكم، أبغى الحساب على طاولة {table}',
+      errTableConfirm: 'أكّد أنك على طاولة {table} قبل إرسال الطلب',
+      errServiceKind: 'نوع طلب الخدمة غير صالح',
+      waCar: 'السيارة', waPlate: 'لوحة', waPayment: 'الدفع', waSubtotal: 'المجموع',
       waDiscount: 'الخصم', waDelivery: 'التوصيل', waNote: 'ملاحظة',
       taxInvoice: 'فاتورة ضريبية مبسطة', orderReceipt: 'إيصال طلب', vatNumber: 'الرقم الضريبي',
       beforeVat: 'المجموع قبل الضريبة', vatAmount: 'ضريبة القيمة المضافة', totalInclVat: 'الإجمالي شامل الضريبة',
@@ -141,7 +151,17 @@
       hint_tables: 'Order from your table', hint_delivery: 'Delivery',
       pay_cash: 'Cash 💵', pay_card: 'Card 💳',
       waNewOrder: 'New order', waOrderType: 'Order type', waName: 'Name', waPhone: 'Mobile', waAddress: 'Address',
-      waTable: 'Table number', waCar: 'Car', waPlate: 'Plate', waPayment: 'Payment', waSubtotal: 'Subtotal',
+      waTable: 'Table number', tableConfirmQ: 'Are you at table {table}?', tableConfirmYes: 'Yes, this is my table',
+      tableNotMine: 'Not my table', tableNotMineNote: 'Scan the QR code on your correct table or ask a staff member; the table number cannot be changed here',
+      tableLocked: 'The table number is fixed by the table QR code and cannot be changed',
+      callWaiter: 'Call waiter', askBill: 'Ask for the bill',
+      waiterSent: 'Your request reached the shop; the waiter is on the way to table {table}',
+      billSent: 'Your request reached the shop; the bill for table {table} is on its way',
+      serviceWaWaiter: 'Hello, I need the waiter at table {table}',
+      serviceWaBill: 'Hello, I would like the bill for table {table}',
+      errTableConfirm: 'Confirm you are at table {table} before sending the order',
+      errServiceKind: 'Invalid service request',
+      waCar: 'Car', waPlate: 'Plate', waPayment: 'Payment', waSubtotal: 'Subtotal',
       waDiscount: 'Discount', waDelivery: 'Delivery', waNote: 'Note',
       taxInvoice: 'Simplified tax invoice', orderReceipt: 'Order receipt', vatNumber: 'VAT number',
       beforeVat: 'Total before VAT', vatAmount: 'VAT', totalInclVat: 'Total incl. VAT',
@@ -208,7 +228,17 @@
       hint_tables: 'اپنی ٹیبل سے آرڈر', hint_delivery: 'ڈیلیوری',
       pay_cash: 'نقد 💵', pay_card: 'کارڈ 💳',
       waNewOrder: 'نیا آرڈر', waOrderType: 'آرڈر کی قسم', waName: 'نام', waPhone: 'موبائل', waAddress: 'پتہ',
-      waTable: 'ٹیبل نمبر', waCar: 'گاڑی', waPlate: 'پلیٹ', waPayment: 'ادائیگی', waSubtotal: 'کل',
+      waTable: 'ٹیبل نمبر', tableConfirmQ: 'کیا آپ ٹیبل {table} پر ہیں؟', tableConfirmYes: 'ہاں، یہ میری ٹیبل ہے',
+      tableNotMine: 'یہ میری ٹیبل نہیں', tableNotMineNote: 'اپنی درست ٹیبل کا QR کوڈ اسکین کریں یا عملے کو بلائیں؛ ٹیبل نمبر یہاں سے نہیں بدلا جا سکتا',
+      tableLocked: 'ٹیبل نمبر ٹیبل کے QR کوڈ سے مقرر ہے اور بدلا نہیں جا سکتا',
+      callWaiter: 'ویٹر کو بلائیں', askBill: 'بل مانگیں',
+      waiterSent: 'آپ کی درخواست دکان تک پہنچ گئی، ویٹر ٹیبل {table} کی طرف آ رہا ہے',
+      billSent: 'آپ کی درخواست دکان تک پہنچ گئی، ٹیبل {table} کا بل آ رہا ہے',
+      serviceWaWaiter: 'السلام علیکم، مجھے ٹیبل {table} پر ویٹر چاہیے',
+      serviceWaBill: 'السلام علیکم، مجھے ٹیبل {table} کا بل چاہیے',
+      errTableConfirm: 'آرڈر بھیجنے سے پہلے تصدیق کریں کہ آپ ٹیبل {table} پر ہیں',
+      errServiceKind: 'خدمت کی درخواست درست نہیں',
+      waCar: 'گاڑی', waPlate: 'پلیٹ', waPayment: 'ادائیگی', waSubtotal: 'کل',
       waDiscount: 'رعایت', waDelivery: 'ڈیلیوری', waNote: 'نوٹ',
       taxInvoice: 'سادہ ٹیکس رسید', orderReceipt: 'آرڈر رسید', vatNumber: 'ٹیکس نمبر',
       beforeVat: 'ٹیکس سے پہلے کل', vatAmount: 'ویٹ ٹیکس', totalInclVat: 'ٹیکس سمیت مجموعی',
@@ -278,6 +308,65 @@
   }
   // أنواع الطلب التي يُسأل فيها الزبون عن طريقة الدفع
   const ASK_PAYMENT = { delivery: true, pickup: true, curbside: true };
+
+  /* ───────── طاولات QR: store.tables = {count, names[]} متوافق رجعيًا مع {count} وحده.
+     الرقم هو الهوية في الرابط (?table=N) والطلب، والاسم اختياري للعرض فقط. ───────── */
+  function tablesConfig(store) {
+    const tb = (store && store.tables) || {};
+    let count = Math.min(200, Math.max(0, Math.floor(Number(tb.count)) || 0));
+    const names = (Array.isArray(tb.names) ? tb.names.slice(0, 200) : []).map((x) => clip(x, 30));
+    while (names.length && !names[names.length - 1]) names.pop();
+    if (names.length > count) count = names.length;
+    return { count, names };
+  }
+  function tableName(store, no) { return tablesConfig(store).names[Math.floor(Number(no)) - 1] || ''; }
+  /* عرض الطاولة للزبون/المحل: «3» أو «3 — الواجهة» */
+  function tableDisplay(store, no) { const n = tableName(store, no); return n ? String(no) + ' — ' + n : String(no); }
+  function tableList(store) {
+    const cfg = tablesConfig(store);
+    return Array.from({ length: cfg.count }, (_, i) => ({ no: i + 1, name: cfg.names[i] || '', display: cfg.names[i] ? (i + 1) + ' — ' + cfg.names[i] : String(i + 1) }));
+  }
+  function validTableNo(store, no) {
+    const n = Math.floor(Number(no));
+    if (!(n >= 1)) return false;
+    const cfg = tablesConfig(store);
+    /* توافق رجعي: طاولات مفعّلة بلا عدد مضبوط تقبل حتى 999 كما قبل؛ العدد المضبوط حدّ صارم */
+    return cfg.count ? n <= cfg.count : n <= 999;
+  }
+  function tableUrl(siteUrl, no) {
+    const base = String(siteUrl || '');
+    return base + (base.includes('?') ? '&' : '?') + 'table=' + encodeURIComponent(Math.floor(Number(no)));
+  }
+
+  /* ───────── بوابة وضع المعاينة: معاينة فقط عند فتح ملف، أو نطاق GitHub Pages للمعاينات،
+     أو علم صريح ?preview=1. على أي نطاق آخر (Netlify الحي مثلًا) فشل /api خطأ ظاهر،
+     لا سقوط صامت لمحاكاة المتصفح. ───────── */
+  function previewAllowed(loc) {
+    if (!loc) return false;
+    if (loc.protocol === 'file:') return true;
+    if (loc.hostname === 'stoooof1.github.io') return true;
+    try { return new URLSearchParams(loc.search || '').get('preview') === '1'; } catch (e) { return false; }
+  }
+
+  /* طلب خدمة من الطاولة: نادل أو حساب. يتحقق منه الخادم والمحاكاة بالمنطق نفسه. */
+  function validateService(store, raw) {
+    const o = raw || {};
+    const lang = langEnabled(store, o.lang) ? langOf(o.lang) : 'ar';
+    const errors = [];
+    const kind = String(o.kind || '');
+    if (kind !== 'waiter' && kind !== 'bill') errors.push(t(lang, 'errServiceKind'));
+    const types = enabledTypes(store);
+    if (types.indexOf('tables') === -1) errors.push(t(lang, 'errChooseType'));
+    const no = Math.floor(Number(o.table));
+    if (!validTableNo(store, no)) errors.push(t(lang, 'errTable'));
+    const clean = { kind, table: validTableNo(store, no) ? no : null, tableLabel: tableName(store, no), lang };
+    return { ok: errors.length === 0, errors: Array.from(new Set(errors)), clean };
+  }
+  function serviceWhatsappText(store, req) {
+    const lang = langEnabled(store, req && req.lang) ? langOf(req.lang) : 'ar';
+    const disp = req.tableLabel ? String(req.table) + ' — ' + req.tableLabel : tableDisplay(store, req.table);
+    return '🍽️ *' + loc(store, 'name', lang) + '*\n' + t(lang, req.kind === 'bill' ? 'serviceWaBill' : 'serviceWaWaiter', { table: disp });
+  }
 
   function fmt(n) {
     const v = r2(n);
@@ -429,7 +518,7 @@
     const clean = {
       type, lang,
       customer: { name: clip(c.name, 40), phone: normPhone(c.phone), address: clip(c.address, 200) },
-      table: null, car: null, payment: null,
+      table: null, tableLabel: '', car: null, payment: null,
       note: clip(o.note, 200),
       coupon: clip(o.coupon, 30).toUpperCase(),
       items: Array.isArray(o.items) ? o.items.slice(0, 60).map((it) => ({
@@ -446,9 +535,9 @@
     if (needPhone && clean.customer.phone.replace(/\D/g, '').length < 9) errors.push(t(lang, 'errPhone'));
     if (type === 'delivery' && clean.customer.address.length < 5) errors.push(t(lang, 'errAddress'));
     if (type === 'tables') {
-      const t = Math.floor(Number(o.table));
-      const max = Math.floor(Number(store.tables && store.tables.count)) || 999;
-      if (!(t >= 1 && t <= max)) errors.push(t(lang, 'errTable')); else clean.table = t;
+      const tn = Math.floor(Number(o.table));
+      if (!validTableNo(store, tn)) errors.push(t(lang, 'errTable'));
+      else { clean.table = tn; clean.tableLabel = tableName(store, tn); }
     }
     if (type === 'curbside') {
       const car = o.car || {};
@@ -485,7 +574,7 @@
     if (order.customer && order.customer.name) L.push('👤 ' + t(lang, 'waName') + ': ' + order.customer.name);
     if (order.customer && order.customer.phone) L.push('📞 ' + t(lang, 'waPhone') + ': ' + order.customer.phone);
     if (order.type === 'delivery') L.push('🏠 ' + t(lang, 'waAddress') + ': ' + order.customer.address);
-    if (order.type === 'tables') L.push('🍽️ ' + t(lang, 'waTable') + ': *' + order.table + '*');
+    if (order.type === 'tables') L.push('🍽️ ' + t(lang, 'waTable') + ': *' + order.table + (order.tableLabel ? ' — ' + order.tableLabel : '') + '*');
     if (order.car) L.push('🚗 ' + t(lang, 'waCar') + ': *' + [order.car.brand, order.car.color, order.car.plate ? t(lang, 'waPlate') + ' ' + order.car.plate : ''].filter(Boolean).join(' • ') + '*');
     if (order.payment) L.push('💳 ' + t(lang, 'waPayment') + ': ' + (PAYMENT[order.payment] ? t(lang, 'pay_' + order.payment) : order.payment));
     L.push(bar);
@@ -516,7 +605,7 @@
   }
 
   const api = { VAT_RATE, vatRate, pricesIncludeVat, ORDER_TYPES, TYPE_ORDER, PAYMENT, ASK_PAYMENT, r2, clip, num, fmt, minPrice, isOrderable,
-    enabledTypes, enabledPayments, unitPrice, checkCoupon, priceOrder, validateOrder, whatsappText, normPhone, choiceGroups, badgesOf,
+    enabledTypes, enabledPayments, tablesConfig, tableName, tableDisplay, tableList, validTableNo, tableUrl, previewAllowed, validateService, serviceWhatsappText, unitPrice, checkCoupon, priceOrder, validateOrder, whatsappText, normPhone, choiceGroups, badgesOf,
     LANGS, LANG_NAMES, I18N, langOf, langEnabled, t, loc, currencyOf };
   G.ZQPricing = api;
 })(typeof globalThis !== 'undefined' ? globalThis : window);

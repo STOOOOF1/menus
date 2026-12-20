@@ -213,8 +213,12 @@
     return ZQ.contrast(ink) >= 7 ? ink : '#000000';
   };
 
-  /* بذرة المعاينة عند فتح الملف مباشرة (file://) حيث لا يعمل fetch */
+  /* وضع المعاينة مسموح فقط: file: أو stoooof1.github.io أو ?preview=1 (انظر pricing.previewAllowed) */
+  ZQ.previewAllowed = () => P.previewAllowed(location);
+
+  /* بذرة المعاينة عند فتح الملف مباشرة (file://) حيث لا يعمل fetch. لا تُحمَّل أبدًا على نطاق حي. */
   ZQ.loadSeed = function () {
+    if (!ZQ.previewAllowed()) return Promise.resolve();
     if (W.ZQ_SEED || ZQ._seedP) return ZQ._seedP || Promise.resolve();
     ZQ._seedP = new Promise((res) => { const s = document.createElement('script'); s.src = 'js/preview-seed.js'; s.onload = s.onerror = () => res(); document.head.appendChild(s); });
     return ZQ._seedP;
@@ -249,7 +253,7 @@
     async load() {
       if (this.items) return this.items;
       try { const r = await fetch('images/library/catalog.json'); this.items = (await r.json()).items; }
-      catch (e) { await ZQ.loadSeed(); this.items = (W.ZQ_LIBRARY && W.ZQ_LIBRARY.items) || []; }
+      catch (e) { if (ZQ.previewAllowed()) await ZQ.loadSeed(); this.items = (W.ZQ_LIBRARY && W.ZQ_LIBRARY.items) || []; }
       return this.items;
     },
     match(name) {
@@ -293,6 +297,8 @@
     saveMenu: (m) => http('PUT', '/menu', m),
     coupon: (code) => http('GET', '/coupon?code=' + encodeURIComponent(code)),
     createOrder: (o) => http('POST', '/orders', o),
+    serviceRequest: (o) => http('POST', '/service', o),
+    setServiceStatus: (key, status) => http('PATCH', '/service/' + key, { status }),
     arrived: (key, secret) => http('POST', '/orders/' + key + '/arrived', { secret }),
     login: (pin) => http('POST', '/login', { pin }),
     changePin: (current, next) => http('POST', '/pin', { current, next }),
@@ -310,7 +316,7 @@
   };
 
   /* المعاينة: نفس واجهة الخادم لكن في localStorage، لتجربة القالب بلا خادم */
-  const PV = { menu: 'zq_pv_menu', orders: 'zq_pv_orders', pin: 'zq_pv_pin', seq: 'zq_pv_seq' };
+  const PV = { menu: 'zq_pv_menu', orders: 'zq_pv_orders', pin: 'zq_pv_pin', seq: 'zq_pv_seq', service: 'zq_pv_service' };
   const delay = (ms) => new Promise((r) => setTimeout(r, ms));
   const validMenu = (m) => m && typeof m === 'object' && m.store && typeof m.store === 'object' && Array.isArray(m.categories) && Array.isArray(m.products);
   async function pvMenu() {
@@ -358,6 +364,21 @@
       const all = LS.get(PV.orders, []); all.push(order); LS.set(PV.orders, all.slice(-300));
       return { ok: true, key, no, secret, total: v.priced.total, priced: v.priced, whatsappText: P.whatsappText(m.store, v.clean, v.priced, { no }) };
     },
+    async serviceRequest(o) {
+      await delay(300);
+      const m = await pvMenu();
+      const v = P.validateService(m.store, o);
+      if (!v.ok) throw new HttpError(v.errors[0], 422, { errors: v.errors });
+      const all = LS.get(PV.service, []);
+      if (all.some((o) => o.kind === v.clean.kind && o.table === v.clean.table && o.status === 'new' && Date.now() - o.createdAt < 60000)) {
+        throw new HttpError('وصلنا طلبك قبل قليل، انتظر لحظات', 429);
+      }
+      const key = 's-' + Date.now() + '-' + uid();
+      const rec = Object.assign({ key, createdAt: Date.now(), status: 'new' }, v.clean);
+      all.push(rec); LS.set(PV.service, all.slice(-200));
+      return { ok: true, key, whatsappText: P.serviceWhatsappText(m.store, v.clean) };
+    },
+    async setServiceStatus(key, status) { const all = LS.get(PV.service, []); const r = all.find((x) => x.key === key); if (r) { r.status = status; LS.set(PV.service, all); } return { ok: true }; },
     async arrived(key, secret) {
       const all = LS.get(PV.orders, []); const o = all.find((x) => x.key === key);
       if (!o || o.secret !== secret) throw new HttpError('الطلب غير موجود', 404);
@@ -377,7 +398,8 @@
     async listOrders(q) {
       if (!pvAdmin()) throw new HttpError('غير مصرح', 401);
       const since = Date.now() - (q.days || 2) * 86400000;
-      return { orders: LS.get(PV.orders, []).filter((o) => o.createdAt >= since).map((o) => { const c = Object.assign({}, o); delete c.secret; return c; }).sort((a, b) => b.createdAt - a.createdAt), rev: String(Date.now()) };
+      return { orders: LS.get(PV.orders, []).filter((o) => o.createdAt >= since).map((o) => { const c = Object.assign({}, o); delete c.secret; return c; }).sort((a, b) => b.createdAt - a.createdAt),
+        service: LS.get(PV.service, []).filter((o) => o.createdAt >= since).sort((a, b) => b.createdAt - a.createdAt), rev: String(Date.now()) };
     },
     async setStatus(key, status) { const all = LS.get(PV.orders, []); const o = all.find((x) => x.key === key); if (o) { o.status = status; LS.set(PV.orders, all); } return { ok: true }; },
     async uploadImage(blob) { return blobToDataURL(blob); },
@@ -390,21 +412,26 @@
     mode: null,
     async init() {
       if (this.mode) return this.mode;
+      const pv = ZQ.previewAllowed();
       if (location.protocol === 'file:') return this._use('preview');
+      /* على نطاق حي (Netlify ودومين المحل) فشل /api خطأ عربي ظاهر مع إعادة محاولة في الواجهة:
+         لا محاكاة متصفح، لا حفظ/طلبات localStorage، ولا رقم تجريبي. المعاينة فقط حيث سُمح بها. */
+      const down = (status) => new HttpError('تعذّر الاتصال بخادم المحل' + (status ? ' (' + status + ')' : '') + '. لم يُرسل أي طلب ولم يُحفظ شيء؛ تحقق من الاتصال واضغط إعادة المحاولة.', status || 0);
       try {
         const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 8000);
         const res = await fetch('/api/menu', { cache: 'no-store', signal: ctl.signal }); clearTimeout(t);
         const ct = res.headers.get('content-type') || '';
         if (res.ok && ct.includes('json')) { this._first = await res.json(); return this._use('server'); }
-        if (res.status === 404 || res.status === 405 || !ct.includes('json')) return this._use('preview');
-        throw new HttpError('الخادم لا يستجيب الآن (' + res.status + ')', res.status);
+        if (pv) return this._use('preview');
+        throw down(res.status);
       } catch (e) {
         if (e instanceof HttpError) throw e;
-        if (e.name === 'AbortError') throw new HttpError('الاتصال بطيء، حاول مرة أخرى', 0);
-        return this._use('preview');
+        if (pv) return this._use('preview');
+        throw down(0);
       }
     },
     _use(mode) {
+      if (mode === 'preview' && !ZQ.previewAllowed()) throw new HttpError('تعذّر الاتصال بخادم المحل. لم يُرسل أي طلب؛ تحقق من الاتصال واضغط إعادة المحاولة.', 0);
       this.mode = mode;
       Object.assign(this, mode === 'server' ? server : preview);
       if (mode === 'preview') ZQ.previewBar();
@@ -424,7 +451,7 @@
     const b = document.createElement('div');
     b.id = 'pv-bar';
     const isAdmin = document.body.dataset.page === 'admin';
-    const barText = () => '<span>' + esc(isAdmin ? '👁️ معاينة تجريبية: جرّب كل شيء، والحفظ والطلبات في متصفحك فقط • الرقم التجريبي 1234' : '⚠️ أصناف تجريبية بأسعار تقريبية بانتظار أصناف المحل الحقيقية وأسعارها — لا تُطلب بسعر غير مؤكد') + '</span>' +
+    const barText = () => '<span>' + esc(isAdmin ? '👁️ معاينة تجريبية: جرّب كل شيء، والحفظ والطلبات في متصفحك فقط • الرقم التجريبي 1234' : ZQ.t('previewBar')) + '</span>' +
       '<button type="button">' + esc(isAdmin ? 'إعادة الضبط' : ZQ.t('reset')) + '</button>';
     b.innerHTML = barText();
     b._refresh = () => { b.innerHTML = barText(); bindReset(); };

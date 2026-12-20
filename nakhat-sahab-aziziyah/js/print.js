@@ -9,7 +9,7 @@
   async function boot() {
     let menu;
     try { await ZQ.api.init(); menu = await ZQ.api.menu(); }
-    catch (e) { app.innerHTML = '<p style="color:#fff;text-align:center;padding:40px">تعذّر تحميل المنيو: ' + esc(e.message) + '</p>'; return; }
+    catch (e) { app.innerHTML = '<div style="text-align:center;padding:60px 20px"><h3>تعذّر تحميل المنيو</h3><p>' + esc(e.message) + '</p><button class="pb" onclick="location.reload()">إعادة المحاولة</button></div>'; return; }
     const store = menu.store;
     ZQ.applyStore(store); document.documentElement.removeAttribute('data-theme');
     const pb = $('#pv-bar'); if (pb) pb.remove();
@@ -92,13 +92,17 @@
         '<div class="sg-cta">' + ctaText(s) + '</div><div class="sg-steps"><span><i>1</i> امسح</span><span><i>2</i> اختر</span><span><i>3</i> أرسل الطلب</span></div><div class="sg-url">' + esc(url.replace(/^https:\/\//, '').replace(/\/$/, '')) + '</div><div class="sg-f">' + credit() + '</div></div>';
     } else if (k === 'table') {
       pageCSS = '@page{size:100mm 150mm;margin:0}';
-      const count = Math.min(200, Math.max(0, Number(s.tables && s.tables.count) || 0)) || (s.orderTypes && s.orderTypes.tables ? 10 : 0);
-      const card = (n) => {
-        const u = n ? url + '?table=' + n : url;
-        return '<div class="page tcard"><div class="tc-h"><div class="nm">' + esc(s.name) + '</div>' + (n ? '<div class="tn"><small>طاولة</small> ' + n + '</div>' : '<div class="tn" style="font-size:20pt">المنيو</div>') + '</div>' +
-          '<div class="tc-qr"><div class="qr">' + ZQ.qrSVG(u, { ecc: 'H', margin: 4, color }) + '</div></div><div class="tc-cta">' + (n ? 'امسح واطلب، وطلبك يوصل لطاولتك' : ctaText(s)) + '</div><div class="tc-f">' + credit() + '</div></div>';
+      /* بطاقة لكل طاولة من store.tables (عدد + أسماء اختيارية)، ورابطها siteUrl+?table=N */
+      let list = P.tableList(s);
+      if (!list.length && s.orderTypes && s.orderTypes.tables) list = Array.from({ length: 10 }, (_, i) => ({ no: i + 1, name: '', display: String(i + 1) }));
+      const card = (tb) => {
+        const u = tb ? P.tableUrl(url, tb.no) : url;
+        const title = tb ? (tb.name ? '<small>طاولة ' + tb.no + '</small> ' + esc(tb.name) : '<small>طاولة</small> ' + tb.no) : 'المنيو';
+        return '<div class="page tcard"><div class="tc-h"><div class="nm">' + esc(s.name) + '</div><div class="tn"' + (tb ? '' : ' style="font-size:20pt"') + '>' + title + '</div></div>' +
+          '<div class="tc-qr"><div class="qr">' + ZQ.qrSVG(u, { ecc: 'H', margin: 4, color }) + '</div></div><div class="tc-cta">' + (tb ? 'امسح واطلب، وطلبك يوصل لطاولتك' : ctaText(s)) + '</div>' +
+          (tb ? '<div class="tc-url" dir="ltr">' + esc(u.replace(/^https:\/\//, '')) + '</div>' : '') + '<div class="tc-f">' + credit() + '</div></div>';
       };
-      html = count ? Array.from({ length: count }, (_, i) => card(i + 1)).join('') : card(0);
+      html = list.length ? list.map(card).join('') : card(null);
     } else {
       pageCSS = '@page{size:A4;margin:0}';
       const one = '<div class="st1"><div class="qr">' + ZQ.qrSVG(url, { ecc: 'H', margin: 3, color }) + '</div><b>' + esc(s.name) + '</b><small>امسح واطلب من جوالك</small></div>';

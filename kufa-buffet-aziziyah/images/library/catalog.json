@@ -1,0 +1,112 @@
+{
+ "version": 266,
+ "items": [
+  {
+   "id": "cheese-sandwich",
+   "file": "../shared/library/cheese-sandwich.webp",
+   "match": [
+    "جبن",
+    "جبنتين"
+   ]
+  },
+  {
+   "id": "falafel-sandwich",
+   "file": "../shared/library/falafel-sandwich.webp",
+   "match": [
+    "ساندوتش فلافل",
+    "سندويش فلافل"
+   ]
+  },
+  {
+   "id": "falafel",
+   "file": "../shared/library/falafel.webp",
+   "match": [
+    "فلافل",
+    "طعمي"
+   ]
+  },
+  {
+   "id": "foul",
+   "file": "../shared/library/foul.webp",
+   "match": [
+    "^فول",
+    "قلابة"
+   ]
+  },
+  {
+   "id": "karak",
+   "file": "../shared/library/karak.webp",
+   "match": [
+    "كرك",
+    "شاي حليب",
+    "عدني"
+   ]
+  },
+  {
+   "id": "liver",
+   "file": "../shared/library/liver.webp",
+   "match": [
+    "كبد"
+   ]
+  },
+  {
+   "id": "masoob",
+   "file": "../shared/library/masoob.webp",
+   "match": [
+    "معصوب"
+   ]
+  },
+  {
+   "id": "mutabbaq",
+   "file": "../shared/library/mutabbaq.webp",
+   "match": [
+    "مطبق",
+    "فطيرة"
+   ]
+  },
+  {
+   "id": "orange",
+   "file": "../shared/library/orange.webp",
+   "match": [
+    "برتقال"
+   ]
+  },
+  {
+   "id": "shakshuka",
+   "file": "../shared/library/shakshuka.webp",
+   "match": [
+    "شكشوك"
+   ]
+  },
+  {
+   "id": "single-soda-can",
+   "file": "../shared/library/single-soda-can.webp",
+   "match": [
+    "single-soda-can"
+   ]
+  },
+  {
+   "id": "tea",
+   "file": "../shared/library/tea.webp",
+   "match": [
+    "^شاي"
+   ]
+  },
+  {
+   "id": "tuna",
+   "file": "../shared/library/tuna.webp",
+   "match": [
+    "تون"
+   ]
+  },
+  {
+   "id": "water",
+   "file": "../shared/library/water.webp",
+   "match": [
+    "^ماء",
+    "^مياه",
+    "^موية"
+   ]
+  }
+ ]
+}

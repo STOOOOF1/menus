@@ -3,9 +3,9 @@
   'use strict';
   const { $, $$, esc, LS, P } = ZQ;
   const root = $('#adm');
-  const VERSION = '1.2.1';
+  const VERSION = '1.5.0';
   let menu = null, store = null, view = LS.get('zq_adm_view', 'home');
-  let orders = [], rev = '', known = null, arrivedSeen = {}, pollT = null, ordFilter = 'all', ordDays = 2, newCount = 0;
+  let orders = [], serviceReqs = [], rev = '', known = null, knownSvc = null, arrivedSeen = {}, pollT = null, ordFilter = 'all', ordDays = 2, newCount = 0;
   const STATUS = { new: 'جديد', preparing: 'يُجهَّز', ready: 'جاهز', cancelled: 'ملغي' };
   const TABS = [['home', '🏠', 'الرئيسية'], ['orders', '🧾', 'الطلبات'], ['menu', '📋', 'المنيو'], ['identity', '🎨', 'الهوية والطباعة'], ['settings', '⚙️', 'الإعدادات']];
 
@@ -88,7 +88,7 @@
   }
   function normalize() {
     store.orderTypes = Object.assign({ delivery: false, pickup: true, dinein: false, tables: false, curbside: false }, store.orderTypes || {});
-    store.tables = store.tables || { count: 0 };
+    store.tables = P.tablesConfig(store); /* {count, names[]} متوافق مع {count} القديم */
     store.paymentMethods = Object.assign({ cash: true, card: true }, store.paymentMethods || {});
     store.coupons = store.coupons || [];
     store.languages = Object.assign({ en: true, ur: true }, store.languages || {});
@@ -161,7 +161,7 @@
   }
   function badge() {
     const b = $('#nb'); if (!b) return;
-    const pend = orders.filter((o) => o.status === 'new').length;
+    const pend = orders.filter((o) => o.status === 'new').length + serviceReqs.filter((o) => o.status === 'new').length;
     b.hidden = !pend; b.textContent = pend;
     document.title = (pend ? '(' + pend + ') ' : '') + 'لوحة التحكم | ' + (store.name || '');
   }
@@ -170,7 +170,10 @@
       const r = await ZQ.api.listOrders({ days: Math.max(ordDays, 7), rev: force ? '' : rev });
       if (r.same) return;
       rev = r.rev; const prev = known; known = {};
-      let fresh = 0, cars = 0;
+      let fresh = 0, cars = 0, svcFresh = [];
+      const prevSvc = knownSvc; knownSvc = {};
+      serviceReqs = r.service || [];
+      serviceReqs.forEach((o) => { knownSvc[o.key] = 1; if (prevSvc && !prevSvc[o.key] && o.status === 'new') svcFresh.push(o); });
       r.orders.forEach((o) => {
         known[o.key] = 1;
         if (prev && !prev[o.key] && o.status === 'new') { fresh++; o._fresh = 1; }
@@ -178,6 +181,7 @@
       });
       orders = r.orders;
       if (fresh) { beep('new'); ZQ.toast(fresh === 1 ? 'طلب جديد وصل 🔔' : fresh + ' طلبات جديدة 🔔', 'ok'); newCount += fresh; }
+      svcFresh.forEach((o) => { beep('car'); ZQ.toast((o.kind === 'bill' ? '🧾 طلب حساب' : '🔔 طلب نادل') + ' — طاولة ' + o.table + (o.tableLabel ? ' (' + o.tableLabel + ')' : ''), 'ok'); newCount++; });
       if (cars) { beep('car'); ZQ.toast('🚗 عميل وصل عند المحل', 'ok'); }
       badge();
       if (view === 'orders') renderOrders(); else if (view === 'home') vHome(true);
@@ -244,8 +248,17 @@
     $$('#fch .fchip').forEach((b) => b.onclick = () => { ordFilter = b.dataset.f; renderOrders(); });
     const shown = list.filter((o) => ordFilter === 'all' ? true : ordFilter === 'curbside' ? o.type === 'curbside' && o.status !== 'ready' && o.status !== 'cancelled' : o.status === ordFilter)
       .sort((a, b) => (b.arrived && b.status !== 'ready' ? 1 : 0) - (a.arrived && a.status !== 'ready' ? 1 : 0) || b.createdAt - a.createdAt);
-    if (!shown.length) { box.innerHTML = '<div class="empty"><div class="ei">🧾</div><h3>' + (list.length ? 'لا طلبات بهذا الفلتر' : 'لا طلبات بعد') + '</h3><p>' + (list.length ? 'جرّب فلترًا آخر' : 'الطلبات الجديدة تظهر هنا تلقائيًا مع تنبيه صوتي') + '</p></div>'; return; }
-    box.innerHTML = shown.map(orderHTML).join('');
+    const svc = serviceReqs.filter((o) => o.createdAt >= since && o.status === 'new');
+    const svcHTML = svc.length ? '<div class="acard" style="border:2px solid var(--p)"><h3>🍽️ طلبات خدمة الطاولات</h3>' + svc.map((o) =>
+      '<div class="sw-row"><div class="grow"><b>' + (o.kind === 'bill' ? '🧾 طلب الحساب' : '🔔 طلب نادل') + ' — طاولة ' + o.table + (o.tableLabel ? ' (' + esc(o.tableLabel) + ')' : '') + '</b><small>' + ZQ.clock(o.createdAt) + ' • ' + ZQ.timeAgo(o.createdAt) + '</small></div>' +
+      '<button class="btn sm primary" type="button" data-svcdone="' + esc(o.key) + '">تم ✓</button></div>').join('') + '</div>' : '';
+    if (!shown.length && !svc.length) { box.innerHTML = '<div class="empty"><div class="ei">🧾</div><h3>' + (list.length ? 'لا طلبات بهذا الفلتر' : 'لا طلبات بعد') + '</h3><p>' + (list.length ? 'جرّب فلترًا آخر' : 'الطلبات الجديدة تظهر هنا تلقائيًا مع تنبيه صوتي') + '</p></div>'; return; }
+    box.innerHTML = svcHTML + shown.map(orderHTML).join('');
+    $$('[data-svcdone]', box).forEach((b) => b.onclick = async () => {
+      b.disabled = true;
+      try { await ZQ.api.setServiceStatus(b.dataset.svcdone, 'done'); const r = serviceReqs.find((x) => x.key === b.dataset.svcdone); if (r) r.status = 'done'; rev = ''; badge(); renderOrders(); }
+      catch (e) { b.disabled = false; ZQ.toast(e.message, 'err'); }
+    });
     $$('.ord', box).forEach((el) => {
       const o = orders.find((x) => x.key === el.dataset.k);
       $$('.st', el).forEach((b) => b.onclick = async () => {
@@ -268,7 +281,7 @@
     return '<article class="ord s-' + o.status + (o._fresh ? ' fresh' : '') + '" data-k="' + esc(o.key) + '"><div class="ord-h"><span class="ord-no">#' + o.no + '</span><span class="ttag">' + T.icon + ' ' + T.label + '</span><span class="stag s-' + o.status + '">' + STATUS[o.status] + '</span><span class="tm" title="' + new Date(o.createdAt).toLocaleString('ar-SA-u-nu-latn') + '">' + ZQ.clock(o.createdAt) + ' • ' + ZQ.timeAgo(o.createdAt) + '</span></div>' +
       '<div class="ord-b">' +
       (o.car ? '<div class="carcard"><span class="cc" style="background:' + colorHex(o.car.color) + '"></span><div><div class="cb">' + esc(o.car.brand) + ' • ' + esc(o.car.color) + '</div>' + (o.car.plate ? '<div class="cp">لوحة ' + esc(o.car.plate) + '</div>' : '') + '</div>' + (o.arrived && o.status !== 'ready' && o.status !== 'cancelled' ? '<span class="arr">وصل 🚗</span>' : '') + '</div>' : '') +
-      (o.table ? '<div class="tablecard">🍽️ طاولة ' + o.table + '</div>' : '') +
+      (o.table ? '<div class="tablecard">🍽️ طاولة ' + o.table + (o.tableLabel ? ' — ' + esc(o.tableLabel) : '') + '</div>' : '') +
       '<div class="cust"><span class="grow">👤 ' + esc(c.name || 'بدون اسم') + (c.phone ? ' <span style="color:var(--muted);direction:ltr;unicode-bidi:isolate">' + esc(c.phone) + '</span>' : '') + '</span>' +
       (c.phone ? '<a class="ic w" href="' + ZQ.waLink(intl, waMsg) + '" target="_blank" rel="noopener" aria-label="واتساب العميل">' + ZQ.WA_ICON + '</a><a class="ic" href="tel:' + esc(c.phone) + '" aria-label="اتصال">📞</a>' : '') + '</div>' +
       (o.type === 'delivery' && c.address ? '<div class="addr">🏠 ' + esc(c.address) + '</div>' : '') +
@@ -596,7 +609,10 @@
       (ot.curbside ? fld('curbsideNote', 'تعليمات الاستلام في السيارة', store.curbsideNote, 'maxlength="140" placeholder="اركن أمام المحل واضغط «وصلت»"') : '') +
       sw('orderTypes.dinein', ot.dinein, T.dinein.icon + ' ' + T.dinein.label, 'بالاسم فقط بلا رقم طاولة') +
       sw('orderTypes.tables', ot.tables, T.tables.icon + ' طلب من الطاولة', 'رقم الطاولة من رمز QR على كل طاولة') +
-      (ot.tables ? fld('tables.count', 'عدد الطاولات', store.tables.count || 10, 'inputmode="numeric" data-t="int" maxlength="3"') : '') +
+      (ot.tables ? fld('tables.count', 'عدد الطاولات', store.tables.count || 10, 'inputmode="numeric" data-t="int" maxlength="3"') +
+        '<label class="field"><span>أسماء الطاولات <small>(اختياري، اسم في كل سطر: السطر الأول لطاولة 1، وهكذا. الرقم يبقى هوية الرابط والطلب)</small></span>' +
+        '<textarea class="inp" id="tblNames" maxlength="7000" rows="4" placeholder="الواجهة (سطر لكل طاولة)">' + esc((store.tables.names || []).join('\n')) + '</textarea></label>' +
+        '<p class="sub">بطاقات QR لكل طاولة تُطبع من «الهوية والطباعة» ← بطاقات طاولات، ورابط كل بطاقة ينتهي بـ ?table=رقمها.</p>' : '') +
       sw('orderTypes.delivery', ot.delivery, T.delivery.icon + ' ' + T.delivery.label, 'الاسم والجوال والعنوان') +
       (ot.delivery ? '<div class="grid2" style="margin-top:8px">' + fld('deliveryFee', 'رسوم التوصيل', store.deliveryFee || 0, 'inputmode="decimal" data-t="num"') + fld('minOrder', 'الحد الأدنى للتوصيل', store.minOrder || 0, 'inputmode="decimal" data-t="num"') + '</div>' : '') +
       '</div>' +
@@ -623,6 +639,7 @@
         if (el.dataset.k === 'pricesIncludeVat') store.vatIncluded = v;
         setPath(store, el.dataset.k, v);
         if (el.dataset.k === 'name') $('#tname').textContent = v || 'متجري';
+        if (el.dataset.k === 'tables.count') { v = Math.min(200, v); store.tables.count = v; }
         if (el.dataset.k === 'orderTypes.tables' && v && !store.tables.count) store.tables.count = 10;
         dirty();
         if (el.dataset.k.startsWith('orderTypes.')) { if (!P.enabledTypes(store).length) ZQ.toast('تنبيه: لا يوجد أي نوع طلب مفعّل', 'err'); vSettingsKeep(); }
@@ -630,6 +647,13 @@
       });
     });
     waWarn(store.whatsapp);
+    const tblN = $('#tblNames');
+    if (tblN) tblN.oninput = ZQ.debounce(() => {
+      store.tables.names = tblN.value.split('\n').slice(0, 200).map((x) => x.trim().slice(0, 30));
+      while (store.tables.names.length && !store.tables.names[store.tables.names.length - 1]) store.tables.names.pop();
+      if (store.tables.names.length > store.tables.count) store.tables.count = store.tables.names.length;
+      dirty();
+    }, 400);
     renderCoupons();
     $('#cpa').onclick = () => { store.coupons.push({ code: '', type: 'percent', value: 10, minOrder: 0, maxDiscount: 0, active: true }); renderCoupons(); const r = $$('#cps .er'); $('input', r[r.length - 1]).focus(); };
     $('#pinf').onsubmit = (e) => { e.preventDefault(); doChangePin($('#pinf'), null, () => { vSettings(); }); };
@@ -645,7 +669,7 @@
   function setPath(o, path, v) { const ks = path.split('.'); const last = ks.pop(); ks.forEach((k) => { o[k] = o[k] || {}; o = o[k]; }); o[last] = v; }
   function renderCoupons() {
     const box = $('#cps');
-    if (!store.coupons.length) { box.innerHTML = '<p class="hint" style="padding:0 0 10px">لا كوبونات. أضف كودًا مثل WELCOME10 لخصم 10%.</p>'; return; }
+    if (!store.coupons.length) { box.innerHTML = '<p class="hint" style="padding:0 0 10px">لا كوبونات. أضف كودًا من اختيارك لخصم تحدده، ولا يوجد كوبون فعّال افتراضيًا.</p>'; return; }
     box.innerHTML = store.coupons.map((c, i) => '<div class="acard" style="background:var(--bg);box-shadow:none;padding:12px" data-i="' + i + '"><div class="er" style="display:flex;gap:8px;align-items:center;margin-bottom:8px">' +
       '<input class="inp" data-c="code" value="' + esc(c.code) + '" placeholder="الكود" maxlength="30" style="text-transform:uppercase;letter-spacing:1px;font-weight:800;direction:ltr;text-align:center">' +
       '<label class="tg" title="فعّال"><input type="checkbox" data-c="active" ' + (c.active !== false ? 'checked' : '') + '><span></span></label><button class="x" data-cx type="button" aria-label="حذف" style="flex:none;width:40px;height:40px;border-radius:11px;border:0;background:var(--bad-soft);color:var(--bad)">✕</button></div>' +
@@ -699,11 +723,13 @@
       '<button class="btn sm ghost" id="qcp" type="button">نسخ الرابط</button></div></div></div>' +
       '<label class="field" style="margin-top:14px"><span>نوع اللوحة</span></label>' +
       seg('qk', [['cashier', '🧾 لوحة كاشير A5'], ['table', '🍽️ بطاقات طاولات'], ['sticker', '🔖 ملصقات 7×7']], q.kind) +
+      tgl('qTablesOn', !!store.orderTypes.tables, '🍽️ تفعيل طلب الطاولات بـ QR', 'الزبون يمسح بطاقة طاولته فيثبت طلبه عليها، مع زرّي نادل وحساب') +
       '<div class="grid2" style="margin-top:12px"><label class="field"><span>عدد الطاولات <small>(لبطاقات الطاولات)</small></span>' +
       '<input class="inp" id="qTables" inputmode="numeric" maxlength="3" value="' + (store.tables.count || 0) + '"></label>' +
       '<label class="field"><span>لون الرمز</span></label>' + seg('qc', [['brand', '🎨 لون المحل'], ['black', '⬛ أسود']], q.colorMode) + '</div>' +
       '<label class="field" style="margin-top:12px"><span>نص الدعوة على اللوحة <small>(فارغ = نص تلقائي حسب أنواع الطلب)</small></span>' +
       '<textarea class="inp" id="qInvite" maxlength="120" rows="2" placeholder="اطلب من جوالك واستلم بدون انتظار">' + esc(q.invite || '') + '</textarea></label>' +
+      ((store.tables.names || []).some(Boolean) ? '<p class="sub">أسماء الطاولات: ' + esc(P.tableList(store).filter((x) => x.name).map((x) => x.display).join('، ')) + ' — تُعدَّل من الإعدادات ← أنواع الطلب</p>' : '<p class="sub">أسماء الطاولات اختيارية وتُكتب من الإعدادات ← أنواع الطلب</p>') +
       '<p class="sub" style="margin:12px 0 6px">معاينة اللوحة</p><div class="sprev" id="sprev"></div>' +
       '<div class="btnrow" style="margin-top:12px"><button class="btn soft" id="qPrint" type="button">🖨️ طباعة اللوحة / حفظ PDF</button>' +
       '<a class="btn ghost" id="qOpen" href="sign.html?k=' + q.kind + '" target="_blank" rel="noopener">فتح صفحة اللوحات</a></div></div>';
@@ -730,6 +756,8 @@
     $$('[data-qk]').forEach((b) => b.onclick = () => { q.kind = b.dataset.qk; dirty(); $$('[data-qk]').forEach((x) => x.classList.toggle('on', x === b)); $('#qOpen').href = 'sign.html?k=' + q.kind; refreshIdentityPreviews(); });
     $$('[data-qc]').forEach((b) => b.onclick = () => { q.colorMode = b.dataset.qc; dirty(); $$('[data-qc]').forEach((x) => x.classList.toggle('on', x === b)); refreshIdentityPreviews(); });
     $('#qTables').oninput = (e) => { store.tables.count = Math.min(200, Math.max(0, parseInt(e.target.value, 10) || 0)); dirty(); refreshIdentityPreviews(); };
+    const qto = $('#qTablesOn');
+    if (qto) qto.onchange = () => { store.orderTypes.tables = qto.checked; if (qto.checked && !store.tables.count) { store.tables.count = 10; $('#qTables').value = 10; } dirty(); refreshIdentityPreviews(); };
     $('#qInvite').oninput = ZQ.debounce((e) => { q.invite = e.target.value; dirty(); refreshIdentityPreviews(); }, 300);
     $('#surl').oninput = ZQ.debounce(() => {
       const v = $('#surl').value.trim();
@@ -795,12 +823,12 @@
     const s = store, q = store.qr, url = ZQ.siteUrl(s);
     const logo = s.logoImage ? '<img src="' + esc(s.logoImage) + '" alt="">' : esc(s.logo || '🍽️');
     if (q.kind === 'table') {
-      const n = Math.min(200, Math.max(0, Number(store.tables.count) || 0));
-      const card = (i) => '<div class="sp-card"><header><b>' + esc(s.name || '') + '</b>' + (i ? '<span class="sp-tn">طاولة ' + i + '</span>' : '') + '</header>' +
-        '<div class="sp-qr">' + ZQ.qrSVG(i ? url + '?table=' + i : url, { ecc: 'H', margin: 4, color: ZQ.qrInk(s) }) + '</div>' +
-        '<p>' + inviteText() + '</p><footer>' + ZQ.footerHTML() + '</footer></div>';
-      return '<div class="sp-wrap' + (full ? ' sp-full' : '') + '">' + (full && n ? Array.from({ length: n }, (_, i) => card(i + 1)).join('') : card(n ? 1 : 0)) + '</div>' +
-        (!full && n > 1 ? '<p class="hint" style="text-align:center">معاينة بطاقة واحدة، والطباعة تولّد ' + n + ' بطاقة مرقمة</p>' : '');
+      const list = P.tableList(store);
+      const card = (tb) => '<div class="sp-card"><header><b>' + esc(s.name || '') + '</b>' + (tb ? '<span class="sp-tn">طاولة ' + esc(tb.display) + '</span>' : '') + '</header>' +
+        '<div class="sp-qr">' + ZQ.qrSVG(tb ? P.tableUrl(url, tb.no) : url, { ecc: 'H', margin: 4, color: ZQ.qrInk(s) }) + '</div>' +
+        '<p>' + inviteText() + '</p>' + (tb ? '<code dir="ltr">' + esc(P.tableUrl(url, tb.no).replace(/^https:\/\//, '')) + '</code>' : '') + '<footer>' + ZQ.footerHTML() + '</footer></div>';
+      return '<div class="sp-wrap' + (full ? ' sp-full' : '') + '">' + (full && list.length ? list.map(card).join('') : card(list[0] || null)) + '</div>' +
+        (!full && list.length > 1 ? '<p class="hint" style="text-align:center">معاينة بطاقة واحدة، والطباعة تولّد ' + list.length + ' بطاقة لكل طاولة برابطها</p>' : '');
     }
     if (q.kind === 'sticker') {
       const one = '<div class="sp-st"><div class="sp-qr">' + ZQ.qrSVG(url, { ecc: 'H', margin: 3, color: ZQ.qrInk(s) }) + '</div><b>' + esc(s.name || '') + '</b><small>' + inviteText() + '</small></div>';

@@ -1,0 +1,69 @@
+{
+ "version": 266,
+ "items": [
+  {
+   "id": "grilled-chicken",
+   "file": "../shared/library/grilled-chicken.webp",
+   "match": [
+    "(دجاج",
+    "فروج",
+    "نص",
+    "حبة).*(مشوي",
+    "شواية",
+    "شوايه)",
+    "^شواية"
+   ]
+  },
+  {
+   "id": "kunafa",
+   "file": "../shared/library/kunafa.webp",
+   "match": [
+    "كناف"
+   ]
+  },
+  {
+   "id": "laban",
+   "file": "../shared/library/laban.webp",
+   "match": [
+    "^لبن",
+    "زبادي"
+   ]
+  },
+  {
+   "id": "muqalqal",
+   "file": "../shared/library/muqalqal.webp",
+   "match": [
+    "مقلقل",
+    "مفروم"
+   ]
+  },
+  {
+   "id": "sambosa",
+   "file": "../shared/library/sambosa.webp",
+   "match": [
+    "سمبوسة"
+   ]
+  },
+  {
+   "id": "soda",
+   "file": "../shared/library/soda.webp",
+   "match": [
+    "بيبسي",
+    "كولا",
+    "سبرايت",
+    "غازي",
+    "ميرندا",
+    "سفن"
+   ]
+  },
+  {
+   "id": "water",
+   "file": "../shared/library/water.webp",
+   "match": [
+    "^ماء",
+    "^مياه",
+    "^موية"
+   ]
+  }
+ ]
+}

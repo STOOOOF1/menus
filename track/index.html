@@ -3,570 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متابعة قوائم zarraqai</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0F766E">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="المتابعة">
-<title>متابعة القوائم</title>
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="../shared/fonts/tajawal.css">
+<noscript><meta http-equiv="refresh" content="0; url=https://zarraqai-track.netlify.app/"></noscript>
 <style>
-  :root{--p:#0F766E;--bg:#F6F7F5;--card:#fff;--ink:#1C2321;--mute:#66706D;--line:#E3E7E5;
-    --s1:#2563EB;--s2:#16A34A;--s3:#DC2626;--s4:#9CA3AF;--s5:#7C3AED}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:30px}
-  a{color:inherit;text-decoration:none}
-  button,input,textarea{font:inherit;color:inherit}
-  header{background:var(--p);color:#fff;padding:22px 16px 56px;text-align:center}
-  header h1{font-size:23px;font-weight:800}
-  header p{opacity:.85;font-size:14px;margin-top:4px}
-  .wrap{max-width:760px;margin:0 auto;padding:0 14px}
-  .stats{margin-top:-38px;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;background:var(--card);border-radius:16px;padding:10px;box-shadow:0 6px 24px rgba(0,0,0,.07)}
-  .stat{border:0;background:none;border-radius:10px;padding:6px 2px;text-align:center;cursor:pointer}
-  .stat b{display:block;font-size:20px;font-weight:800}
-  .stat span{font-size:12px;color:var(--mute)}
-  .stat.on{background:color-mix(in srgb,var(--c,var(--p)) 12%,#fff)}
-  .stat b{color:var(--c,var(--ink))}
-  .search{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;background:var(--card);outline:none}
-  .search:focus{border-color:var(--p)}
-  .cities{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-  .suggest{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
-  .suggest label{font-size:13px;font-weight:800;color:var(--p);flex:none}
-  .suggest input{flex:1;min-width:130px;border:1.5px dashed var(--p);border-radius:10px;padding:9px 10px;font-size:14px;background:#F0FDF9;outline:none}
-  .suggest input:focus{border-style:solid}
-  .take{border:0;background:var(--p);color:#fff;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:800;cursor:pointer;flex:none}
-  .take:disabled{opacity:.5;cursor:default}
-  .sugstate{font-size:12.5px;color:var(--mute);margin-top:6px}
-  .sugstate b{color:var(--p)}
-  .city{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:800;cursor:pointer;color:var(--mute)}
-  .city b{font-weight:800}
-  .city.on{background:var(--p);border-color:var(--p);color:#fff}
-  .list{display:grid;gap:12px;margin-top:12px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;border-inline-start:6px solid var(--sc,var(--line))}
-  .top{display:flex;gap:12px;align-items:center}
-  .logo{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:26px;flex:none;background:color-mix(in srgb,var(--c) 14%,#fff)}
-  .name{font-weight:800;font-size:17px}
-  .meta{color:var(--mute);font-size:13px;margin-top:2px}
-  .links{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-  .links a{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
-  .links a.wa{border-color:#25D366;color:#128C4A}
-  .links button{font-size:13px;font-weight:700;border:1px solid var(--p);color:var(--p);background:var(--card);border-radius:999px;padding:6px 12px;cursor:pointer}
-  .links button:disabled{opacity:.55;cursor:wait}
-  .btns{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
-  @media(max-width:560px){.stats{grid-template-columns:repeat(3,1fr)}.btns{grid-template-columns:repeat(3,1fr)}}
-  .st{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:10px 2px;font-size:13px;font-weight:700;cursor:pointer;color:var(--mute)}
-  .st.on{background:var(--c);border-color:var(--c);color:#fff}
-  .when{font-size:12px;color:var(--mute);margin-top:8px}
-  .note{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:14px;background:var(--bg);outline:none;resize:vertical;min-height:40px}
-  .note:focus{border-color:var(--p)}
-  .rep{display:flex;align-items:center;gap:8px;margin-top:10px}
-  .rep label{font-size:13px;font-weight:700;color:var(--mute);flex:none}
-  .rep input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:14px;background:var(--bg);outline:none}
-  .rep input:focus{border-color:var(--p)}
-  .empty{text-align:center;color:var(--mute);padding:40px 10px;background:var(--card);border-radius:16px}
-  .install{display:none;width:100%;margin-top:16px;border:0;border-radius:12px;padding:14px;background:var(--p);color:#fff;font-size:16px;font-weight:800;cursor:pointer}
-  .install.show{display:block}
-  .tools{display:flex;gap:8px;justify-content:center;margin-top:22px;flex-wrap:wrap}
-  .tools button,.tools label{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer}
-  .hint{text-align:center;color:var(--mute);font-size:12px;margin-top:10px;line-height:1.7}
-  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px}
-  .tab{border:0;background:none;border-radius:10px;padding:12px 6px;font-size:15px;font-weight:800;cursor:pointer;color:var(--mute)}
-  .tab.on{background:var(--p);color:#fff}
-  .guide{display:none;margin-top:14px}
-  .guide.show{display:block}
-  .gsec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
-  .gsec h2{font-size:17px;font-weight:800;color:var(--p);margin-bottom:8px}
-  .gsec h3{font-size:15px;font-weight:800;margin:14px 0 6px}
-  .gsec p,.gsec li{font-size:14.5px;line-height:1.9}
-  .gsec ul{padding-inline-start:20px}
-  .gsec .when{color:var(--mute);font-size:13.5px}
-  .say{background:var(--bg);border:1px solid var(--line);border-inline-start:5px solid var(--p);border-radius:12px;padding:12px;margin:8px 0}
-  .say p{font-size:15px;line-height:1.9}
-  .say button{margin-top:8px;border:1px solid var(--p);color:var(--p);background:var(--card);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;cursor:pointer}
-  .dont{border-inline-start:6px solid var(--s3)}
-  .dont h2{color:var(--s3)}
-  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1C2321;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:9}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#F6F7F5;color:#17352F;margin:0;padding:32px 18px;text-align:center;line-height:2}
+  .card{max-width:560px;margin:8vh auto;background:#fff;border:1px solid #DCE7E2;border-radius:18px;padding:28px 22px;box-shadow:0 8px 30px rgba(15,118,110,.10)}
+  h1{font-size:22px;margin:0 0 8px}
+  a.btn{display:inline-block;background:#0F766E;color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:10px 22px;margin:10px 4px}
+  a.alt{display:inline-block;color:#0F766E;font-weight:700;margin:10px 4px}
+  button{background:#E85D04;color:#fff;border:0;border-radius:12px;padding:10px 22px;font:inherit;font-weight:800;cursor:pointer;margin:10px 4px}
+  .muted{color:#5B6B66;font-size:14px}
+  [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<header><h1>متابعة القوائم</h1><p>حالة التواصل مع كل محل</p></header>
-<div class="wrap">
-  <div class="stats" id="stats"></div>
-  <nav class="tabs" role="tablist">
-    <button class="tab on" id="tabShops" role="tab" aria-selected="true">المحلات</button>
-    <button class="tab" id="tabGuide" role="tab" aria-selected="false">🧭 توجيهات المناديب</button>
-  </nav>
-  <div id="shopsPane">
-  <div class="cities" id="cities" role="group" aria-label="تصنيف المدن"></div>
-  <div class="cities" id="repFilter" role="group" aria-label="تصنيف المندوب المقترح"></div>
-  <input class="search" id="q" type="search" placeholder="ابحث باسم المحل أو المدينة أو الحي أو المندوب…">
-  <div class="list" id="list"></div>
-  <button class="install" id="installBtn">📲 تثبيت التطبيق على الجوال</button>
-  <p class="hint" id="installHint">لتثبيتها تطبيقًا على أندرويد: افتح قائمة المتصفح ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>
-  <div class="tools">
-    <button id="exp">نسخة احتياطية</button>
-    <label>استرجاع<input type="file" id="imp" accept=".json,application/json" hidden></label>
-  </div>
-  <p class="hint">الحالات تُحفظ في هذا المتصفح فقط. خذ نسخة احتياطية بين حين وآخر، وانقلها بها إلى جهاز آخر.</p>
-  </div>
-  <section class="guide" id="guidePane" aria-label="توجيهات المناديب">
-    <div class="gsec">
-      <h2>١) قبل الزيارة</h2>
-      <ul>
-        <li>افتح بطاقة المحل هنا وجهّز ثلاثة أشياء في جوالك: رابط المعاينة، رابط لوحة التحكم، والرقم التجريبي <b>1234</b>. جرّب فتحها قبل ما تتحرك حتى لا يضيع الوقت عند المحل.</li>
-        <li>اعرف اسم المسؤول إن أمكن، واسأل عنه بالاسم عند الدخول.</li>
-        <li>اختر وقتًا هادئًا: تجنّب ذروة الغداء والعشاء، فالمسؤول المشغول لا يسمع ولا يجرّب.</li>
-        <li>اشحن جوالك، وخلّ رابط المعاينة مفتوحًا وجاهزًا للعرض فورًا.</li>
-        <li><b>المندوب المقترح في بطاقة كل محل اقتراح تنظيمي فقط لا إلزام:</b> لا مانع أن تأخذ محلًا مقترحًا لغيرك، ومن يسبق لمحل يأخذه بكتابة اسمه والضغط على «أنا آخذه» ويعلّم عليه في المتابعة حتى لا يتكرر العرض على المحل نفسه من مندوبين.</li>
-      </ul>
-    </div>
-
-    <div class="gsec">
-      <h2>٢) مراجعة البيانات قبل الزيارة والعرض — لا تعرض قبل ما تتأكد</h2>
-      <p>غلطة واحدة في الموقع أو الرقم أو صنف أو سعر أو صورة تكفي تزعّل صاحب المحل وتضيّع ثقته من أول دقيقة. راجع بيانات المحل بنفسك قبل ما تتحرك، وقارنها بمصدرها: صفحة المحل في خرائط جوجل وصورة المنيو فيها، أو الصورة التي صوّرتها أنت بنفسك من المحل.</p>
-      <h3>صحة الموقع على الخرائط</h3>
-      <ul>
-        <li>افتح رابط موقع المحل وتأكد أنه يفتح <b>المحل الصحيح نفسه لا فرعًا آخر</b> له في حي أو مدينة ثانية.</li>
-        <li>طابق المدينة والحي والشارع في بطاقة المحل هنا مع ما يظهر في الخرائط، وانتبه للمحلات المتشابهة الأسماء.</li>
-        <li>إذا اختلف الموقع أو كان لفرع ثانٍ، لا تعرض، وأرسل التصحيح في القروب أولًا.</li>
-      </ul>
-      <h3>رقم الجوال والواتساب</h3>
-      <ul>
-        <li>طابق رقم الجوال والواتساب في بطاقة المحل مع الرقم الظاهر في الخرائط وصورة المنيو، رقمًا رقمًا.</li>
-        <li>جرّب فتح واتساب على الرقم للتأكد أنه مسجل وصحيح، <b>دون إرسال أي رسالة</b>.</li>
-        <li>إذا كان الرقم أرضيًا أو لفرع آخر أو لا يفتح واتساب، أرسل التصحيح في القروب قبل العرض، لأن الطلبات ستصل هذا الرقم.</li>
-      </ul>
-      <h3>الأصناف والأسعار والصور</h3>
-      <ul>
-        <li>قارن أصناف المنيو الإلكترونية وأسعارها <b>صنفًا صنفًا</b> بصورة المنيو في خرائط جوجل أو الصورة التي صوّرتها بنفسك، ولا تعتمد على ذاكرتك.</li>
-        <li>انتبه لأي صنف ناقص، أو صنف زائد ليس عند المحل، أو سعر مختلف، أو حجم أو خيار غير مذكور في منيو المحل.</li>
-        <li>راجع صورة كل منتج: لازم تطابق طبقه ولحمه وحجمه، فلا صورة دجاج على لحم أو تيس، ولا صحن على ساندويش، ولا صورة طبق آخر قريبة لمجرد ملء الفراغ.</li>
-        <li>أي خطأ تلقاه صوّره وأرسل التصحيح في القروب <b>قبل العرض على العميل</b>، وانتظر إصلاحه، حتى لا يزعل المحل ولا تنكسر الثقة.</li>
-      </ul>
-      <h3>قائمة تحقق قصيرة قبل التحرك</h3>
-      <ul>
-        <li>☐ رابط الخرائط يفتح المحل الصحيح، والمدينة والحي والشارع مطابقة.</li>
-        <li>☐ رقم الجوال والواتساب مطابق للخرائط وصورة المنيو، وفتح واتساب عليه يعمل دون إرسال.</li>
-        <li>☐ الأصناف والأسعار قورنت صنفًا صنفًا بصورة المنيو، ولا ناقص ولا زائد ولا سعر مختلف.</li>
-        <li>☐ صورة كل منتج تطابق طبقه ولحمه وحجمه.</li>
-        <li>☐ أي تصحيح أُرسل في القروب وتم إصلاحه، ورابط المعاينة واللوحة يعملان في جوالك.</li>
-      </ul>
-      <div class="say"><p>قبل ما أعرض عليك، تأكدت من موقع محلكم ورقم الواتساب وقارنت الأصناف والأسعار بصورة منيوكم. بس عشان ما يفوتنا شيء: هذا رقم طلباتكم الصحيح؟ وفيه صنف تغيّر سعره أو انضاف جديد ما هو في الصورة؟</p><button data-copy>📋 نسخ</button></div>
-    </div>
-
-    <div class="gsec">
-      <h2>٣) افتتاحية الزيارة — ثلاثة أساليب</h2>
-      <h3>أسلوب مباشر قصير</h3>
-      <p class="when">متى؟ إذا المسؤول مشغول أو المحل فيه زبائن، حتى لا تأخذ من وقته.</p>
-      <div class="say"><p>السلام عليكم، أنا فلان من zarraqai. جهّزنا لمحلكم منيو إلكترونية جاهزة للتجربة، تاخذ من وقتك دقيقتين تشوفها على جوالك؟</p><button data-copy>📋 نسخ</button></div>
-      <h3>أسلوب ودي</h3>
-      <p class="when">متى؟ إذا المحل هادئ والمسؤول فاضي، ابدأ بتعريف وثناء صادق على المحل.</p>
-      <div class="say"><p>السلام عليكم ورحمة الله، يعطيكم العافية على شغلكم. أنا فلان من zarraqai، نسوي منيوهات إلكترونية للمحلات، وجهّزت لكم نسخة خاصة بمحلكم بمنتجاتكم وأسعاركم، ودي تشوفها وتقول لي رأيك.</p><button data-copy>📋 نسخ</button></div>
-      <h3>أسلوب السؤال عن المشكلة</h3>
-      <p class="when">متى؟ إذا تبي تعرف وضعه الحالي أولًا وتخليه هو يتكلم عن حاجته.</p>
-      <div class="say"><p>السلام عليكم، سؤال سريع: طلباتكم اللي تجيكم واتساب أو مكالمات، كيف تستقبلونها الحين؟ الزبون يرسل طلبه مكتوب ولا تشرحون له المنيو كل مرة؟</p><button data-copy>📋 نسخ</button></div>
-      <p class="when">اسمع جوابه زين، فالرد اللي يجي بعدها يتبني على كلامه هو، لا على كلام محفوظ.</p>
-    </div>
-
-    <div class="gsec">
-      <h2>٤) عرض المنيو عمليًا — خلّه يجرّب بيده</h2>
-      <ul>
-        <li>اطلب بنفسك من جوال المسؤول إن سمح، أو من جوالك قدامه: اختر منتجًا واضغط زر الزائد الدائري بجانب السعر، وورّه كيف يتحول لعدّاد كمية في مكانه.</li>
-        <li>أكمل الطلب وورّه وصوله جاهزًا مرتبًا على واتساب المحل، بالأصناف والكميات والمجموع.</li>
-        <li>افتح لوحة التحكم بالرقم التجريبي 1234، وعدّل سعر منتج قدامه ثم ارجع للمنيو وورّه التغيير ظهر فورًا.</li>
-        <li>افتح قسم «الهوية والطباعة»: غيّر لون المنيو، وورّه المنيو الورقية ولوحة QR تتولد من بياناته وتتعدل من اللوحة نفسها.</li>
-        <li>نبّهه بصدق: هذه معاينة تجريبية، الحفظ والطلبات فيها على متصفح الزائر، والتشغيل الحقيقي عند الشراء يكون على حساب المحل نفسه.</li>
-      </ul>
-      <div class="say"><p>جرّب بنفسك: اضغط الزائد على أي منتج، وبعدها أكمل الطلب وشوف كيف يوصلك على الواتساب جاهز. وإذا بغيت تغيّر سعر أو لون، كلها من لوحة التحكم بيدك، ما تحتاج ترجع لنا.</p><button data-copy>📋 نسخ</button></div>
-    </div>
-
-    <div class="gsec">
-      <h2>٥) شرح العرض بلا مبالغة — وش تشمل الـ100؟</h2>
-      <p>الـ100 ريال سعر تأسيسي لأول عشرة عملاء، <b>مرة واحدة فقط، بلا اشتراك شهري وبلا عمولة</b> على الطلبات. وتشمل كل هذا:</p>
-      <ul>
-        <li>منيو إلكترونية بصور المنتجات، وبحث، وأقسام، وسلة طلب.</li>
-        <li>طلب واتساب: يوصل الطلب جاهزًا مرتبًا على واتساب المحل.</li>
-        <li>لوحة تحكم برقم سري يعدّل فيها صاحب المحل المنتجات والأسعار والصور بنفسه.</li>
-        <li>إدارة طلبات وحالاتها من اللوحة.</li>
-        <li>كوبونات خصم ينشئها المحل من اللوحة.</li>
-        <li>استلام من السيارة: الزبون يطلب ويعلّم المحل إذا وصل.</li>
-        <li>ثلاث لغات: عربي وإنجليزي وأردي، والافتراضي عربي.</li>
-        <li>فواتير برقم ضريبي وطباعة حرارية بمقاس طابعة الفواتير.</li>
-        <li>منيو ورقية PDF ولوحة QR جاهزة للطباعة.</li>
-        <li>هوية وألوان المنيو والورقية وQR تُدار كلها من لوحة التحكم.</li>
-      </ul>
-      <div class="say"><p>العرض كامل بـ100 ريال مرة واحدة، سعر تأسيسي لأول عشرة عملاء، بلا اشتراك شهري وبلا عمولة على طلباتك. يشمل: منيو إلكترونية بصور منتجاتك وبحث وأقسام وسلة، وطلب واتساب يوصل جاهز، ولوحة تحكم برقم سري تعدّل فيها المنتجات والأسعار والصور، وإدارة طلبات، وكوبونات خصم، واستلام من السيارة، وثلاث لغات عربي وإنجليزي وأردي، وفواتير برقم ضريبي وطباعة حرارية، ومنيو ورقية ولوحة QR للطباعة، وألوان وهوية تتحكم فيها من اللوحة.</p><button data-copy>📋 نسخ</button></div>
-
-      <h3>إذا وافق العميل ورغب في القائمة</h3>
-      <ul>
-        <li>المعاينة اللي شافها تجريبية للعرض فقط، والحفظ والطلبات فيها على متصفح الزائر.</li>
-        <li>عند الاتفاق نبني القائمة <b>مرة أخرى على Netlify بحساب المحل نفسه</b>، ببيانات متكاملة وبرغبات صاحب المحل وصوره إن كانت لديه، ومن هناك يبدأ الحفظ والطلبات الحقيقية المشتركة.</li>
-        <li>عند التسليم يغيّر صاحب المحل الرقم السري بنفسه من اللوحة، فلا يبقى الرقم التجريبي.</li>
-      </ul>
-      <div class="say"><p>هذي اللي تشوفها معاينة تجريبية للعرض. إذا وافقت واتفقنا، نبني لك القائمة من جديد على حساب محلك في Netlify ببياناتك كاملة وبرغباتك وصور منتجاتك إن كانت عندك، وتصير الطلبات والحفظ حقيقية، وتغيّر الرقم السري بنفسك عند التسليم.</p><button data-copy>📋 نسخ</button></div>
-
-      <h3>خدمات إضافية بتكلفة منفردة خارج الـ100</h3>
-      <p>وضّحها من البداية حتى لا يصير سوء فهم بعدين، وكلها تُتفق وتُسعَّر قبل التنفيذ، ولا تعد العميل بسعر من عندك:</p>
-      <ul>
-        <li>تصوير المنتجات.</li>
-        <li>دومين خاص باسم المحل.</li>
-        <li>ميزات خاصة يطلبها المحل غير الموجودة في القالب.</li>
-        <li>أي تعديلات بعد جلسة التسليم.</li>
-      </ul>
-      <div class="say"><p>حتى أكون واضح معك من الحين: المئة تشمل كل اللي ذكرته لك. واللي خارجها بتكلفة لوحده: تصوير المنتجات، والدومين الخاص باسم محلك، وأي ميزة خاصة تطلبها، والتعديلات بعد جلسة التسليم. وهذي إن احتجتها نتفق على سعرها قبل ما نبدأ فيها.</p><button data-copy>📋 نسخ</button></div>
-
-      <h3>مهمة التصوير عليك سهلة</h3>
-      <ul>
-        <li>إذا احتاج المحل صور منتجاته، التصوير مهمة سهلة: صوّرها بجوالك وأرسلها في القروب فقط، والباقي علينا.</li>
-        <li>إضاءة نهارية قدر الإمكان، وخلفية نظيفة بسيطة.</li>
-        <li>صورة لكل منتج، كلها من زاوية واحدة تقريبًا حتى تطلع المنيو متناسقة.</li>
-        <li>بلا أشخاص ولا وجوه، وبلا شعارات محلات منافسة في الصورة.</li>
-        <li>سمِّ كل صورة باسم منتجها إن استطعت، أو أرسل الاسم مع كل صورة في القروب.</li>
-      </ul>
-      <div class="say"><p>وإذا عندك صور منتجاتك جاهزة أرسلها لنا ونركّبها في قائمتك، وإذا ما عندك نرتّبها لك باتفاق لوحده.</p><button data-copy>📋 نسخ</button></div>
-    </div>
-
-    <div class="gsec">
-      <h2>٦) ردود على الاعتراضات — أسلوبان لكل اعتراض</h2>
-      <h3>«عندنا منيو / تطبيق جاهز»</h3>
-      <div class="say"><p>ممتاز، ما نبي نلغي اللي عندكم. الفرق هنا إن الطلب يوصلكم واتساب جاهز، وتعدّلون الأسعار والألوان والورقية بأنفسكم من اللوحة، ومرة واحدة بلا اشتراك. جرّبوا المعاينة وقارنوا بأنفسكم.</p><button data-copy>📋 نسخ</button></div>
-      <div class="say"><p>تمام، خلوا اللي عندكم. هذي ممكن تكون قناة ثانية خفيفة للزبون اللي يمسح QR داخل المحل ويطلب على واتسابكم مباشرة، بلا عمولة تنخصم من طلباته.</p><button data-copy>📋 نسخ</button></div>
-      <h3>«غالي»</h3>
-      <div class="say"><p>هي مئة ريال مرة واحدة فقط، ما فيه اشتراك شهري ولا عمولة، وسعر تأسيسي لأول عشرة عملاء وبعدها يرتفع. يعني طلبين أو ثلاثة زيادة تغطيها وتبقى لك.</p><button data-copy>📋 نسخ</button></div>
-      <div class="say"><p>أفهمك، عشان كذا سويناها تجربة مجانية أولًا: شوفها وجرّبها، وإذا ما شفت قيمتها لا تدفع شيء.</p><button data-copy>📋 نسخ</button></div>
-      <h3>«ما نحتاج»</h3>
-      <div class="say"><p>ممكن، ومو لازم تقرر الحين. أترك لك رابط المعاينة تجرّبه بوقتك، وإذا جاك زبون يسأل عن المنيو أو طلب واتساب، بتتذكرها.</p><button data-copy>📋 نسخ</button></div>
-      <div class="say"><p>طيب سؤال واحد: إذا زبون برا المحل بغى يطلب، كيف يعرف منتجاتكم وأسعاركم الحين؟ المنيو هذي تجاوب عنه وترسل طلبه جاهز.</p><button data-copy>📋 نسخ</button></div>
-      <h3>«بنفكر / نرد عليك»</h3>
-      <div class="say"><p>خذ راحتك، بس خلنا نحدد موعد متابعة حتى ما يضيع الموضوع: أراجعك يوم كذا الساعة كذا، يناسبك؟</p><button data-copy>📋 نسخ</button></div>
-      <div class="say"><p>تمام، أرسل لك رابط المعاينة واتساب تجرّبه مع الشباب، وأتابع معك بعد يومين بسؤال واحد: نكمل ولا نوقف؟</p><button data-copy>📋 نسخ</button></div>
-      <h3>«الزبائن ما يطلبون إلكتروني»</h3>
-      <div class="say"><p>عشان كذا الطلب ما يروح لتطبيق غريب، يوصلكم على واتسابكم اللي تستعملونه أصلًا. الزبون بس يختار من المنيو بدل ما يكتب طلبه من الصفر.</p><button data-copy>📋 نسخ</button></div>
-      <div class="say"><p>حتى اللي يطلب بالاتصال، تقدر ترسل له رابط المنيو يشوف الأسعار والصور ويختار، فيقل الشرح والأخطاء في الطلب.</p><button data-copy>📋 نسخ</button></div>
-      <h3>«عندنا واتساب يكفي»</h3>
-      <div class="say"><p>الواتساب هو أساسها أصلًا، المنيو ما تلغيه. الفرق إن الطلب يوصلك مرتبًا بالأصناف والكميات والمجموع بدل رسائل متقطعة وأسئلة عن الأسعار.</p><button data-copy>📋 نسخ</button></div>
-      <div class="say"><p>صحيح يكفي للتواصل، لكن كل زبون جديد بتشرح له المنيو من جديد. هنا يفتح الرابط ويختار بنفسه، وأنت تستلم الطلب جاهز.</p><button data-copy>📋 نسخ</button></div>
-    </div>
-
-    <div class="gsec">
-      <h2>٧) إغلاق الزيارة</h2>
-      <ul>
-        <li>اطلب قرارًا واضحًا أو موعد متابعة محددًا باليوم والساعة، لا تتركها «إن شاء الله» مفتوحة.</li>
-        <li>قبل ما تطلع من المحل، سجّل الحالة في صفحة المتابعة: تمت الزيارة، أو تم الاتفاق، أو رفض، أو لا استجابة.</li>
-        <li>اكتب ملاحظة فيها اسم المسؤول، وموعد المتابعة المتفق عليه، وأي طلب خاص قاله.</li>
-      </ul>
-      <div class="say"><p>طيب، وش قرارك؟ إذا عجبتك نكمل ونجهزها على حساب محلك، وإذا تحتاج وقت حدد لي يوم أراجعك فيه وأنا ألتزم به.</p><button data-copy>📋 نسخ</button></div>
-    </div>
-
-    <div class="gsec dont">
-      <h2>٨) ممنوعات</h2>
-      <ul>
-        <li>لا وعود بميزات غير موجودة في المنيو أو اللوحة.</li>
-        <li>لا تخفيض من عندك، السعر ثابت ولا يتغير إلا بإذن أبو وتين.</li>
-        <li>لا تأخذ الرقم السري ولا بيانات حساب المحل، ولا تطلبها أصلًا.</li>
-        <li>لا ترسل رسالة باسم أبو وتين دون إذنه.</li>
-        <li>احترم وقت المحل، وإذا رفض بوضوح اشكره واطلع، لا إلحاح ولا جدال.</li>
-      </ul>
-    </div>
-  </section>
+<div class="card" id="go">
+  <h1>متابعة قوائم zarraqai</h1>
+  <p>انتقلت صفحة المتابعة إلى النسخة السحابية، وجارٍ تحويلك إليها الآن…</p>
+  <p><a class="btn" href="https://zarraqai-track.netlify.app/">افتح صفحة المتابعة الجديدة</a></p>
+  <p class="muted">عندك بيانات قديمة محفوظة في هذا المتصفح؟
+    <a href="?backup=1">خذ نسختها الاحتياطية أولًا</a></p>
+</div>
+<div class="card" id="backup" hidden>
+  <h1>بيانات المتابعة القديمة في هذا المتصفح</h1>
+  <p id="backupInfo">جارٍ فحص البيانات المحفوظة…</p>
+  <p>
+    <button id="download" type="button">تنزيل النسخة الاحتياطية</button>
+    <a class="btn" href="https://zarraqai-track.netlify.app/">فتح الصفحة السحابية</a>
+  </p>
+  <p class="muted">بعد التنزيل افتح الصفحة السحابية واضغط «استرجاع» واختر الملف،
+    فتُحفظ بياناتك سحابيًا وتظهر على كل الأجهزة.
+    والنسخة القديمة كاملة محفوظة هنا عند الحاجة:
+    <a class="alt" href="legacy.html">فتح النسخة القديمة</a></p>
 </div>
 <script>
-const ST = {
-  sent:     { label: 'تم المراسلة', c: 'var(--s1)' },
-  visited:  { label: 'تمت الزيارة', c: 'var(--s2)' },
-  refused:  { label: 'رفض',          c: 'var(--s3)' },
-  noreply:  { label: 'لا استجابة',   c: 'var(--s4)' },
-  agreed:   { label: 'تم الاتفاق',   c: 'var(--s5)' }
-};
-const KEY = 'zarraqai:track';
-const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-const save = d => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { toast('تعذّر الحفظ في هذا المتصفح'); } };
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const toast = t => { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 1800); };
-const TYPES = { restaurant: 'مطعم', cafe: 'مقهى', grocery: 'بقالة', chicken: 'دجاج', sweets: 'حلويات' };
-const base = new URL('../', location.href).href;
-
-let menus = [], data = load(), filter = 'all', cityFilter = 'all', repFilter = 'all';
-/* مدينة المحل من حقل city في menus.json؛ الفارغ أو غير المثبت «غير محددة» */
-const cityOf = m => {
-  const c = String(m.city || '').trim();
-  if (!c) return 'غير محددة';
-  if (c.includes('المدينة المنورة')) return 'المدينة المنورة';
-  if (c.includes('جدة')) return 'جدة';
-  return c;
-};
-
-function offer(m, phone, rep) {
-  const link = base + m.slug + '/';
-  const sender = (rep || '').trim() || 'مصطفى';
-  const t = `السلام عليكم ورحمة الله 🌷\nأخوكم ${sender} من zarraqai.\n\nجهّزت لـ«${m.name}» منيو إلكترونية كاملة، تفضّلوا شوفوها وجرّبوها:\n👈 ${link}\n\nالزبون يفتحها من جواله أو يمسح الـQR، يختار طلبه، ويوصلكم الطلب جاهز على واتساب.\n\n💰 كل هذا بـ 100 ريال فقط مرة واحدة، بلا اشتراك وبلا عمولة، وهو سعر تأسيسي لأول عشرة عملاء. ويشمل: لوحة تحكم برقم سري تعدّلون فيها المنتجات والأسعار والصور والألوان بأنفسكم، وإدارة الطلبات، وكوبونات خصم، واستلام في السيارة، ومنيو ورقية ولوحة QR للطباعة تُدار من اللوحة نفسها.\n\nإذا أعجبتكم راسلوني هنا، وبالتوفيق 🍔`;
-  return `https://wa.me/${phone}?text=${encodeURIComponent(t)}`;
-}
-
-
-/* ── المندوب المقترح: اقتراح تنظيمي لا إلزام ──
-   الاقتراح الصريح المحفوظ (suggested) يقدَّم، وإلا اقتراح افتراضي متوازن
-   بحسب مدينة المحل بين المناديب المعروفين في البيانات (من حقلي المندوب
-   والمقترح)، مع احتساب المحلات المأخوذة فعلًا في الموازنة.
-   المندوب الفعلي (rep) يعني أن المحل أُخذ، وأي مندوب يقدر يأخذ محلًا
-   مقترحًا لغيره بزر «أنا آخذه» فيتغير الاقتراح فورًا لاسمه. */
-const delegatePool = () => [...new Set(menus.flatMap(m => {
-  const d = data[m.slug] || {};
-  return [String(d.rep || '').trim(), String(d.suggested || '').trim()].filter(Boolean);
-}))];
-function autoSuggestions() {
-  const pool = delegatePool(), out = {};
-  if (!pool.length) return out;
-  const byCity = {};
-  menus.forEach(m => { (byCity[cityOf(m)] = byCity[cityOf(m)] || []).push(m); });
-  Object.values(byCity).forEach(list => {
-    const count = {}; pool.forEach(n => count[n] = 0);
-    list.forEach(m => { const r = String(data[m.slug]?.rep || '').trim(); if (r && r in count) count[r]++; });
-    list.forEach(m => {
-      const d = data[m.slug] || {};
-      if (String(d.rep || '').trim() || String(d.suggested || '').trim()) return;
-      const pick = pool.reduce((a, b) => count[b] < count[a] ? b : a, pool[0]);
-      out[m.slug] = pick; count[pick]++;
-    });
-  });
-  return out;
-}
-const suggestionOf = (m, auto) => String(data[m.slug]?.suggested || '').trim() || auto[m.slug] || '';
-const delegateOf = (m, auto) => String(data[m.slug]?.rep || '').trim() || suggestionOf(m, auto);
-
-function render() {
-  const q = document.getElementById('q').value.trim();
-  const counts = { all: menus.length, none: 0 };
-  Object.keys(ST).forEach(k => counts[k] = 0);
-  menus.forEach(m => counts[data[m.slug]?.status || 'none']++);
-  const cells = [['all', 'الكل', 'var(--ink)'], ...Object.entries(ST).map(([k, v]) => [k, v.label, v.c])];
-  document.getElementById('stats').innerHTML = cells.map(([k, l, c]) =>
-    `<button class="stat ${filter === k ? 'on' : ''}" data-f="${k}" style="--c:${c}"><b>${counts[k]}</b><span>${l}</span></button>`).join('');
-  document.querySelectorAll('.stat').forEach(b => b.onclick = () => { filter = filter === b.dataset.f ? 'all' : b.dataset.f; render(); });
-
-  /* فلتر المدن: الكل، المدينة المنورة، جدة، أي مدينة أخرى مسجلة، وغير محددة إن وجدت */
-  const cityCounts = {};
-  menus.forEach(m => { const c = cityOf(m); cityCounts[c] = (cityCounts[c] || 0) + 1; });
-  const cityNames = ['المدينة المنورة', 'جدة',
-    ...Object.keys(cityCounts).filter(c => !['المدينة المنورة', 'جدة', 'غير محددة'].includes(c)).sort(),
-    ...(cityCounts['غير محددة'] ? ['غير محددة'] : [])];
-  document.getElementById('cities').innerHTML =
-    [['all', 'الكل', menus.length], ...cityNames.map(c => [c, c, cityCounts[c] || 0])]
-      .map(([k, l, n]) => `<button class="city ${cityFilter === k ? 'on' : ''}" data-city="${esc(k)}">${esc(l)} <b>(${n})</b></button>`).join('');
-  document.querySelectorAll('[data-city]').forEach(b => b.onclick = () => { cityFilter = b.dataset.city; render(); });
-
-  /* فلتر المندوب المقترح مع عدد محلات كل مندوب */
-  const auto = autoSuggestions();
-  const repCounts = {}; let noRep = 0;
-  menus.forEach(m => { const n = delegateOf(m, auto); if (n) repCounts[n] = (repCounts[n] || 0) + 1; else noRep++; });
-  const repNames = delegatePool();
-  if (repFilter !== 'all' && repFilter !== 'none' && !repNames.includes(repFilter)) repFilter = 'all';
-  document.getElementById('repFilter').innerHTML = repNames.length || noRep
-    ? [['all', 'كل المناديب', menus.length], ...repNames.map(n => [n, '🧑 ' + n, repCounts[n] || 0]),
-       ...(noRep ? [['none', 'بلا مقترح', noRep]] : [])]
-        .map(([k, l, n]) => `<button class="city ${repFilter === k ? 'on' : ''}" data-repfilter="${esc(k)}">${esc(l)} <b>(${n})</b></button>`).join('')
-    : '';
-  document.querySelectorAll('[data-repfilter]').forEach(b => b.onclick = () => { repFilter = b.dataset.repfilter; render(); });
-
-  const shown = menus.filter(m => (filter === 'all' || (data[m.slug]?.status) === filter)
-    && (cityFilter === 'all' || cityOf(m) === cityFilter)
-    && (repFilter === 'all' || (repFilter === 'none' ? !delegateOf(m, auto) : delegateOf(m, auto) === repFilter))
-    && (!q || m.name.includes(q) || m.slug.includes(q) || cityOf(m).includes(q) || String(m.area || '').includes(q)
-        || delegateOf(m, auto).includes(q)));
-  document.getElementById('list').innerHTML = shown.length ? shown.map(m => {
-    const d = data[m.slug] || {};
-    const s = ST[d.status];
-    return `<div class="card" style="--c:${esc(m.color || '#0F766E')};--sc:${s ? s.c : 'var(--line)'}">
-      <div class="top"><div class="logo">${esc(m.logo || '🍽️')}</div>
-        <div><div class="name">${esc(m.name)}</div><div class="meta">${[TYPES[m.type], '📍 ' + cityOf(m), m.area, m.visible === false ? 'مخفية من الفهرس' : ''].filter(Boolean).map(esc).join(' · ')}</div></div></div>
-      <div class="links"><a href="../${esc(m.slug)}/" target="_blank">فتح القائمة</a>${Array.isArray(m.files) && m.files.length ? `<button data-zip="${esc(m.slug)}">⬇️ تنزيل المنيو مضغوطًا</button>` : ''}${m.phone ? `<a class="wa" data-wa="${esc(m.slug)}" href="${offer(m, m.phone, d.rep)}" target="_blank">رسالة العرض</a>` : ''}${/^https:\/\//.test(m.location || '') ? `<a href="${esc(m.location)}" target="_blank" rel="noopener">📍 الموقع</a>` : `<a href="https://www.google.com/maps/search/${encodeURIComponent(m.name + ' ' + (m.city || ''))}" target="_blank" rel="noopener" style="color:var(--mute)">📍 بحث في الخرائط</a>`}</div>
-      <div class="btns">${Object.entries(ST).map(([k, v]) => `<button class="st ${d.status === k ? 'on' : ''}" style="--c:${v.c}" data-s="${esc(m.slug)}" data-k="${k}">${v.label}</button>`).join('')}</div>
-      ${d.at ? `<div class="when">آخر تحديث: ${new Date(d.at).toLocaleString('ar-SA-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' })}</div>` : ''}
-      ${(() => { const sug = suggestionOf(m, auto), taken = String(d.rep || '').trim();
-        return `<div class="suggest"><label for="sug-${esc(m.slug)}">المندوب المقترح</label><input id="sug-${esc(m.slug)}" data-sug="${esc(m.slug)}" type="text" value="${esc(taken || sug)}" placeholder="اكتب اسم مندوب ليُقترح له"><button class="take" data-take="${esc(m.slug)}" ${taken ? 'disabled' : ''}>أنا آخذه</button></div>
-      <div class="sugstate">${taken ? `✅ أخذه <b>${esc(taken)}</b>` : sug ? `💡 مقترح لـ<b>${esc(sug)}</b> — اقتراح تنظيمي لا إلزام، وأي مندوب يقدر يأخذه بكتابة اسمه والضغط على «أنا آخذه»` : 'لا مندوب مقترح بعد — اكتب اسم مندوب فيُقترح له هذا المحل وتتوازن بقية محلات مدينته بين المناديب'}</div>`; })()}
-      <div class="rep"><label for="rep-${esc(m.slug)}">المندوب</label><input id="rep-${esc(m.slug)}" data-rep="${esc(m.slug)}" type="text" value="${esc(d.rep || '')}" placeholder="اسم المندوب الذي سيذهب للمحل"></div>
-      <textarea class="note" data-n="${esc(m.slug)}" placeholder="ملاحظة (اسم المسؤول، موعد الزيارة…)">${esc(d.note || '')}</textarea>
-    </div>`;
-  }).join('') : '<div class="empty">لا توجد قوائم هنا</div>';
-
-  document.querySelectorAll('.st').forEach(b => b.onclick = () => {
-    const d = data[b.dataset.s] || (data[b.dataset.s] = {});
-    d.status = d.status === b.dataset.k ? '' : b.dataset.k;
-    d.at = Date.now(); save(data); render();
-  });
-  document.querySelectorAll('[data-zip]').forEach(b => b.onclick = () => {
-    const m = menus.find(x => x.slug === b.dataset.zip);
-    if (m) downloadMenuZip(m, b);
-  });
-  document.querySelectorAll('[data-rep]').forEach(inp => {
-    inp.oninput = () => {
-      const slug = inp.dataset.rep;
-      const d = data[slug] || (data[slug] = {});
-      d.rep = inp.value.trim(); save(data);
-      const m = menus.find(x => x.slug === slug);
-      const a = document.querySelector(`[data-wa="${CSS.escape(slug)}"]`);
-      if (m && m.phone && a) a.href = offer(m, m.phone, d.rep);
-    };
-    inp.onchange = () => { const d = data[inp.dataset.rep] || (data[inp.dataset.rep] = {}); if (d.rep) d.suggested = d.rep; save(data); render(); toast('حُفظ اسم المندوب'); };
-  });
-  document.querySelectorAll('[data-sug]').forEach(inp => inp.onchange = () => {
-    const d = data[inp.dataset.sug] || (data[inp.dataset.sug] = {});
-    const v = inp.value.trim();
-    if (v) d.suggested = v; else delete d.suggested;
-    save(data); render(); toast(v ? `صار المحل مقترحًا لـ${v}` : 'حُذف الاقتراح الصريح');
-  });
-  document.querySelectorAll('[data-take]').forEach(b => b.onclick = () => {
-    const slug = b.dataset.take;
-    const inp = document.querySelector(`[data-sug="${CSS.escape(slug)}"]`);
-    const name = (inp?.value || '').trim();
-    if (!name) { toast('اكتب اسمك أولًا في حقل المندوب المقترح'); inp?.focus(); return; }
-    const d = data[slug] || (data[slug] = {});
-    d.rep = name; d.suggested = name; save(data); render();
-    toast(`✅ أخذت المحل يا ${name}، علّم عليه حتى لا يتكرر العرض`);
-  });
-  document.querySelectorAll('.note').forEach(t => t.onchange = () => {
-    const d = data[t.dataset.n] || (data[t.dataset.n] = {});
-    d.note = t.value.trim(); save(data); toast('حُفظت الملاحظة');
-  });
-}
-
-/* ── تنزيل المنيو مضغوطًا: ZIP يُبنى في المتصفح بلا مكتبات خارجية ──
-   GitHub Pages ثابت ولا يعرف ملفات المجلد، فقائمة ملفات كل منيو مسجلة
-   في menus.json (حقل files) شاملة اعتماديات shared/، وتُجلب وتُضغط هنا.
-   بنية المضغوط تحفظ المسارات كما هي (<slug>/ وshared/) فتعمل الروابط النسبية. */
-const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c; } return t; })();
-const crc32 = u8 => { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_T[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
-function zipStore(entries) { // entries: [{name, data:Uint8Array}] بلا ضغط (STORE)
-  const enc = new TextEncoder(), chunks = [], central = []; let offset = 0;
-  const now = new Date(), dosT = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
-  const dosD = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
-  for (const e of entries) {
-    const name = enc.encode(e.name), crc = crc32(e.data), size = e.data.length;
-    const lh = new DataView(new ArrayBuffer(30));
-    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true);
-    lh.setUint16(10, dosT, true); lh.setUint16(12, dosD, true);
-    lh.setUint32(14, crc, true); lh.setUint32(18, size, true); lh.setUint32(22, size, true);
-    lh.setUint16(26, name.length, true);
-    chunks.push(new Uint8Array(lh.buffer), name, e.data);
-    const ch = new DataView(new ArrayBuffer(46));
-    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true);
-    ch.setUint16(8, 0x0800, true); ch.setUint16(12, dosT, true); ch.setUint16(14, dosD, true);
-    ch.setUint32(16, crc, true); ch.setUint32(20, size, true); ch.setUint32(24, size, true);
-    ch.setUint16(28, name.length, true); ch.setUint32(42, offset, true);
-    central.push(new Uint8Array(ch.buffer), name);
-    offset += 30 + name.length + size;
-  }
-  const cdSize = central.reduce((a, c) => a + c.length, 0);
-  const end = new DataView(new ArrayBuffer(22));
-  end.setUint32(0, 0x06054b50, true);
-  end.setUint16(8, entries.length, true); end.setUint16(10, entries.length, true);
-  end.setUint32(12, cdSize, true); end.setUint32(16, offset, true);
-  return new Blob([...chunks, ...central, new Uint8Array(end.buffer)], { type: 'application/zip' });
-}
-async function downloadMenuZip(m, btn) {
-  const files = m.files || [];
-  btn.disabled = true;
-  const entries = [], failed = [];
-  for (let i = 0; i < files.length; i++) {
-    btn.textContent = `⏳ جارٍ تجهيز المضغوط… ${i + 1}/${files.length}`;
-    try {
-      const r = await fetch('../' + files[i], { cache: 'no-cache' });
-      if (!r.ok) throw new Error(r.status);
-      entries.push({ name: files[i], data: new Uint8Array(await r.arrayBuffer()) });
-    } catch { failed.push(files[i]); }
-  }
-  btn.disabled = false; btn.textContent = '⬇️ تنزيل المنيو مضغوطًا';
-  if (failed.length) { toast(`تعذّر جلب ${failed.length} ملف، لم يُنزَّل مضغوط ناقص: ${failed[0]}`); return; }
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(zipStore(entries));
-  a.download = m.slug + '-menu.zip';
-  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  toast(`نُزّل مضغوط «${m.name}» (${entries.length} ملفًا)`);
-}
-
-document.getElementById('q').oninput = render;
-document.getElementById('exp').onclick = () => {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
-  a.download = 'menus-track-' + new Date().toISOString().slice(0, 10) + '.json';
-  a.click();
-};
-document.getElementById('imp').onchange = async e => {
-  const f = e.target.files[0]; if (!f) return;
-  try { data = JSON.parse(await f.text()); save(data); render(); toast('تم الاسترجاع'); } catch { toast('الملف غير صالح'); }
-};
-
-/* ── تبويبا المحلات وتوجيهات المناديب ── */
-const tabShops = document.getElementById('tabShops');
-const tabGuide = document.getElementById('tabGuide');
-const shopsPane = document.getElementById('shopsPane');
-const guidePane = document.getElementById('guidePane');
-function showTab(guide) {
-  tabShops.classList.toggle('on', !guide);
-  tabGuide.classList.toggle('on', guide);
-  tabShops.setAttribute('aria-selected', String(!guide));
-  tabGuide.setAttribute('aria-selected', String(guide));
-  shopsPane.style.display = guide ? 'none' : '';
-  guidePane.classList.toggle('show', guide);
-  document.getElementById('stats').style.display = guide ? 'none' : '';
-}
-tabShops.onclick = () => showTab(false);
-tabGuide.onclick = () => showTab(true);
-document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
-  const text = b.closest('.say').querySelector('p').textContent.trim();
-  try { await navigator.clipboard.writeText(text); toast('نُسخ النص ✅'); }
-  catch {
-    const ta = document.createElement('textarea');
-    ta.value = text; document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); toast('نُسخ النص ✅'); } catch { toast('تعذّر النسخ، انسخه يدويًا'); }
-    ta.remove();
-  }
-});
-
-/* ── تطبيق قابل للتثبيت (PWA) ── */
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
-}
-let installPrompt = null;
-const installBtn = document.getElementById('installBtn');
-const installHint = document.getElementById('installHint');
-const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-if (isStandalone) installHint.style.display = 'none';
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault();
-  installPrompt = e;
-  installBtn.classList.add('show');
-  installHint.style.display = 'none';
-});
-installBtn.onclick = async () => {
-  if (!installPrompt) return;
-  installPrompt.prompt();
-  const choice = await installPrompt.userChoice.catch(() => null);
-  installPrompt = null;
-  installBtn.classList.remove('show');
-  if (choice && choice.outcome === 'accepted') toast('جارٍ تثبيت التطبيق…');
-};
-window.addEventListener('appinstalled', () => {
-  installBtn.classList.remove('show');
-  installHint.style.display = 'none';
-  toast('تم تثبيت التطبيق ✅');
-});
-
-(async () => {
+(function () {
+  var CLOUD = 'https://zarraqai-track.netlify.app/';
+  var params = new URLSearchParams(location.search);
+  var cleanup = Promise.resolve();
   try {
-    menus = await (await fetch('../menus.json', { cache: 'no-cache' })).json();
-    // رقم واتساب كل محل من ملف قائمته
-    await Promise.all(menus.map(async m => {
-      try { const j = await (await fetch(`../${m.slug}/menu.json`, { cache: 'no-cache' })).json(); const w = j.store?.whatsapp; if (w && w !== '966500000000') m.phone = w; } catch {}
-    }));
-    menus.sort((a, b) => (b.added || '').localeCompare(a.added || ''));
-  } catch { document.getElementById('list').innerHTML = '<div class="empty">تعذّر تحميل القوائم</div>'; return; }
-  render();
+    if ('serviceWorker' in navigator) {
+      cleanup = navigator.serviceWorker.getRegistrations()
+        .then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); })
+        .catch(function () {});
+    }
+    if (window.caches) {
+      cleanup = cleanup.then(function () { return caches.keys(); })
+        .then(function (keys) {
+          return Promise.all(keys.filter(function (k) { return k.indexOf('zarraqai-track') === 0; })
+            .map(function (k) { return caches.delete(k); }));
+        }).catch(function () {});
+    }
+  } catch (e) {}
+  if (params.has('backup')) {
+    document.getElementById('go').hidden = true;
+    document.getElementById('backup').hidden = false;
+    var raw = null;
+    try { raw = localStorage.getItem('zarraqai:track'); } catch (e) {}
+    var info = document.getElementById('backupInfo');
+    var btn = document.getElementById('download');
+    var count = 0;
+    try { count = raw ? Object.keys(JSON.parse(raw) || {}).length : 0; } catch (e) { count = 0; }
+    if (raw && count) {
+      info.textContent = 'وجدنا بيانات متابعة محفوظة في هذا المتصفح عن ' + count +
+        ' محلًا. نزّلها نسخة احتياطية ثم استرجعها في الصفحة السحابية.';
+    } else {
+      info.textContent = 'لا بيانات متابعة قديمة محفوظة في هذا المتصفح، فافتح الصفحة السحابية مباشرة.';
+      btn.disabled = true;
+      btn.style.opacity = '.45';
+      btn.style.cursor = 'default';
+    }
+    btn.addEventListener('click', function () {
+      if (!raw) return;
+      var blob = new Blob([raw], { type: 'application/json;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'zarraqai-track-backup.json';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    });
+    return;
+  }
+  var target = CLOUD + (location.hash || '');
+  Promise.race([cleanup, new Promise(function (r) { setTimeout(r, 1000); })])
+    .then(function () { location.replace(target); });
 })();
 </script>
 </body>

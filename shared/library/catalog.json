@@ -1,5 +1,5 @@
 {
- "version": 269,
+ "version": 271,
  "style": "I will send you menu items one by one. For EACH one, create ONE square 1:1 photorealistic food photograph for a restaurant menu app, all in one consistent series style: 45-degree three-quarter angle; the dish centered and fully visible with generous empty margin on all sides (it will be cropped both to a square and to a 16:11 rectangle); plain seamless warm off-white background (#F3EEE6) with no table texture; soft natural daylight from the left and a gentle soft shadow; sharp focus on the food; appetizing, realistic portion as served in a casual Saudi restaurant; simple white ceramic tableware unless the description names another vessel. Catalogue code: in the bottom-right corner write ONLY the item code given (for example #64), very small (about 2% of the image height), in a thin light warm-grey sans-serif (#B5ABA0), like a discreet number in a professional photo catalogue; it sits on the empty background, never on the food. Apart from that code: NO other text, NO letters, NO logos, NO brand names, NO watermarks, NO hands or people, no extra props or garnish beyond what is described.",
  "size": 800,
  "items": [
@@ -3597,6 +3597,110 @@
    "file": "osh-albulbul.webp",
    "size": 480,
    "source": "generated ashha-fateer-shamiya 2026-12-21"
+  },
+  {
+   "n": 197,
+   "id": "double-beef-burger",
+   "name": "دبل برجر لحم",
+   "tier": 2,
+   "match": "دبل.*برجر.*لحم|برجر لحم.*دبل",
+   "exclude": "زنجر|دجاج",
+   "prompt": "Double grilled beef burger with two flame-grilled patties, melted cheese, lettuce and tomato in a toasted bun",
+   "verify": false,
+   "ready": true,
+   "group": "fastfood",
+   "file": "double-beef-burger.webp"
+  },
+  {
+   "n": 198,
+   "id": "double-grilled-chicken-burger",
+   "name": "دبل برجر دجاج مشوي",
+   "tier": 2,
+   "match": "دبل.*برجر.*دجاج",
+   "exclude": "زنجر|مقلي|كريسبي",
+   "prompt": "Double grilled chicken burger with two grilled chicken fillets, lettuce and mayo in a toasted bun",
+   "verify": false,
+   "ready": true,
+   "group": "fastfood",
+   "file": "double-grilled-chicken-burger.webp"
+  },
+  {
+   "n": 199,
+   "id": "mozzarella-sticks",
+   "name": "أصابع الموزاريلا",
+   "tier": 2,
+   "match": "موزاريلا|موزريلا",
+   "exclude": "",
+   "prompt": "Three golden crispy mozzarella sticks, one broken open with melted cheese stretching",
+   "verify": false,
+   "ready": true,
+   "group": "fastfood",
+   "file": "mozzarella-sticks.webp"
+  },
+  {
+   "n": 200,
+   "id": "cocktail-sauce",
+   "name": "صوص كوكتيل",
+   "tier": 2,
+   "match": "صوص كوكتيل|كوكتيل صوص",
+   "exclude": "عصير",
+   "prompt": "Small clear cup of pink-orange cocktail dipping sauce",
+   "verify": false,
+   "ready": true,
+   "group": "fastfood",
+   "file": "cocktail-sauce.webp"
+  },
+  {
+   "n": 197,
+   "id": "shawarma-arabi-meal",
+   "name": "وجبة عربي شاورما",
+   "tier": 3,
+   "match": "وجبة عربي|عربي شيفز",
+   "exclude": "صحن",
+   "prompt": "",
+   "verify": true,
+   "ready": true,
+   "group": "chefs-mix",
+   "file": "shawarma-arabi-meal.webp"
+  },
+  {
+   "n": 198,
+   "id": "shawarma-arabi-double",
+   "name": "عربي دبل",
+   "tier": 3,
+   "match": "عربي دبل|عربي مزدوج",
+   "exclude": "",
+   "prompt": "",
+   "verify": true,
+   "ready": true,
+   "group": "chefs-mix",
+   "file": "shawarma-arabi-double.webp"
+  },
+  {
+   "n": 199,
+   "id": "shawarma-arabi-young",
+   "name": "عربي صغير بالبطاطس",
+   "tier": 3,
+   "match": "عربي صغير.*بطاطس",
+   "exclude": "",
+   "prompt": "",
+   "verify": true,
+   "ready": true,
+   "group": "chefs-mix",
+   "file": "shawarma-arabi-young.webp"
+  },
+  {
+   "n": 200,
+   "id": "shawarma-tortilla-small",
+   "name": "تورتيلا شاورما صغير",
+   "tier": 3,
+   "match": "تورتيلا صغير",
+   "exclude": "",
+   "prompt": "",
+   "verify": true,
+   "ready": true,
+   "group": "chefs-mix",
+   "file": "shawarma-tortilla-small.webp"
   }
  ],
  "groups": {

@@ -6,16 +6,23 @@
   const L = (o, f) => ZQ.loc(o, f);
   const COLOR_L = { 'أبيض': ['White', 'سفید'], 'أسود': ['Black', 'کالا'], 'فضي': ['Silver', 'چاندی'], 'رمادي': ['Gray', 'سرمئی'], 'أحمر': ['Red', 'سرخ'], 'أزرق': ['Blue', 'نیلا'], 'كحلي': ['Navy', 'گہرا نیلا'], 'بيج': ['Beige', 'بیج'], 'بني': ['Brown', 'بھورا'], 'أخضر': ['Green', 'سبز'], 'ذهبي': ['Gold', 'سنہری'], 'برتقالي': ['Orange', 'نارنجی'] };
   const colorName = (ar) => ZQ.lang === 'ar' ? ar : (COLOR_L[ar] ? COLOR_L[ar][ZQ.lang === 'en' ? 0 : 1] : ar);
-  const brandName = (b) => ZQ.lang === 'ar' ? b[0] : b[1];
+  const brandName = (b) => ZQ.lang === 'en' ? b[1] : ZQ.lang === 'ur' ? (b[2] || b[1]) : b[0];
+  const brandSub = (b) => ZQ.lang === 'en' ? b[0] : b[1];
   const app = $('#app');
   const qs = new URLSearchParams(location.search);
   let menu, store, cats = [], prods = [], couponInfo = null, sheet = null;
   let cartKey = 'zq_cart';
-  const S = { cart: [], type: null, table: null, tableLabel: '', tableConfirmed: false, customer: { name: '', phone: '', address: '' }, car: { brand: '', color: '', plate: '' }, payment: null, coupon: '', note: '' };
+  const S = { cart: [], type: null, table: null, tableLabel: '', tableConfirmed: false, customer: { name: '', phone: '', address: '' }, car: { brand: '', model: '', color: '', plate: '' }, payment: null, coupon: '', note: '' };
 
-  const BRANDS = [['تويوتا', 'Toyota'], ['هيونداي', 'Hyundai'], ['نيسان', 'Nissan'], ['كيا', 'Kia'], ['شفروليه', 'Chevrolet'], ['فورد', 'Ford'], ['لكزس', 'Lexus'], ['جي إم سي', 'GMC'],
-    ['مازدا', 'Mazda'], ['هوندا', 'Honda'], ['ميتسوبيشي', 'Mitsubishi'], ['مرسيدس', 'Mercedes'], ['بي إم دبليو', 'BMW'], ['جيلي', 'Geely'], ['شانجان', 'Changan'], ['إم جي', 'MG'],
-    ['جيتور', 'Jetour'], ['هافال', 'Haval'], ['لاند روفر', 'Land Rover'], ['لوسيد', 'Lucid'], ['سير', 'Ceer'], ['دودج', 'Dodge'], ['جيب', 'Jeep'], ['إيسوزو', 'Isuzu']];
+  /* ماركات شبكة الاستلام: [عربي (القيمة المحفوظة)، إنجليزي، أردي] — بلا شعارات تجارية، أيقونة سيارة عامة */
+  const BRANDS = [['تويوتا', 'Toyota', 'ٹویوٹا'], ['هيونداي', 'Hyundai', 'ہیونڈائی'], ['نيسان', 'Nissan', 'نسان'], ['كيا', 'Kia', 'کیا'],
+    ['فورد', 'Ford', 'فورڈ'], ['شيفروليه', 'Chevrolet', 'شیورلے'], ['لكزس', 'Lexus', 'لیکسس'], ['مرسيدس', 'Mercedes', 'مرسڈیز'],
+    ['جي إم سي', 'GMC', 'جی ایم سی'], ['هوندا', 'Honda', 'ہونڈا'], ['إيسوزو', 'Isuzu', 'اسوزو'], ['بي إم دبليو', 'BMW', 'بی ایم ڈبلیو'],
+    ['دودج', 'Dodge', 'ڈوج'], ['مازدا', 'Mazda', 'مازڈا'], ['شانجان', 'Changan', 'چانگان'], ['ميتسوبيشي', 'Mitsubishi', 'مٹسوبشی'],
+    ['لاند روفر', 'Land Rover', 'لینڈ روور'], ['جيتور', 'Jetour', 'جیٹور'], ['جيلي', 'Geely', 'جیلی'], ['جيب', 'Jeep', 'جیپ'],
+    ['إم جي', 'MG', 'ایم جی'], ['سوزوكي', 'Suzuki', 'سوزوکی'], ['هافال', 'Haval', 'حوال'], ['لوسيد', 'Lucid', 'لوسڈ'], ['سير', 'Ceer', 'سیر']];
+  const CAR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 11l1.5-4A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.9 1.4L18.8 11"/><path d="M3.5 11h17a.5.5 0 0 1 .5.5V16h-2.4M3 11.5V16h2.4M5.4 16h13.2"/><circle cx="7.2" cy="16.6" r="1.9"/><circle cx="16.8" cy="16.6" r="1.9"/><path d="M9.1 16.6h5.8"/></svg>';
+  const PLUS_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
   const COLORS = [['أبيض', '#FFFFFF'], ['أسود', '#151515'], ['فضي', '#C9CDD2'], ['رمادي', '#7D838A'], ['أحمر', '#C62828'], ['أزرق', '#1E63C9'], ['كحلي', '#1C2D4F'],
     ['بيج', '#D9C7A5'], ['بني', '#6D4C33'], ['أخضر', '#2E7D32'], ['ذهبي', '#C8A23C'], ['برتقالي', '#E8711A']];
   const typeHint = (k) => t('hint_' + k);
@@ -46,7 +53,7 @@
       const custRaw = LS.get('zq_customer', {});
       const cust = (custRaw && typeof custRaw === 'object' && !Array.isArray(custRaw)) ? custRaw : {};
       if (cust.customer && typeof cust.customer === 'object') Object.assign(S.customer, cust.customer);
-      if (cust.car && typeof cust.car === 'object') Object.assign(S.car, cust.car);
+      if (cust.car && typeof cust.car === 'object') S.car = P.sanitizeCar(cust.car); /* يطبّع «شفروليه» القديمة ويكمل model الغائب */
       const types = P.enabledTypes(store);
       const tableNo = parseInt(qs.get('table'), 10);
       /* رابط QR الطاولة يثبّت الطلب محليًا على طاولته: الرقم من الرابط ولا يغيّره الزبون */
@@ -412,10 +419,15 @@
       const car = S.car;
       const known = BRANDS.some((b) => b[0] === car.brand);
       const knownC = COLORS.some((x) => x[0] === car.color);
-      h += '<div class="field"><span>' + esc(t('carBrand')) + '</span><input class="inp" id="bq" placeholder="' + esc(t('brandSearchPh')) + '" autocomplete="off" style="margin-bottom:8px"><div class="brands" id="brands">' +
-        BRANDS.map((b) => '<button type="button" class="pill" data-b="' + esc(b[0]) + '" data-s="' + esc(norm(b[0] + ' ' + b[1])) + '" aria-pressed="' + (car.brand === b[0]) + '">' + esc(brandName(b)) + (ZQ.lang === 'ar' ? ' <small>' + esc(b[1]) + '</small>' : '') + '</button>').join('') +
-        '<button type="button" class="pill" data-b="_other" aria-pressed="' + (!!car.brand && !known) + '">' + esc(t('otherBrand')) + '</button></div>' +
+      const otherCard = '<button type="button" class="brand-card other" data-b="_other" aria-pressed="' + (!!car.brand && !known) + '" aria-label="' + esc(t('otherBrand') + ' — ' + t('writeBrand')) + '">' +
+        '<span class="bc-ic">' + PLUS_ICON + '</span><span class="bc-name">' + esc(t('otherBrand')) + '</span><span class="bc-sub">' + esc(t('otherBrandSub')) + '</span><span class="bc-check" aria-hidden="true">✓</span></button>';
+      h += '<div class="field"><span>' + esc(t('carBrand')) + '</span><input class="inp" id="bq" type="search" aria-label="' + esc(t('brandSearchPh')) + '" placeholder="' + esc(t('brandSearchPh')) + '" autocomplete="off" style="margin-bottom:8px">' +
+        '<div class="brands" id="brands" role="group" aria-label="' + esc(t('carBrand')) + '">' + otherCard +
+        BRANDS.map((b) => '<button type="button" class="brand-card" data-b="' + esc(b[0]) + '" data-s="' + esc(norm(b.join(' ') + (b[0] === 'شيفروليه' ? ' شفروليه' : ''))) + '" aria-pressed="' + (car.brand === b[0]) + '" aria-label="' + esc(brandName(b) + ' ' + brandSub(b)) + '">' +
+          '<span class="bc-ic">' + CAR_ICON + '</span><span class="bc-name">' + esc(brandName(b)) + '</span><span class="bc-sub">' + esc(brandSub(b)) + '</span><span class="bc-check" aria-hidden="true">✓</span></button>').join('') + '</div>' +
+        '<div class="brand-empty" id="bempty" style="display:none">' + esc(t('brandNoMatch')) + '</div>' +
         '<input class="inp" id="bother" placeholder="' + esc(t('writeBrand')) + '" maxlength="30" value="' + esc(!known ? car.brand : '') + '" style="margin-top:8px;' + (car.brand && !known ? '' : 'display:none') + '"></div>';
+      h += f('fmodel', esc(t('carModel')) + ' <small>(' + esc(t('optional')) + ')</small>', car.model, 'maxlength="30" autocomplete="off" placeholder="' + esc(t('carModelPh')) + '"');
       h += '<div class="field"><span>' + esc(t('carColor')) + '</span><div class="colors" id="ccol">' + COLORS.map((x) => '<button type="button" class="pill" data-c="' + x[0] + '" aria-pressed="' + (car.color === x[0]) + '"><span class="sw" style="background:' + x[1] + '"></span>' + esc(colorName(x[0])) + '</button>').join('') +
         '<button type="button" class="pill" data-c="_other" aria-pressed="' + (!!car.color && !knownC) + '">' + esc(t('otherColor')) + '</button></div>' +
         '<input class="inp" id="cother" placeholder="' + esc(t('writeColor')) + '" maxlength="30" value="' + esc(!knownC ? car.color : '') + '" style="margin-top:8px;' + (car.color && !knownC ? '' : 'display:none') + '"></div>';
@@ -441,14 +453,19 @@
     const cty = $('#ct-yes', box);
     if (cty) cty.onclick = () => { setTableConfirmed(); renderCart(); render(); };
     $$('[data-svc]', box).forEach((b) => b.onclick = () => serviceRequest(b.dataset.svc, b));
+    bind('fmodel', (v) => { S.car.model = v; });
     bind('fplate', (v) => { S.car.plate = v; });
     bind('onote', (v) => { S.note = v; });
     bind('bother', (v) => { S.car.brand = v.trim(); });
     bind('cother', (v) => { S.car.color = v.trim(); });
     const bq = $('#bq', box);
-    if (bq) bq.oninput = () => { const q = norm(bq.value); $$('#brands [data-s]', box).forEach((b) => { b.style.display = !q || b.dataset.s.includes(q) ? '' : 'none'; }); };
-    $$('#brands .pill', box).forEach((b) => b.onclick = () => {
-      $$('#brands .pill', box).forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true');
+    if (bq) bq.oninput = () => {
+      const q = norm(bq.value).trim(); let shown = 0;
+      $$('#brands [data-s]', box).forEach((b) => { const hit = !q || b.dataset.s.includes(q); b.style.display = hit ? '' : 'none'; if (hit) shown++; });
+      const be = $('#bempty', box); if (be) be.style.display = shown ? 'none' : '';
+    };
+    $$('#brands .brand-card', box).forEach((b) => b.onclick = () => {
+      $$('#brands .brand-card', box).forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true');
       const o = $('#bother', box);
       if (b.dataset.b === '_other') { o.style.display = ''; o.focus(); S.car.brand = o.value.trim(); } else { o.style.display = 'none'; S.car.brand = b.dataset.b; }
     });
@@ -476,7 +493,7 @@
     const o = { type: S.type, lang: ZQ.lang, items: S.cart.map((l) => ({ productId: l.productId, size: l.size, addons: l.addons, options: l.options, qty: l.qty, note: l.note })), note: S.note, coupon: couponInfo ? S.coupon : '' };
     o.customer = { name: S.customer.name, phone: S.customer.phone, address: S.type === 'delivery' ? S.customer.address : '' };
     if (S.type === 'tables') o.table = S.table;
-    if (S.type === 'curbside') o.car = { brand: S.car.brand, color: S.car.color, plate: S.car.plate };
+    if (S.type === 'curbside') o.car = { brand: S.car.brand, model: S.car.model, color: S.car.color, plate: S.car.plate };
     if (P.ASK_PAYMENT[S.type]) o.payment = S.payment;
     return o;
   }
@@ -498,7 +515,7 @@
     try {
       const res = await ZQ.api.createOrder(order);
       LS.set('zq_customer', { customer: { name: S.customer.name, phone: S.customer.phone, address: S.customer.address }, car: S.car, payment: S.payment });
-      const last = { key: res.key, secret: res.secret, no: res.no, type: S.type, ts: Date.now(), arrived: false };
+      const last = { key: res.key, secret: res.secret, no: res.no, type: S.type, ts: Date.now(), arrived: false, car: S.type === 'curbside' ? Object.assign({}, S.car) : null };
       if (S.type === 'curbside') LS.set('zq_last_order', last);
       S.cart = []; S.note = ''; couponInfo = null; S.coupon = ''; saveCart(); updateCartBar(); refreshBadges();
       renderDone(res, last, order);
@@ -543,7 +560,7 @@
     try {
       await ZQ.api.arrived(last.key, last.secret);
       last.arrived = true; LS.set('zq_last_order', last);
-      if (wrap) wrap.innerHTML = '<p class="arrived-ok">' + esc(t('arrivedOk')) + '</p><a class="btn wa block" target="_blank" rel="noopener" href="' + ZQ.waLink(store.whatsapp, t('arrivedWa', { no: last.no }) + (S.car.brand ? ' — ' + S.car.brand + ' ' + S.car.color : '')) + '">' + ZQ.WA_ICON + ' ' + esc(t('tellWaToo')) + '</a>';
+      if (wrap) wrap.innerHTML = '<p class="arrived-ok">' + esc(t('arrivedOk')) + '</p><a class="btn wa block" target="_blank" rel="noopener" href="' + ZQ.waLink(store.whatsapp, t('arrivedWa', { no: last.no }) + (((last.car || S.car).brand) ? ' — ' + P.carLabel(last.car || S.car, ZQ.lang) : '')) + '">' + ZQ.WA_ICON + ' ' + esc(t('tellWaToo')) + '</a>';
       ZQ.toast(t('arrivedToast'), 'ok');
       floatArrive();
     } catch (e) { btn.disabled = false; btn.textContent = t('arrived'); ZQ.toast(e.message, 'err'); }

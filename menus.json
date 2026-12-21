@@ -1596,5 +1596,48 @@
    "shared/library/shawarma.webp",
    "shared/library/zinger.webp"
   ]
+ },
+ {
+  "slug": "shabati-wa-shai-aziziyah",
+  "name": "شباتي وشاي",
+  "type": "cafe",
+  "city": "المدينة المنورة",
+  "area": "العزيزية",
+  "location": "https://maps.app.goo.gl/LcLKD9Cz39NDVC82A?g_st=iw",
+  "logo": "🫓",
+  "logoImage": "",
+  "color": "#2E7D32",
+  "products": 42,
+  "hasPrint": true,
+  "added": "2026-12-21",
+  "updated": "2026-12-21",
+  "visible": true,
+  "files": [
+   "shabati-wa-shai-aziziyah/admin.html",
+   "shabati-wa-shai-aziziyah/css/admin.css",
+   "shabati-wa-shai-aziziyah/css/app.css",
+   "shabati-wa-shai-aziziyah/css/print.css",
+   "shabati-wa-shai-aziziyah/fonts/fonts.css",
+   "shabati-wa-shai-aziziyah/index.html",
+   "shabati-wa-shai-aziziyah/js/admin.js",
+   "shabati-wa-shai-aziziyah/js/core.js",
+   "shabati-wa-shai-aziziyah/js/invoice.js",
+   "shabati-wa-shai-aziziyah/js/pricing.js",
+   "shabati-wa-shai-aziziyah/js/print.js",
+   "shabati-wa-shai-aziziyah/js/shop.js",
+   "shabati-wa-shai-aziziyah/js/vendor/qrcode.js",
+   "shabati-wa-shai-aziziyah/menu.json",
+   "shabati-wa-shai-aziziyah/print.html",
+   "shabati-wa-shai-aziziyah/sign.html",
+   "shared/fonts/Tajawal-Bold.woff2",
+   "shared/fonts/Tajawal-ExtraBold.woff2",
+   "shared/fonts/Tajawal-Medium.woff2",
+   "shared/fonts/Tajawal-Regular.woff2",
+   "shared/library/fries.webp",
+   "shared/library/karak.webp",
+   "shared/library/single-soda-can.webp",
+   "shared/library/tea.webp",
+   "shared/library/water.webp"
+  ]
  }
 ]

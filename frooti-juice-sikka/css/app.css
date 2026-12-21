@@ -274,6 +274,10 @@ main{max-width:var(--maxw);margin:0 auto;padding:4px 12px 120px}
 .brand-card:active{transform:scale(.97)}
 .brand-card .bc-ic{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--p-soft);color:var(--p-ink);flex:none}
 .brand-card .bc-ic svg{width:23px;height:23px}
+.brand-card .bc-logo{width:52px;height:34px;border-radius:10px;background:#fff;color:#222;padding:3px 5px;box-sizing:border-box}
+.brand-card .bc-logo svg{width:100%;height:100%;max-width:44px;max-height:28px}
+.brand-card .bc-logo img{max-width:44px;max-height:28px;object-fit:contain}
+.brand-card[aria-pressed="true"] .bc-logo{background:#fff;color:var(--p-ink)}
 .brand-card .bc-name{font-weight:700;font-size:13px;overflow-wrap:anywhere}
 .brand-card .bc-sub{font-size:10.5px;color:var(--muted);overflow-wrap:anywhere}
 .brand-card.other{border-style:dashed}

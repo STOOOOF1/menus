@@ -3,7 +3,7 @@
   'use strict';
   const { $, $$, esc, LS, P } = ZQ;
   const root = $('#adm');
-  const VERSION = '1.5.1';
+  const VERSION = '1.5.2';
   let menu = null, store = null, view = LS.get('zq_adm_view', 'home');
   let orders = [], serviceReqs = [], rev = '', known = null, knownSvc = null, arrivedSeen = {}, pollT = null, ordFilter = 'all', ordDays = 2, newCount = 0;
   const STATUS = { new: 'جديد', preparing: 'يُجهَّز', ready: 'جاهز', cancelled: 'ملغي' };

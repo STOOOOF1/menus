@@ -1735,5 +1735,46 @@
    "shared/library/onion-rings.webp",
    "shared/library/single-soda-can.webp"
   ]
+ },
+ {
+  "slug": "chefs-mix-shawarma-aziziyah",
+  "name": "شيفز مكس شورما",
+  "type": "restaurant",
+  "city": "المدينة المنورة",
+  "area": "العزيزية",
+  "location": "https://maps.app.goo.gl/mLVCMiGJAYDTe89f8?g_st=ac",
+  "logo": "🌯",
+  "logoImage": "",
+  "color": "#B03A2E",
+  "products": 9,
+  "hasPrint": true,
+  "added": "2026-12-21",
+  "updated": "2026-12-21",
+  "visible": true,
+  "files": [
+   "chefs-mix-shawarma-aziziyah/admin.html",
+   "chefs-mix-shawarma-aziziyah/css/admin.css",
+   "chefs-mix-shawarma-aziziyah/css/app.css",
+   "chefs-mix-shawarma-aziziyah/css/print.css",
+   "chefs-mix-shawarma-aziziyah/fonts/fonts.css",
+   "chefs-mix-shawarma-aziziyah/index.html",
+   "chefs-mix-shawarma-aziziyah/js/admin.js",
+   "chefs-mix-shawarma-aziziyah/js/core.js",
+   "chefs-mix-shawarma-aziziyah/js/invoice.js",
+   "chefs-mix-shawarma-aziziyah/js/pricing.js",
+   "chefs-mix-shawarma-aziziyah/js/print.js",
+   "chefs-mix-shawarma-aziziyah/js/shop.js",
+   "chefs-mix-shawarma-aziziyah/js/vendor/qrcode.js",
+   "chefs-mix-shawarma-aziziyah/menu.json",
+   "chefs-mix-shawarma-aziziyah/print.html",
+   "chefs-mix-shawarma-aziziyah/sign.html",
+   "shared/fonts/Tajawal-Bold.woff2",
+   "shared/fonts/Tajawal-ExtraBold.woff2",
+   "shared/fonts/Tajawal-Medium.woff2",
+   "shared/fonts/Tajawal-Regular.woff2",
+   "shared/library/shawarma-saroukh.webp",
+   "shared/library/shawarma.webp",
+   "shared/library/soda.webp"
+  ]
  }
 ]

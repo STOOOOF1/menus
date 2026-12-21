@@ -51,7 +51,8 @@
       closedNoOrder: 'المحل مغلق الآن، لا يمكن إرسال الطلب', sending: 'جارٍ إرسال الطلب…',
       tableNo: 'رقم الطاولة', name: 'الاسم', namePh: 'اسمك الكريم', phone: 'رقم الجوال',
       deliveryAddress: 'عنوان التوصيل', addressPh: 'الحي، الشارع، رقم المنزل، علامة مميزة', deliveryFee: 'رسوم التوصيل',
-      carBrand: 'شركة السيارة', brandSearchPh: 'ابحث: تويوتا، Kia…', otherBrand: 'أخرى…', writeBrand: 'اكتب اسم الشركة',
+      carBrand: 'اختر ماركة سيارتك', brandSearchPh: 'ابحث عن ماركة: تويوتا، Kia…', otherBrand: 'أخرى', otherBrandSub: 'إدخال حر', writeBrand: 'اكتب اسم الماركة',
+      carModel: 'موديل السيارة', carModelPh: 'مثال: كامري 2024', brandNoMatch: 'لا ماركة بهذا الاسم — اختر «أخرى» واكتبها بنفسك',
       carColor: 'لون السيارة', otherColor: '🎨 لون آخر', writeColor: 'اكتب اللون', plate: 'رقم اللوحة', platePh: 'مثال: أ ب ج 1234',
       example5: 'مثال: 5',
       doneTitle: 'تم استلام طلبك', doneSub: 'الإجمالي {total}. أرسل الطلب على واتساب المحل ليصلهم بالتفاصيل والفاتورة كاملة.',
@@ -94,7 +95,7 @@
       qrVatNumber: 'الرقم الضريبي', qrInvoice: 'فاتورة', qrBeforeVat: 'قبل الضريبة', qrVat: 'الضريبة', qrTotal: 'الإجمالي',
       errClosed: 'المتجر مغلق الآن، لا يستقبل طلبات', errChooseType: 'اختر نوع الطلب', errCartEmpty: 'السلة فارغة',
       errName: 'اكتب الاسم', errPhone: 'اكتب رقم جوال صحيح', errAddress: 'اكتب عنوان التوصيل',
-      errTable: 'رقم الطاولة غير صحيح', errBrand: 'اختر شركة السيارة', errColor: 'اختر لون السيارة',
+      errTable: 'رقم الطاولة غير صحيح', errBrand: 'اختر ماركة السيارة', errColor: 'اختر لون السيارة',
       errPayment: 'اختر طريقة الدفع', errQty: 'كمية غير صالحة', errMinOrder: 'الحد الأدنى لطلب التوصيل {amount}',
       errNoItem: 'صنف غير موجود', errUnavailable: '«{name}» غير متوفر حاليًا', errNoPrice: 'سعر «{name}» غير محدد',
       errBadSize: 'حجم غير صالح في «{name}»', errBadAddon: 'إضافة غير صالحة في «{name}»',
@@ -128,7 +129,8 @@
       closedNoOrder: 'We are closed now; orders cannot be sent', sending: 'Sending your order…',
       tableNo: 'Table number', name: 'Name', namePh: 'Your name', phone: 'Mobile number',
       deliveryAddress: 'Delivery address', addressPh: 'District, street, house number, landmark', deliveryFee: 'Delivery fee',
-      carBrand: 'Car brand', brandSearchPh: 'Search: Toyota, Kia…', otherBrand: 'Other…', writeBrand: 'Type the brand',
+      carBrand: 'Choose your car brand', brandSearchPh: 'Search brands: Toyota, Kia…', otherBrand: 'Other', otherBrandSub: 'Type it yourself', writeBrand: 'Type the brand',
+      carModel: 'Car model', carModelPh: 'e.g. Camry 2024', brandNoMatch: 'No brand with that name — choose “Other” and type it',
       carColor: 'Car color', otherColor: '🎨 Other color', writeColor: 'Type the color', plate: 'Plate number', platePh: 'e.g. ABC 1234',
       example5: 'e.g. 5',
       doneTitle: 'Order received', doneSub: 'Total {total}. Send the order to the shop on WhatsApp with full details and invoice.',
@@ -205,7 +207,8 @@
       closedNoOrder: 'دکان ابھی بند ہے، آرڈر نہیں بھیجا جا سکتا', sending: 'آرڈر بھیجا جا رہا ہے…',
       tableNo: 'ٹیبل نمبر', name: 'نام', namePh: 'آپ کا نام', phone: 'موبائل نمبر',
       deliveryAddress: 'ڈیلیوری کا پتہ', addressPh: 'محلہ، گلی، مکان نمبر، نشانی', deliveryFee: 'ڈیلیوری فیس',
-      carBrand: 'گاڑی کی کمپنی', brandSearchPh: 'تلاش: Toyota، Kia…', otherBrand: 'دیگر…', writeBrand: 'کمپنی کا نام لکھیں',
+      carBrand: 'اپنی گاڑی کی کمپنی منتخب کریں', brandSearchPh: 'کمپنی تلاش کریں: Toyota، Kia…', otherBrand: 'دیگر', otherBrandSub: 'خود لکھیں', writeBrand: 'کمپنی کا نام لکھیں',
+      carModel: 'گاڑی کا ماڈل', carModelPh: 'مثلاً: Camry 2024', brandNoMatch: 'اس نام کی کوئی کمپنی نہیں — «دیگر» منتخب کر کے خود لکھیں',
       carColor: 'گاڑی کا رنگ', otherColor: '🎨 اور رنگ', writeColor: 'رنگ لکھیں', plate: 'نمبر پلیٹ', platePh: 'مثلاً: ABC 1234',
       example5: 'مثلاً: 5',
       doneTitle: 'آپ کا آرڈر مل گیا', doneSub: 'مجموعی {total}۔ آرڈر مکمل تفصیل اور رسید کے ساتھ دکان کے واٹس ایپ پر بھیجیں۔',
@@ -503,6 +506,21 @@
     return d.slice(0, 16);
   }
 
+  /* سيارة الاستلام: {brand, model?, color, plate?} — الموديل اختياري، والطلبات القديمة
+     بلا model تعمل كما هي. «شفروليه» تهجئة قديمة محفوظة تُقبل وتُطبَّع إلى «شيفروليه». */
+  const OLD_CAR_BRANDS = { 'شفروليه': 'شيفروليه' };
+  function normalizeCarBrand(b) { const v = clip(b, 30); return OLD_CAR_BRANDS[v] || v; }
+  function sanitizeCar(car) {
+    const c = (car && typeof car === 'object') ? car : {};
+    return { brand: normalizeCarBrand(c.brand), model: clip(c.model, 30), color: clip(c.color, 30), plate: clip(c.plate, 12) };
+  }
+  /* سطر السيارة الموحد لواتساب والفاتورة: ماركة • موديل • لون • لوحة، والغائب يُحذف */
+  function carLabel(car, lang) {
+    if (!car) return '';
+    const c = sanitizeCar(car);
+    return [c.brand, c.model, c.color, c.plate ? t(lang, 'waPlate') + ' ' + c.plate : ''].filter(Boolean).join(' • ');
+  }
+
   /* تحقق كامل من الطلب: البيانات المطلوبة لكل نوع + إعادة الحساب. يعيد {ok, errors, clean, priced} */
   function validateOrder(menu, raw, opts) {
     opts = opts || {};
@@ -540,8 +558,7 @@
       else { clean.table = tn; clean.tableLabel = tableName(store, tn); }
     }
     if (type === 'curbside') {
-      const car = o.car || {};
-      clean.car = { brand: clip(car.brand, 30), color: clip(car.color, 30), plate: clip(car.plate, 12) };
+      clean.car = sanitizeCar(o.car);
       if (!clean.car.brand) errors.push(t(lang, 'errBrand'));
       if (!clean.car.color) errors.push(t(lang, 'errColor'));
     }
@@ -575,7 +592,7 @@
     if (order.customer && order.customer.phone) L.push('📞 ' + t(lang, 'waPhone') + ': ' + order.customer.phone);
     if (order.type === 'delivery') L.push('🏠 ' + t(lang, 'waAddress') + ': ' + order.customer.address);
     if (order.type === 'tables') L.push('🍽️ ' + t(lang, 'waTable') + ': *' + order.table + (order.tableLabel ? ' — ' + order.tableLabel : '') + '*');
-    if (order.car) L.push('🚗 ' + t(lang, 'waCar') + ': *' + [order.car.brand, order.car.color, order.car.plate ? t(lang, 'waPlate') + ' ' + order.car.plate : ''].filter(Boolean).join(' • ') + '*');
+    if (order.car) L.push('🚗 ' + t(lang, 'waCar') + ': *' + carLabel(order.car, lang) + '*');
     if (order.payment) L.push('💳 ' + t(lang, 'waPayment') + ': ' + (PAYMENT[order.payment] ? t(lang, 'pay_' + order.payment) : order.payment));
     L.push(bar);
     for (const l of priced.lines) {
@@ -605,7 +622,7 @@
   }
 
   const api = { VAT_RATE, vatRate, pricesIncludeVat, ORDER_TYPES, TYPE_ORDER, PAYMENT, ASK_PAYMENT, r2, clip, num, fmt, minPrice, isOrderable,
-    enabledTypes, enabledPayments, tablesConfig, tableName, tableDisplay, tableList, validTableNo, tableUrl, previewAllowed, validateService, serviceWhatsappText, unitPrice, checkCoupon, priceOrder, validateOrder, whatsappText, normPhone, choiceGroups, badgesOf,
+    enabledTypes, enabledPayments, normalizeCarBrand, sanitizeCar, carLabel, tablesConfig, tableName, tableDisplay, tableList, validTableNo, tableUrl, previewAllowed, validateService, serviceWhatsappText, unitPrice, checkCoupon, priceOrder, validateOrder, whatsappText, normPhone, choiceGroups, badgesOf,
     LANGS, LANG_NAMES, I18N, langOf, langEnabled, t, loc, currencyOf };
   G.ZQPricing = api;
 })(typeof globalThis !== 'undefined' ? globalThis : window);

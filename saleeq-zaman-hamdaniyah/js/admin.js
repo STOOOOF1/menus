@@ -3,7 +3,7 @@
   'use strict';
   const { $, $$, esc, LS, P } = ZQ;
   const root = $('#adm');
-  const VERSION = '1.5.0';
+  const VERSION = '1.5.1';
   let menu = null, store = null, view = LS.get('zq_adm_view', 'home');
   let orders = [], serviceReqs = [], rev = '', known = null, knownSvc = null, arrivedSeen = {}, pollT = null, ordFilter = 'all', ordDays = 2, newCount = 0;
   const STATUS = { new: 'جديد', preparing: 'يُجهَّز', ready: 'جاهز', cancelled: 'ملغي' };
@@ -280,7 +280,7 @@
     const waMsg = o.status === 'ready' ? 'مرحبًا ' + (c.name || '') + '، طلبك رقم #' + o.no + ' جاهز ✅' : 'مرحبًا ' + (c.name || '') + '، بخصوص طلبك رقم #' + o.no + ' من ' + (store.name || '');
     return '<article class="ord s-' + o.status + (o._fresh ? ' fresh' : '') + '" data-k="' + esc(o.key) + '"><div class="ord-h"><span class="ord-no">#' + o.no + '</span><span class="ttag">' + T.icon + ' ' + T.label + '</span><span class="stag s-' + o.status + '">' + STATUS[o.status] + '</span><span class="tm" title="' + new Date(o.createdAt).toLocaleString('ar-SA-u-nu-latn') + '">' + ZQ.clock(o.createdAt) + ' • ' + ZQ.timeAgo(o.createdAt) + '</span></div>' +
       '<div class="ord-b">' +
-      (o.car ? '<div class="carcard"><span class="cc" style="background:' + colorHex(o.car.color) + '"></span><div><div class="cb">' + esc(o.car.brand) + ' • ' + esc(o.car.color) + '</div>' + (o.car.plate ? '<div class="cp">لوحة ' + esc(o.car.plate) + '</div>' : '') + '</div>' + (o.arrived && o.status !== 'ready' && o.status !== 'cancelled' ? '<span class="arr">وصل 🚗</span>' : '') + '</div>' : '') +
+      (o.car ? '<div class="carcard"><span class="cc" style="background:' + colorHex(o.car.color) + '"></span><div><div class="cb">' + esc([P.normalizeCarBrand(o.car.brand), o.car.model, o.car.color].filter(Boolean).join(' • ')) + '</div>' + (o.car.plate ? '<div class="cp">لوحة ' + esc(o.car.plate) + '</div>' : '') + '</div>' + (o.arrived && o.status !== 'ready' && o.status !== 'cancelled' ? '<span class="arr">وصل 🚗</span>' : '') + '</div>' : '') +
       (o.table ? '<div class="tablecard">🍽️ طاولة ' + o.table + (o.tableLabel ? ' — ' + esc(o.tableLabel) : '') + '</div>' : '') +
       '<div class="cust"><span class="grow">👤 ' + esc(c.name || 'بدون اسم') + (c.phone ? ' <span style="color:var(--muted);direction:ltr;unicode-bidi:isolate">' + esc(c.phone) + '</span>' : '') + '</span>' +
       (c.phone ? '<a class="ic w" href="' + ZQ.waLink(intl, waMsg) + '" target="_blank" rel="noopener" aria-label="واتساب العميل">' + ZQ.WA_ICON + '</a><a class="ic" href="tel:' + esc(c.phone) + '" aria-label="اتصال">📞</a>' : '') + '</div>' +
@@ -605,7 +605,7 @@
       '<div class="acard"><h3>🟢 حالة المتجر</h3>' + sw('isOpen', store.isOpen !== false, 'المتجر مفتوح', 'عند الإغلاق يتصفح الزبون ولا يرسل طلبات') + '</div>' +
       '<div class="acard"><h3>🧾 أنواع الطلب</h3><p class="sub">ما تطفئه يختفي تمامًا من صفحة الزبون</p>' +
       sw('orderTypes.pickup', ot.pickup, T.pickup.icon + ' ' + T.pickup.label, 'الاسم والجوال') +
-      sw('orderTypes.curbside', ot.curbside, T.curbside.icon + ' الاستلام في السيارة', 'الشركة واللون واللوحة وزر «وصلت»') +
+      sw('orderTypes.curbside', ot.curbside, T.curbside.icon + ' الاستلام في السيارة', 'الماركة والموديل واللون واللوحة وزر «وصلت»') +
       (ot.curbside ? fld('curbsideNote', 'تعليمات الاستلام في السيارة', store.curbsideNote, 'maxlength="140" placeholder="اركن أمام المحل واضغط «وصلت»"') : '') +
       sw('orderTypes.dinein', ot.dinein, T.dinein.icon + ' ' + T.dinein.label, 'بالاسم فقط بلا رقم طاولة') +
       sw('orderTypes.tables', ot.tables, T.tables.icon + ' طلب من الطاولة', 'رقم الطاولة من رمز QR على كل طاولة') +

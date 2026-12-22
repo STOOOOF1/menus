@@ -1,5 +1,5 @@
 {
- "version": 271,
+ "version": 272,
  "style": "I will send you menu items one by one. For EACH one, create ONE square 1:1 photorealistic food photograph for a restaurant menu app, all in one consistent series style: 45-degree three-quarter angle; the dish centered and fully visible with generous empty margin on all sides (it will be cropped both to a square and to a 16:11 rectangle); plain seamless warm off-white background (#F3EEE6) with no table texture; soft natural daylight from the left and a gentle soft shadow; sharp focus on the food; appetizing, realistic portion as served in a casual Saudi restaurant; simple white ceramic tableware unless the description names another vessel. Catalogue code: in the bottom-right corner write ONLY the item code given (for example #64), very small (about 2% of the image height), in a thin light warm-grey sans-serif (#B5ABA0), like a discreet number in a professional photo catalogue; it sits on the empty background, never on the food. Apart from that code: NO other text, NO letters, NO logos, NO brand names, NO watermarks, NO hands or people, no extra props or garnish beyond what is described.",
  "size": 800,
  "items": [
@@ -3701,6 +3701,58 @@
    "ready": true,
    "group": "chefs-mix",
    "file": "shawarma-tortilla-small.webp"
+  },
+  {
+   "n": 201,
+   "id": "chicken-nuggets-cheese-regular",
+   "name": "مسحب دجاج جبنة عادي",
+   "tier": 3,
+   "match": "مسحب.*جبنة.*عادي|مسحب.*جبن.*عادي",
+   "exclude": "حراق",
+   "prompt": "",
+   "verify": true,
+   "ready": true,
+   "group": "chicken",
+   "file": "chicken-nuggets-cheese-regular.webp"
+  },
+  {
+   "n": 202,
+   "id": "chicken-nuggets-cheese-spicy",
+   "name": "مسحب دجاج جبنة حراق",
+   "tier": 3,
+   "match": "مسحب.*جبنة.*حراق|مسحب.*جبن.*حراق",
+   "exclude": "",
+   "prompt": "",
+   "verify": true,
+   "ready": true,
+   "group": "chicken",
+   "file": "chicken-nuggets-cheese-spicy.webp"
+  },
+  {
+   "n": 203,
+   "id": "chicken-fillet-5pcs",
+   "name": "فيليه دجاج 5 قطع",
+   "tier": 3,
+   "match": "فيليه دجاج",
+   "exclude": "ساندويتش|ساندوتش|برجر",
+   "prompt": "",
+   "verify": true,
+   "ready": true,
+   "group": "chicken",
+   "file": "chicken-fillet-5pcs.webp"
+  },
+  {
+   "n": 204,
+   "id": "shrimp-sandwich",
+   "name": "ساندويتش جمبري",
+   "tier": 3,
+   "match": "ساندويتش جمبري|ساندوتش جمبري",
+   "exclude": "",
+   "prompt": "",
+   "verify": true,
+   "ready": true,
+   "group": "chicken",
+   "file": "shrimp-sandwich.webp"
   }
  ],
  "groups": {

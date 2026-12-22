@@ -48,7 +48,7 @@
    "colorMode": "brand"
   },
   "coupons": [],
-  "dataVersion": 1,
+  "dataVersion": 2,
   "languages": {
    "en": true,
    "ur": true
@@ -103,7 +103,7 @@
    "emoji": "🌯",
    "image": "../shared/library/shawarma.webp",
    "available": true,
-   "needsReview": true,
+   "needsReview": false,
    "order": 1
   },
   {
@@ -538,7 +538,7 @@
    "emoji": "🌯",
    "image": "../shared/library/fries.webp",
    "available": true,
-   "needsReview": true,
+   "needsReview": false,
    "order": 14
   },
   {
@@ -691,7 +691,7 @@
    "emoji": "🧃",
    "image": "../shared/library/cocktail.webp",
    "available": true,
-   "needsReview": true,
+   "needsReview": false,
    "order": 17
   }
  ]

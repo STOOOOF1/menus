@@ -1,0 +1,250 @@
+{
+ "store": {
+  "name": "حلب كافيه والعصائر",
+  "nameEn": "Aleppo Cafe and Juices",
+  "nameUr": "حلب کیفے اور جوس",
+  "tagline": "شارع الإمام البخاري، حي العزيزية، الدفاع، المدينة المنورة 42374",
+  "logo": "☕",
+  "logoImage": "",
+  "currency": "ر.س",
+  "pricesIncludeVat": true,
+  "vatRate": 15,
+  "whatsapp": "966548887172",
+  "location": "",
+  "hours": "",
+  "siteUrl": "https://stoooof1.github.io/menus/aleppo-cafe-bukhari/",
+  "primaryColor": "#6F4E37",
+  "colorPreset": "",
+  "font": "tajawal",
+  "theme": "cafe",
+  "isOpen": true,
+  "notice": "تنبيه: هذه معاينة تجريبية؛ الأصناف والأسعار تجريبية تقريبية بانتظار منيو المحل الحقيقي وأسعاره المؤكدة، والحفظ والطلبات محاكاة في متصفح الزائر ولا تصل المحل فعليًا.",
+  "deliveryFee": 0,
+  "minOrder": 0,
+  "orderTypes": {
+   "delivery": false,
+   "pickup": true,
+   "dinein": true,
+   "tables": false,
+   "curbside": true
+  },
+  "tables": {
+   "count": 0
+  },
+  "paymentMethods": {
+   "cash": true,
+   "card": true
+  },
+  "curbsideNote": "اركن أمام المحل واضغط «وصلت» ونطلع لك الطلب",
+  "print": {
+   "format": "a4",
+   "columns": 0,
+   "showImages": true,
+   "showCalories": false,
+   "showPrices": true
+  },
+  "qr": {
+   "kind": "cashier",
+   "invite": "امسح الرمز واطلب من جوالك",
+   "colorMode": "brand"
+  },
+  "coupons": [],
+  "dataVersion": 1,
+  "languages": {
+   "en": true,
+   "ur": true
+  }
+ },
+ "categories": [
+  {
+   "id": "hot-coffee",
+   "name": "قهوة ساخنة",
+   "nameEn": "Hot Coffee",
+   "nameUr": "گرم کافی",
+   "icon": "☕",
+   "order": 1
+  },
+  {
+   "id": "iced-coffee",
+   "name": "قهوة باردة",
+   "nameEn": "Iced Coffee",
+   "nameUr": "آئس کافی",
+   "icon": "🧊",
+   "order": 2
+  },
+  {
+   "id": "tea",
+   "name": "شاي",
+   "nameEn": "Tea",
+   "nameUr": "چائے",
+   "icon": "🍵",
+   "order": 3
+  },
+  {
+   "id": "juices",
+   "name": "عصائر طازجة",
+   "nameEn": "Fresh Juices",
+   "nameUr": "تازہ جوس",
+   "icon": "🍊",
+   "order": 4
+  }
+ ],
+ "products": [
+  {
+   "id": "espresso",
+   "categoryId": "hot-coffee",
+   "name": "إسبريسو",
+   "nameEn": "Espresso",
+   "nameUr": "ایسپریسو",
+   "price": 8,
+   "description": "جرعة إسبريسو مركزة في فنجان صغير. صنف تجريبي للمعاينة، والسعر تقريبي بانتظار تأكيد المحل.",
+   "descEn": "Trial preview item; approximate price pending shop confirmation.",
+   "descUr": "آزمائشی آئٹم؛ قیمت دکان کی تصدیق تک تقریبی ہے۔",
+   "image": "../shared/library/espresso.webp",
+   "available": true
+  },
+  {
+   "id": "hot-latte",
+   "categoryId": "hot-coffee",
+   "name": "لاتيه حار",
+   "nameEn": "Hot Latte",
+   "nameUr": "گرم لیٹے",
+   "price": 14,
+   "description": "قهوة بالحليب المبخر في كوب. صنف تجريبي للمعاينة، والسعر تقريبي بانتظار تأكيد المحل.",
+   "descEn": "Trial preview item; approximate price pending shop confirmation.",
+   "descUr": "آزمائشی آئٹم؛ قیمت دکان کی تصدیق تک تقریبی ہے۔",
+   "image": "../shared/library/coffee.webp",
+   "available": true
+  },
+  {
+   "id": "spanish-latte",
+   "categoryId": "iced-coffee",
+   "name": "سبانش لاتيه بارد",
+   "nameEn": "Iced Spanish Latte",
+   "nameUr": "آئس اسپینش لیٹے",
+   "price": 16,
+   "description": "لاتيه بارد بالحليب المكثف والثلج. صنف تجريبي للمعاينة، والسعر تقريبي بانتظار تأكيد المحل.",
+   "descEn": "Trial preview item; approximate price pending shop confirmation.",
+   "descUr": "آزمائشی آئٹم؛ قیمت دکان کی تصدیق تک تقریبی ہے۔",
+   "image": "../shared/library/spanish-latte.webp",
+   "available": true
+  },
+  {
+   "id": "iced-latte",
+   "categoryId": "iced-coffee",
+   "name": "آيس لاتيه",
+   "nameEn": "Iced Latte",
+   "nameUr": "آئس لیٹے",
+   "price": 15,
+   "description": "قهوة باردة بالحليب والثلج. صنف تجريبي للمعاينة، والسعر تقريبي بانتظار تأكيد المحل.",
+   "descEn": "Trial preview item; approximate price pending shop confirmation.",
+   "descUr": "آزمائشی آئٹم؛ قیمت دکان کی تصدیق تک تقریبی ہے۔",
+   "image": "../shared/library/iced-coffee.webp",
+   "available": true
+  },
+  {
+   "id": "karak-tea",
+   "categoryId": "tea",
+   "name": "شاي كرك",
+   "nameEn": "Karak Tea",
+   "nameUr": "کرک چائے",
+   "price": 7,
+   "description": "شاي بالحليب والبهارات. صنف تجريبي للمعاينة، والسعر تقريبي بانتظار تأكيد المحل.",
+   "descEn": "Trial preview item; approximate price pending shop confirmation.",
+   "descUr": "آزمائشی آئٹم؛ قیمت دکان کی تصدیق تک تقریبی ہے۔",
+   "image": "../shared/library/karak.webp",
+   "available": true
+  },
+  {
+   "id": "red-tea-mint",
+   "categoryId": "tea",
+   "name": "شاي أحمر بالنعناع",
+   "nameEn": "Red Tea with Mint",
+   "nameUr": "پودینے والی سرخ چائے",
+   "price": 5,
+   "description": "شاي أحمر يقدم مع النعناع. صنف تجريبي للمعاينة، والسعر تقريبي بانتظار تأكيد المحل.",
+   "descEn": "Trial preview item; approximate price pending shop confirmation.",
+   "descUr": "آزمائشی آئٹم؛ قیمت دکان کی تصدیق تک تقریبی ہے۔",
+   "image": "../shared/library/tea.webp",
+   "available": true
+  },
+  {
+   "id": "orange-juice",
+   "categoryId": "juices",
+   "name": "عصير برتقال",
+   "nameEn": "Orange Juice",
+   "nameUr": "مالٹے کا جوس",
+   "price": 12,
+   "description": "عصير برتقال طازج. صنف تجريبي للمعاينة، والسعر تقريبي بانتظار تأكيد المحل.",
+   "descEn": "Trial preview item; approximate price pending shop confirmation.",
+   "descUr": "آزمائشی آئٹم؛ قیمت دکان کی تصدیق تک تقریبی ہے۔",
+   "image": "../shared/library/orange.webp",
+   "available": true
+  },
+  {
+   "id": "mango-juice",
+   "categoryId": "juices",
+   "name": "عصير مانجو",
+   "nameEn": "Mango Juice",
+   "nameUr": "آم کا جوس",
+   "price": 14,
+   "description": "عصير مانجو طازج. صنف تجريبي للمعاينة، والسعر تقريبي بانتظار تأكيد المحل.",
+   "descEn": "Trial preview item; approximate price pending shop confirmation.",
+   "descUr": "آزمائشی آئٹم؛ قیمت دکان کی تصدیق تک تقریبی ہے۔",
+   "image": "../shared/library/mango.webp",
+   "available": true
+  },
+  {
+   "id": "avocado-juice",
+   "categoryId": "juices",
+   "name": "عصير أفوكادو",
+   "nameEn": "Avocado Juice",
+   "nameUr": "ایوکاڈو جوس",
+   "price": 18,
+   "description": "عصير أفوكادو بالعسل والمكسرات. صنف تجريبي للمعاينة، والسعر تقريبي بانتظار تأكيد المحل.",
+   "descEn": "Trial preview item; approximate price pending shop confirmation.",
+   "descUr": "آزمائشی آئٹم؛ قیمت دکان کی تصدیق تک تقریبی ہے۔",
+   "image": "../shared/library/avocado.webp",
+   "available": true
+  },
+  {
+   "id": "strawberry-juice",
+   "categoryId": "juices",
+   "name": "عصير فراولة",
+   "nameEn": "Strawberry Juice",
+   "nameUr": "اسٹرابیری جوس",
+   "price": 14,
+   "description": "عصير فراولة طازج. صنف تجريبي للمعاينة، والسعر تقريبي بانتظار تأكيد المحل.",
+   "descEn": "Trial preview item; approximate price pending shop confirmation.",
+   "descUr": "آزمائشی آئٹم؛ قیمت دکان کی تصدیق تک تقریبی ہے۔",
+   "image": "../shared/library/strawberry.webp",
+   "available": true
+  },
+  {
+   "id": "lemon-mint-juice",
+   "categoryId": "juices",
+   "name": "عصير ليمون بالنعناع",
+   "nameEn": "Lemon Mint Juice",
+   "nameUr": "لیموں پودینہ جوس",
+   "price": 11,
+   "description": "عصير ليمون بالنعناع والثلج. صنف تجريبي للمعاينة، والسعر تقريبي بانتظار تأكيد المحل.",
+   "descEn": "Trial preview item; approximate price pending shop confirmation.",
+   "descUr": "آزمائشی آئٹم؛ قیمت دکان کی تصدیق تک تقریبی ہے۔",
+   "image": "../shared/library/lemon-mint.webp",
+   "available": true
+  },
+  {
+   "id": "pomegranate-juice",
+   "categoryId": "juices",
+   "name": "عصير رمان",
+   "nameEn": "Pomegranate Juice",
+   "nameUr": "انار کا جوس",
+   "price": 15,
+   "description": "عصير رمان طازج. صنف تجريبي للمعاينة، والسعر تقريبي بانتظار تأكيد المحل.",
+   "descEn": "Trial preview item; approximate price pending shop confirmation.",
+   "descUr": "آزمائشی آئٹم؛ قیمت دکان کی تصدیق تک تقریبی ہے۔",
+   "image": "../shared/library/pomegranate.webp",
+   "available": true
+  }
+ ]
+}

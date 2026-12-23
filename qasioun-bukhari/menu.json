@@ -1,0 +1,271 @@
+{
+ "store": {
+  "name": "مطعم قاسيون",
+  "nameEn": "Qasioun Restaurant",
+  "nameUr": "قاسیون ریستورنٹ",
+  "tagline": "الإمام البخاري، حي الدفاع، المدينة المنورة 42375",
+  "logo": "🍢",
+  "logoImage": "",
+  "currency": "ر.س",
+  "pricesIncludeVat": true,
+  "vatRate": 15,
+  "whatsapp": "966543375888",
+  "location": "",
+  "hours": "يوميًا: 06:00 – 03:00",
+  "siteUrl": "https://stoooof1.github.io/menus/qasioun-bukhari/",
+  "primaryColor": "#7A2E1F",
+  "colorPreset": "",
+  "font": "tajawal",
+  "theme": "restaurant",
+  "isOpen": true,
+  "notice": "تنبيه: هذه معاينة تجريبية؛ الأصناف سورية تجريبية والأسعار تقريبية بانتظار منيو المحل الحقيقي وأسعاره المؤكدة، وتُستبدل بها قبل الاعتماد.",
+  "deliveryFee": 0,
+  "minOrder": 0,
+  "orderTypes": {
+   "delivery": false,
+   "pickup": true,
+   "dinein": true,
+   "tables": false,
+   "curbside": true
+  },
+  "tables": {
+   "count": 0
+  },
+  "paymentMethods": {
+   "cash": true,
+   "card": true
+  },
+  "curbsideNote": "اركن أمام المحل واضغط «وصلت» ونطلع لك الطلب",
+  "print": {
+   "format": "a4",
+   "columns": 0,
+   "showImages": true,
+   "showCalories": false,
+   "showPrices": true
+  },
+  "qr": {
+   "kind": "cashier",
+   "invite": "امسح الرمز واطلب من جوالك",
+   "colorMode": "brand"
+  },
+  "coupons": [],
+  "dataVersion": 1,
+  "languages": {
+   "en": true,
+   "ur": true
+  }
+ },
+ "categories": [
+  {
+   "id": "grills",
+   "name": "المشويات",
+   "nameEn": "Grills",
+   "nameUr": "گرل",
+   "icon": "🍢",
+   "order": 1
+  },
+  {
+   "id": "shawarma",
+   "name": "الشاورما",
+   "nameEn": "Shawarma",
+   "nameUr": "شاورما",
+   "icon": "🌯",
+   "order": 2
+  },
+  {
+   "id": "breakfast",
+   "name": "الفطور",
+   "nameEn": "Breakfast",
+   "nameUr": "ناشتہ",
+   "icon": "🍳",
+   "order": 3
+  },
+  {
+   "id": "appetizers",
+   "name": "المقبلات",
+   "nameEn": "Appetizers",
+   "nameUr": "اسٹارٹرز",
+   "icon": "🥣",
+   "order": 4
+  },
+  {
+   "id": "drinks",
+   "name": "المشروبات",
+   "nameEn": "Drinks",
+   "nameUr": "مشروبات",
+   "icon": "🥤",
+   "order": 5
+  }
+ ],
+ "products": [
+  {
+   "id": "kebab-meat",
+   "categoryId": "grills",
+   "name": "نفر كباب لحم",
+   "nameEn": "Meat Kebab Platter",
+   "nameUr": "گوشت کباب پلیٹر",
+   "price": 28,
+   "description": "أسياخ كباب لحم مشوية مع الخبز والبصل والبقدونس — صنف تجريبي والسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/kebab-meat-nafar.webp",
+   "available": true,
+   "needsReview": false,
+   "order": 1
+  },
+  {
+   "id": "kebab-chicken",
+   "categoryId": "grills",
+   "name": "نفر كباب دجاج",
+   "nameEn": "Chicken Kebab Platter",
+   "nameUr": "چکن کباب پلیٹر",
+   "price": 24,
+   "description": "أسياخ كباب دجاج مشوية مع الخبز والبصل والبقدونس — صنف تجريبي والسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/kebab-chicken-nafar.webp",
+   "available": true,
+   "needsReview": false,
+   "order": 2
+  },
+  {
+   "id": "shish-tawook",
+   "categoryId": "grills",
+   "name": "نفر شيش طاووق",
+   "nameEn": "Shish Tawook Platter",
+   "nameUr": "شیش طاؤق پلیٹر",
+   "price": 26,
+   "description": "قطع دجاج متبلة مشوية مع الخبز والثومية — صنف تجريبي والسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/shish-tawook-nafar.webp",
+   "available": true,
+   "needsReview": false,
+   "order": 3
+  },
+  {
+   "id": "mixed-grill",
+   "categoryId": "grills",
+   "name": "نفر مشويات مشكلة",
+   "nameEn": "Mixed Grill Platter",
+   "nameUr": "مکس گرل پلیٹر",
+   "price": 38,
+   "description": "تشكيلة مشويات لحم ودجاج مع الخبز والبصل والبقدونس — صنف تجريبي والسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/mixed-grill-nafar.webp",
+   "available": true,
+   "needsReview": false,
+   "order": 4
+  },
+  {
+   "id": "shawarma-chicken-sandwich",
+   "categoryId": "shawarma",
+   "name": "ساندوتش شاورما دجاج",
+   "nameEn": "Chicken Shawarma Sandwich",
+   "nameUr": "چکن شاورما سینڈوچ",
+   "price": 8,
+   "description": "لفافة شاورما دجاج بالثومية والمخلل — صنف تجريبي والسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/shawarma.webp",
+   "available": true,
+   "needsReview": false,
+   "order": 1
+  },
+  {
+   "id": "shawarma-saroukh",
+   "categoryId": "shawarma",
+   "name": "صاروخ شاورما دجاج",
+   "nameEn": "Chicken Shawarma Saroukh",
+   "nameUr": "چکن شاورما صاروخ",
+   "price": 13,
+   "description": "لفافة شاورما دجاج كبيرة بالثومية والمخلل — صنف تجريبي والسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/shawarma-saroukh.webp",
+   "available": true,
+   "needsReview": false,
+   "order": 2
+  },
+  {
+   "id": "falafel-sandwich",
+   "categoryId": "breakfast",
+   "name": "ساندوتش فلافل",
+   "nameEn": "Falafel Sandwich",
+   "nameUr": "فلافل سینڈوچ",
+   "price": 6,
+   "description": "لفافة فلافل مع الخضار والطحينة — صنف تجريبي والسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/falafel-sandwich.webp",
+   "available": true,
+   "needsReview": false,
+   "order": 1
+  },
+  {
+   "id": "foul-plate",
+   "categoryId": "breakfast",
+   "name": "صحن فول",
+   "nameEn": "Foul Plate",
+   "nameUr": "فول پلیٹ",
+   "price": 9,
+   "description": "فول بزيت الزيتون والطماطم مع الخبز — صنف تجريبي والسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/foul.webp",
+   "available": true,
+   "needsReview": false,
+   "order": 2
+  },
+  {
+   "id": "shakshuka",
+   "categoryId": "breakfast",
+   "name": "شكشوكة",
+   "nameEn": "Shakshuka",
+   "nameUr": "شکشوکا",
+   "price": 12,
+   "description": "بيض مطهو مع الطماطم يقدم مع الخبز — صنف تجريبي والسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/shakshuka.webp",
+   "available": true,
+   "needsReview": false,
+   "order": 3
+  },
+  {
+   "id": "zaatar-fateer",
+   "categoryId": "breakfast",
+   "name": "فطيرة زعتر",
+   "nameEn": "Zaatar Fateer",
+   "nameUr": "زعتر فطیرہ",
+   "price": 7,
+   "description": "فطيرة مخبوزة بالزعتر وزيت الزيتون — صنف تجريبي والسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/fateer-zaatar.webp",
+   "available": true,
+   "needsReview": false,
+   "order": 4
+  },
+  {
+   "id": "hummus-plate",
+   "categoryId": "appetizers",
+   "name": "صحن حمص",
+   "nameEn": "Hummus Plate",
+   "nameUr": "حمص پلیٹ",
+   "price": 10,
+   "description": "حمص بزيت الزيتون يقدم مع الخبز — صنف تجريبي والسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/hummus.webp",
+   "available": true,
+   "needsReview": false,
+   "order": 1
+  },
+  {
+   "id": "mutabal-plate",
+   "categoryId": "appetizers",
+   "name": "صحن متبل",
+   "nameEn": "Mutabal Plate",
+   "nameUr": "متبل پلیٹ",
+   "price": 10,
+   "description": "متبل باذنجان بزيت الزيتون يقدم مع الخبز — صنف تجريبي والسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/mutabal.webp",
+   "available": true,
+   "needsReview": false,
+   "order": 2
+  },
+  {
+   "id": "lemon-mint",
+   "categoryId": "drinks",
+   "name": "عصير ليمون نعناع",
+   "nameEn": "Lemon Mint Juice",
+   "nameUr": "لیموں پودینہ جوس",
+   "price": 10,
+   "description": "عصير ليمون بالنعناع يقدم باردًا — صنف تجريبي والسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/lemon-mint.webp",
+   "available": true,
+   "needsReview": false,
+   "order": 1
+  }
+ ]
+}

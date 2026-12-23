@@ -1,0 +1,238 @@
+{
+ "store": {
+  "name": "مطعم المعلم البخاري",
+  "nameEn": "Almoallim Bukhari Restaurant",
+  "nameUr": "المعلم بخاری ریستورنٹ",
+  "tagline": "شارع الإمام البخاري، حي الدفاع، المدينة المنورة 42374",
+  "logo": "🍗",
+  "logoImage": "",
+  "currency": "ر.س",
+  "pricesIncludeVat": true,
+  "vatRate": 15,
+  "whatsapp": "966551923100",
+  "location": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%A8%D8%AE%D8%A7%D8%B1%D9%8A%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85%20%D8%A7%D9%84%D8%A8%D8%AE%D8%A7%D8%B1%D9%8A%20%D8%AD%D9%8A%20%D8%A7%D9%84%D8%AF%D9%81%D8%A7%D8%B9%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9%2042374",
+  "hours": "يوميًا: 09:00 – 01:00",
+  "siteUrl": "https://stoooof1.github.io/menus/almoallim-bukhari-defa/",
+  "primaryColor": "#9C3D1E",
+  "colorPreset": "",
+  "font": "tajawal",
+  "theme": "restaurant",
+  "isOpen": true,
+  "notice": "تنبيه: الأصناف والأسعار في هذه المعاينة تجريبية تقريبية بانتظار منيو المحل الحقيقي وأسعاره المؤكدة.",
+  "deliveryFee": 0,
+  "minOrder": 0,
+  "orderTypes": {
+   "delivery": false,
+   "pickup": true,
+   "dinein": true,
+   "tables": false,
+   "curbside": true
+  },
+  "tables": {
+   "count": 0
+  },
+  "paymentMethods": {
+   "cash": true,
+   "card": true
+  },
+  "curbsideNote": "اركن أمام المحل واضغط «وصلت» ونطلع لك الطلب",
+  "print": {
+   "format": "a4",
+   "columns": 0,
+   "showImages": true,
+   "showCalories": false,
+   "showPrices": true
+  },
+  "qr": {
+   "kind": "cashier",
+   "invite": "امسح الرمز واطلب من جوالك",
+   "colorMode": "brand"
+  },
+  "coupons": [],
+  "dataVersion": 1,
+  "languages": {
+   "en": true,
+   "ur": true
+  }
+ },
+ "categories": [
+  {
+   "id": "mains",
+   "name": "الأطباق الرئيسية",
+   "nameEn": "Main Dishes",
+   "nameUr": "مرکزی کھانے",
+   "icon": "🍗",
+   "order": 1
+  },
+  {
+   "id": "idam",
+   "name": "الإيدامات",
+   "nameEn": "Idam Stews",
+   "nameUr": "ایدام",
+   "icon": "🍲",
+   "order": 2
+  },
+  {
+   "id": "salads",
+   "name": "السلطات",
+   "nameEn": "Salads",
+   "nameUr": "سلاد",
+   "icon": "🥗",
+   "order": 3
+  },
+  {
+   "id": "drinks",
+   "name": "المشروبات",
+   "nameEn": "Drinks",
+   "nameUr": "مشروبات",
+   "icon": "🥤",
+   "order": 4
+  }
+ ],
+ "products": [
+  {
+   "id": "quarter-shawaya-rice",
+   "categoryId": "mains",
+   "name": "ربع شواية مع الرز",
+   "nameEn": "Quarter Shawaya Chicken with Rice",
+   "nameUr": "چوتھائی شوایہ چکن چاول کے ساتھ",
+   "price": 18,
+   "description": "ربع دجاج شواية يقدم مع الرز — صنف تجريبي — السعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/quarter-shawaya-rice.webp",
+   "available": true,
+   "order": 1
+  },
+  {
+   "id": "charcoal-chicken-rice",
+   "categoryId": "mains",
+   "name": "نصف دجاج مشوي على الفحم مع رز",
+   "nameEn": "Half Charcoal-Grilled Chicken with Rice",
+   "nameUr": "آدھا کوئلے پر بھنا چکن چاول کے ساتھ",
+   "price": 24,
+   "description": "نصف دجاج مشوي على الفحم يقدم مع الرز — صنف تجريبي — السعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/grilled-chicken.webp",
+   "available": true,
+   "order": 2
+  },
+  {
+   "id": "chicken-bukhari-rice",
+   "categoryId": "mains",
+   "name": "دجاج رز بخاري",
+   "nameEn": "Chicken Bukhari Rice",
+   "nameUr": "چکن بخاری چاول",
+   "price": 20,
+   "description": "دجاج مع رز بخاري — صنف تجريبي — السعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/chicken-bukhari-rice.webp",
+   "available": true,
+   "order": 3
+  },
+  {
+   "id": "meat-bukhari-rice",
+   "categoryId": "mains",
+   "name": "نفر لحم بخاري",
+   "nameEn": "Meat Bukhari Rice (Single Serving)",
+   "nameUr": "گوشت بخاری چاول (ایک نفر)",
+   "price": 45,
+   "description": "نفر لحم مع رز بخاري — صنف تجريبي — السعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/meat-bukhari-rice.webp",
+   "available": true,
+   "order": 4
+  },
+  {
+   "id": "chicken-kabsa",
+   "categoryId": "mains",
+   "name": "كبسة دجاج",
+   "nameEn": "Chicken Kabsa",
+   "nameUr": "چکن کبسہ",
+   "price": 20,
+   "description": "كبسة رز مع دجاج — صنف تجريبي — السعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/kabsa.webp",
+   "available": true,
+   "order": 5
+  },
+  {
+   "id": "lamb-mandi",
+   "categoryId": "mains",
+   "name": "نفر لحم مندي",
+   "nameEn": "Lamb Mandi (Single Serving)",
+   "nameUr": "گوشت مندی (ایک نفر)",
+   "price": 45,
+   "description": "نفر لحم مندي مع الرز — صنف تجريبي — السعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/lamb-mandi.webp",
+   "available": true,
+   "order": 6
+  },
+  {
+   "id": "mixed-vegetable-idam",
+   "categoryId": "idam",
+   "name": "إيدام مشكل خضار",
+   "nameEn": "Mixed Vegetable Idam",
+   "nameUr": "مکس سبزی ایدام",
+   "price": 10,
+   "description": "إيدام مشكل خضار — صنف تجريبي — السعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/mixed-vegetable-idam.webp",
+   "available": true,
+   "order": 1
+  },
+  {
+   "id": "okra-idam",
+   "categoryId": "idam",
+   "name": "إيدام بامية",
+   "nameEn": "Okra Idam",
+   "nameUr": "بھنڈی ایدام",
+   "price": 10,
+   "description": "إيدام بامية — صنف تجريبي — السعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/okra-idam.webp",
+   "available": true,
+   "order": 2
+  },
+  {
+   "id": "green-salad",
+   "categoryId": "salads",
+   "name": "سلطة خضار",
+   "nameEn": "Green Salad",
+   "nameUr": "سبز سلاد",
+   "price": 5,
+   "description": "سلطة خضار طازجة — صنف تجريبي — السعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/green-salad.webp",
+   "available": true,
+   "order": 1
+  },
+  {
+   "id": "tahini-salad",
+   "categoryId": "salads",
+   "name": "سلطة طحينة",
+   "nameEn": "Tahini Salad",
+   "nameUr": "طحینہ سلاد",
+   "price": 5,
+   "description": "سلطة طحينة — صنف تجريبي — السعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/tahini-salad.webp",
+   "available": true,
+   "order": 2
+  },
+  {
+   "id": "soda",
+   "categoryId": "drinks",
+   "name": "مشروب غازي",
+   "nameEn": "Soft Drink",
+   "nameUr": "سافٹ ڈرنک",
+   "price": 3,
+   "description": "مشروب غازي بارد — صنف تجريبي — السعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/soda.webp",
+   "available": true,
+   "order": 1
+  },
+  {
+   "id": "laban",
+   "categoryId": "drinks",
+   "name": "لبن",
+   "nameEn": "Laban",
+   "nameUr": "لبن",
+   "price": 3,
+   "description": "لبن بارد — صنف تجريبي — السعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/laban.webp",
+   "available": true,
+   "order": 2
+  }
+ ]
+}

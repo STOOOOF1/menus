@@ -1,0 +1,216 @@
+{
+ "store": {
+  "name": "مطاعم جبال ريدان",
+  "nameEn": "Jibal Raydan Restaurants",
+  "nameUr": "جبال ریدان ریسٹورنٹس",
+  "tagline": "4128 الإمام البخاري، حي الدفاع، المدينة المنورة",
+  "logo": "🍖",
+  "logoImage": "",
+  "currency": "ر.س",
+  "pricesIncludeVat": true,
+  "vatRate": 15,
+  "whatsapp": "966554677003",
+  "location": "",
+  "hours": "يوميًا: 1:00 ظهرًا – 2:00 صباحًا",
+  "siteUrl": "https://stoooof1.github.io/menus/jibal-raydan-bukhari/",
+  "primaryColor": "#8A4B1F",
+  "colorPreset": "",
+  "font": "tajawal",
+  "theme": "restaurant",
+  "isOpen": true,
+  "notice": "تنبيه: هذه معاينة تجريبية — الأصناف المعروضة تجريبية والأسعار تقريبية متوقعة، بانتظار منيو المحل الحقيقي وأسعاره المؤكدة لاستبدالها بها قبل الاعتماد.",
+  "deliveryFee": 0,
+  "minOrder": 0,
+  "orderTypes": {
+   "delivery": false,
+   "pickup": true,
+   "dinein": true,
+   "tables": false,
+   "curbside": true
+  },
+  "tables": {
+   "count": 0
+  },
+  "paymentMethods": {
+   "cash": true,
+   "card": true
+  },
+  "curbsideNote": "اركن أمام المحل واضغط «وصلت» ونطلع لك الطلب",
+  "print": {
+   "format": "a4",
+   "columns": 0,
+   "showImages": true,
+   "showCalories": false,
+   "showPrices": true
+  },
+  "qr": {
+   "kind": "cashier",
+   "invite": "امسح الرمز واطلب من جوالك",
+   "colorMode": "brand"
+  },
+  "coupons": [],
+  "dataVersion": 1,
+  "languages": {
+   "en": true,
+   "ur": true
+  }
+ },
+ "categories": [
+  {
+   "id": "main",
+   "name": "المندي والأطباق الشعبية",
+   "nameEn": "Mandi & Traditional Dishes",
+   "nameUr": "مندی اور روایتی کھانے",
+   "icon": "🍖",
+   "order": 1
+  },
+  {
+   "id": "sides",
+   "name": "السلطات والإضافات والحلى",
+   "nameEn": "Salads, Sides & Desserts",
+   "nameUr": "سلاد، اضافی اور مٹھاس",
+   "icon": "🥗",
+   "order": 2
+  },
+  {
+   "id": "drinks",
+   "name": "المشروبات",
+   "nameEn": "Drinks",
+   "nameUr": "مشروبات",
+   "icon": "🥤",
+   "order": 3
+  }
+ ],
+ "products": [
+  {
+   "id": "nafar-meat-mandi",
+   "categoryId": "main",
+   "name": "نفر لحم مندي",
+   "nameEn": "Meat Mandi (Single Portion)",
+   "nameUr": "گوشت مندی (ایک نفر)",
+   "price": 75,
+   "description": "لحم مندي يقدم مع الرز — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/nafar-meat-mandi.webp"
+  },
+  {
+   "id": "half-chicken-mandi",
+   "categoryId": "main",
+   "name": "نصف حبة دجاج مندي",
+   "nameEn": "Half Chicken Mandi",
+   "nameUr": "آدھی مرغی مندی",
+   "price": 28,
+   "description": "نصف حبة دجاج مندي مع الرز — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/half-chicken-mandi.webp"
+  },
+  {
+   "id": "chicken-muthbi",
+   "categoryId": "main",
+   "name": "دجاج مظبي",
+   "nameEn": "Chicken Muthbi",
+   "nameUr": "مرغی مظبی",
+   "price": 30,
+   "description": "دجاج مظبي على الحجر يقدم مع الرز — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/chicken-muthbi.webp"
+  },
+  {
+   "id": "chicken-shawaya",
+   "categoryId": "main",
+   "name": "دجاج شواية",
+   "nameEn": "Rotisserie Chicken",
+   "nameUr": "شوایہ مرغی",
+   "price": 27,
+   "description": "دجاج شواية يقدم مع الرز — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/chicken-shawaya.webp"
+  },
+  {
+   "id": "meat-madghout",
+   "categoryId": "main",
+   "name": "لحم مضغوط",
+   "nameEn": "Meat Madghout",
+   "nameUr": "گوشت مضغوط",
+   "price": 72,
+   "description": "لحم مضغوط يقدم مع الرز — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/meat-madghout.webp"
+  },
+  {
+   "id": "chicken-madghout",
+   "categoryId": "main",
+   "name": "دجاج مضغوط",
+   "nameEn": "Chicken Madghout",
+   "nameUr": "مرغی مضغوط",
+   "price": 29,
+   "description": "دجاج مضغوط يقدم مع الرز — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/chicken-madghout.webp"
+  },
+  {
+   "id": "plain-mandi-rice",
+   "categoryId": "sides",
+   "name": "رز مندي سادة",
+   "nameEn": "Plain Mandi Rice",
+   "nameUr": "سادہ مندی چاول",
+   "price": 10,
+   "description": "صحن رز مندي سادة — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/plain-mandi-rice.webp"
+  },
+  {
+   "id": "green-salad",
+   "categoryId": "sides",
+   "name": "سلطة خضار",
+   "nameEn": "Green Salad",
+   "nameUr": "سبز سلاد",
+   "price": 6,
+   "description": "سلطة خضار طازجة — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/green-salad.webp"
+  },
+  {
+   "id": "tahini-salad",
+   "categoryId": "sides",
+   "name": "سلطة طحينة",
+   "nameEn": "Tahini Salad",
+   "nameUr": "طحینہ سلاد",
+   "price": 5,
+   "description": "سلطة طحينة — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/tahini-salad.webp"
+  },
+  {
+   "id": "mixed-vegetable-idam",
+   "categoryId": "sides",
+   "name": "إيدام مشكل خضار",
+   "nameEn": "Mixed Vegetable Idam",
+   "nameUr": "مکس سبزی ایدام",
+   "price": 12,
+   "description": "إيدام مشكل خضار — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/mixed-vegetable-idam.webp"
+  },
+  {
+   "id": "kunafa-qishta",
+   "categoryId": "sides",
+   "name": "كنافة قشطة",
+   "nameEn": "Kunafa with Qishta",
+   "nameUr": "قشطہ کنافہ",
+   "price": 12,
+   "description": "كنافة بالقشطة — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/kunafa-qishta.webp"
+  },
+  {
+   "id": "soda",
+   "categoryId": "drinks",
+   "name": "مشروب غازي",
+   "nameEn": "Soft Drink",
+   "nameUr": "سافٹ ڈرنک",
+   "price": 3,
+   "description": "مشروب غازي علبة — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/soda.webp"
+  },
+  {
+   "id": "water",
+   "categoryId": "drinks",
+   "name": "ماء",
+   "nameEn": "Water",
+   "nameUr": "پانی",
+   "price": 1,
+   "description": "قارورة ماء — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/water.webp"
+  }
+ ]
+}

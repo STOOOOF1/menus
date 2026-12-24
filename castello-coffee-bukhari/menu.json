@@ -1,0 +1,245 @@
+{
+ "store": {
+  "name": "قلعة البن Castello Coffee - الإمام البخاري",
+  "nameEn": "Castello Coffee - Al Imam Al Bukhari",
+  "nameUr": "قلعہ البن کاسٹیلو کافی - امام بخاری",
+  "tagline": "شارع الإمام البخاري، حي الدفاع، المدينة المنورة",
+  "logo": "☕",
+  "logoImage": "",
+  "currency": "ر.س",
+  "pricesIncludeVat": true,
+  "vatRate": 15,
+  "whatsapp": "966563184223",
+  "location": "",
+  "hours": "",
+  "siteUrl": "https://stoooof1.github.io/menus/castello-coffee-bukhari/",
+  "primaryColor": "#6F4E37",
+  "colorPreset": "coffee",
+  "font": "tajawal",
+  "theme": "cafe",
+  "isOpen": true,
+  "notice": "تنبيه: هذه معاينة تجريبية — الأصناف والأسعار تجريبية تقريبية بانتظار منيو المحل الحقيقي وأسعاره المؤكدة، والحفظ والطلبات محاكاة في متصفح الزائر ولا تصل المحل فعليًا.",
+  "noticeEn": "Trial preview — items and prices are approximate, pending the shop's real menu and confirmed prices. Saving and orders are simulated in the visitor's browser.",
+  "noticeUr": "آزمائشی پیش منظر — آئٹمز اور قیمتیں تخمینی ہیں، دکان کے اصل مینو اور تصدیق شدہ قیمتوں کا انتظار ہے۔",
+  "deliveryFee": 0,
+  "minOrder": 0,
+  "orderTypes": {
+   "delivery": false,
+   "pickup": true,
+   "dinein": true,
+   "tables": false,
+   "curbside": true
+  },
+  "tables": {
+   "enabled": false,
+   "count": 0
+  },
+  "paymentMethods": {
+   "cash": true,
+   "card": true
+  },
+  "curbsideNote": "اركن أمام المحل واضغط «وصلت» ونطلع لك الطلب",
+  "print": {
+   "format": "a4",
+   "columns": 0,
+   "showImages": true,
+   "showCalories": false,
+   "showPrices": true
+  },
+  "qr": {
+   "kind": "cashier",
+   "invite": "امسح الرمز واطلب من جوالك",
+   "colorMode": "brand"
+  },
+  "coupons": [],
+  "dataVersion": 1,
+  "languages": {
+   "en": true,
+   "ur": true
+  }
+ },
+ "categories": [
+  {
+   "id": "hot",
+   "name": "مشروبات ساخنة",
+   "nameEn": "Hot Drinks",
+   "nameUr": "گرم مشروبات",
+   "icon": "☕",
+   "order": 1
+  },
+  {
+   "id": "cold",
+   "name": "مشروبات باردة",
+   "nameEn": "Cold Drinks",
+   "nameUr": "ٹھنڈے مشروبات",
+   "icon": "🧊",
+   "order": 2
+  },
+  {
+   "id": "sweets",
+   "name": "حلويات ومخبوزات",
+   "nameEn": "Sweets & Bakery",
+   "nameUr": "مٹھائیاں اور بیکری",
+   "icon": "🍰",
+   "order": 3
+  }
+ ],
+ "products": [
+  {
+   "id": "coffee-of-day",
+   "categoryId": "hot",
+   "name": "قهوة اليوم",
+   "nameEn": "Coffee of the Day",
+   "nameUr": "آج کی کافی",
+   "price": 12,
+   "description": "قهوة مقطرة سوداء — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "descEn": "Trial item with an approximate price, pending shop confirmation",
+   "descUr": "آزمائشی آئٹم، تخمینی قیمت، دکان کی تصدیق باقی ہے",
+   "image": "../shared/library/filter-coffee.webp"
+  },
+  {
+   "id": "v60",
+   "categoryId": "hot",
+   "name": "قهوة V60 مقطرة",
+   "nameEn": "V60 Pour-Over Coffee",
+   "nameUr": "V60 کافی",
+   "price": 18,
+   "description": "قهوة مختصة مقطرة V60 — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "descEn": "Trial item with an approximate price, pending shop confirmation",
+   "descUr": "آزمائشی آئٹم، تخمینی قیمت، دکان کی تصدیق باقی ہے",
+   "image": "../shared/library/v60.webp"
+  },
+  {
+   "id": "latte",
+   "categoryId": "hot",
+   "name": "لاتيه",
+   "nameEn": "Latte",
+   "nameUr": "لاتے",
+   "price": 16,
+   "description": "إسبريسو مع حليب مبخر — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "descEn": "Trial item with an approximate price, pending shop confirmation",
+   "descUr": "آزمائشی آئٹم، تخمینی قیمت، دکان کی تصدیق باقی ہے",
+   "image": "../shared/library/coffee.webp"
+  },
+  {
+   "id": "espresso",
+   "categoryId": "hot",
+   "name": "إسبريسو",
+   "nameEn": "Espresso",
+   "nameUr": "ایسپریسو",
+   "price": 10,
+   "description": "جرعة إسبريسو — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "descEn": "Trial item with an approximate price, pending shop confirmation",
+   "descUr": "آزمائشی آئٹم، تخمینی قیمت، دکان کی تصدیق باقی ہے",
+   "image": "../shared/library/espresso.webp"
+  },
+  {
+   "id": "arabic-coffee",
+   "categoryId": "hot",
+   "name": "قهوة عربية",
+   "nameEn": "Arabic Coffee",
+   "nameUr": "عربی کافی",
+   "price": 14,
+   "description": "قهوة عربية تقدم مع التمر — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "descEn": "Trial item with an approximate price, pending shop confirmation",
+   "descUr": "آزمائشی آئٹم، تخمینی قیمت، دکان کی تصدیق باقی ہے",
+   "image": "../shared/library/arabic-coffee.webp"
+  },
+  {
+   "id": "iced-latte",
+   "categoryId": "cold",
+   "name": "آيس لاتيه",
+   "nameEn": "Iced Latte",
+   "nameUr": "آئس لاتے",
+   "price": 17,
+   "description": "لاتيه بارد مع الثلج — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "descEn": "Trial item with an approximate price, pending shop confirmation",
+   "descUr": "آزمائشی آئٹم، تخمینی قیمت، دکان کی تصدیق باقی ہے",
+   "image": "../shared/library/iced-coffee.webp"
+  },
+  {
+   "id": "spanish-latte",
+   "categoryId": "cold",
+   "name": "سبانش لاتيه",
+   "nameEn": "Spanish Latte",
+   "nameUr": "اسپینش لاتے",
+   "price": 19,
+   "description": "سبانش لاتيه بارد طبقات — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "descEn": "Trial item with an approximate price, pending shop confirmation",
+   "descUr": "آزمائشی آئٹم، تخمینی قیمت، دکان کی تصدیق باقی ہے",
+   "image": "../shared/library/spanish-latte.webp"
+  },
+  {
+   "id": "cold-brew",
+   "categoryId": "cold",
+   "name": "كولد برو",
+   "nameEn": "Cold Brew",
+   "nameUr": "کولڈ بریو",
+   "price": 18,
+   "description": "قهوة كولد برو باردة — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "descEn": "Trial item with an approximate price, pending shop confirmation",
+   "descUr": "آزمائشی آئٹم، تخمینی قیمت، دکان کی تصدیق باقی ہے",
+   "image": "../shared/library/cold-brew.webp"
+  },
+  {
+   "id": "iced-matcha",
+   "categoryId": "cold",
+   "name": "آيس ماتشا لاتيه",
+   "nameEn": "Iced Matcha Latte",
+   "nameUr": "آئس ماچا لاتے",
+   "price": 20,
+   "description": "ماتشا لاتيه بارد طبقات — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "descEn": "Trial item with an approximate price, pending shop confirmation",
+   "descUr": "آزمائشی آئٹم، تخمینی قیمت، دکان کی تصدیق باقی ہے",
+   "image": "../shared/library/matcha.webp"
+  },
+  {
+   "id": "berry-cheesecake",
+   "categoryId": "sweets",
+   "name": "تشيز كيك بالتوت",
+   "nameEn": "Berry Cheesecake",
+   "nameUr": "بیری چیز کیک",
+   "price": 18,
+   "description": "قطعة تشيز كيك بصوص التوت — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "descEn": "Trial item with an approximate price, pending shop confirmation",
+   "descUr": "آزمائشی آئٹم، تخمینی قیمت، دکان کی تصدیق باقی ہے",
+   "image": "../shared/library/cake.webp"
+  },
+  {
+   "id": "cookies",
+   "categoryId": "sweets",
+   "name": "كوكيز",
+   "nameEn": "Cookies",
+   "nameUr": "کوکیز",
+   "price": 12,
+   "description": "كوكيز برقائق الشوكولاتة — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "descEn": "Trial item with an approximate price, pending shop confirmation",
+   "descUr": "آزمائشی آئٹم، تخمینی قیمت، دکان کی تصدیق باقی ہے",
+   "image": "../shared/library/cookies.webp"
+  },
+  {
+   "id": "brownie",
+   "categoryId": "sweets",
+   "name": "براوني",
+   "nameEn": "Brownie",
+   "nameUr": "براؤنی",
+   "price": 15,
+   "description": "براوني شوكولاتة — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "descEn": "Trial item with an approximate price, pending shop confirmation",
+   "descUr": "آزمائشی آئٹم، تخمینی قیمت، دکان کی تصدیق باقی ہے",
+   "image": "../shared/library/brownie.webp"
+  },
+  {
+   "id": "croissant",
+   "categoryId": "sweets",
+   "name": "كرواسون",
+   "nameEn": "Croissant",
+   "nameUr": "کرواساں",
+   "price": 11,
+   "description": "كرواسون زبدة — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "descEn": "Trial item with an approximate price, pending shop confirmation",
+   "descUr": "آزمائشی آئٹم، تخمینی قیمت، دکان کی تصدیق باقی ہے",
+   "image": "../shared/library/croissant.webp"
+  }
+ ]
+}

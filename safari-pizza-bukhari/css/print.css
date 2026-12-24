@@ -1,0 +1,115 @@
+/* ZARRAQAI — قوالب الطباعة. خط واحد ولون الهوية، وتُحفظ PDF من نافذة الطباعة */
+:root{--p:#5B6B4C;--p-ink:#45513A;--p-soft:#EFF0ED;--acc:var(--p);--font:'Tajawal',sans-serif;--ink:#1D1B18;--muted:#6E695F;--line:#E4DED3}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;padding:0}
+body{font-family:var(--font);color:var(--ink);background:#8C877E;line-height:1.45}
+.tb{position:sticky;top:0;z-index:9;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;padding:10px;background:#1D1B18;color:#fff;font-size:13px}
+.tb a,.tb button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:8px 14px;background:#fff;color:#1D1B18;text-decoration:none;cursor:pointer}
+.tb a.on{background:var(--p);color:#fff}
+.tb .pb{background:#2FB36B;color:#fff}
+.tb small{opacity:.75}
+.draft{background:#FFF1DC;color:#8A4B00;font-weight:800;text-align:center;padding:6px 10px;font-size:13px;border-radius:8px;margin-bottom:4mm}
+.page{background:#fff;margin:10mm auto;box-shadow:0 10px 40px rgba(0,0,0,.3);position:relative;overflow:hidden}
+@media print{body{background:#fff}.tb{display:none}.page{margin:0;box-shadow:none;break-after:page}.page:last-child{break-after:auto}}
+.credit{display:inline-flex;align-items:center;gap:4px;font-size:8.5pt;color:var(--muted);text-decoration:none}
+.credit b{color:var(--ink)}.credit svg{width:10pt;height:10pt;color:#1FA855}
+.qr svg{display:block;width:100%;height:100%}
+
+/* ───── المنيو الورقية ───── */
+.menu-page{padding:11mm 11mm 9mm;display:flex;flex-direction:column}
+.a4{width:210mm;min-height:297mm}
+.a5{width:148mm;min-height:210mm;padding:8mm 8mm 7mm}
+.mh{display:flex;align-items:center;gap:5mm;padding:6mm 7mm;margin:-11mm -11mm 6mm;background:var(--p);color:#fff;position:relative}
+.a5 .mh{margin:-8mm -8mm 5mm;padding:5mm 6mm;gap:4mm}
+.mh::after{content:"";position:absolute;inset:0;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.2'%3E%3Cpath d='M28 6l6 16 16 6-16 6-6 16-6-16-16-6 16-6z'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3C/g%3E%3C/svg%3E");background-size:40px}
+.mh>*{position:relative;z-index:1}
+.mlogo{width:20mm;height:20mm;border-radius:6mm;background:#fff;display:grid;place-items:center;font-size:13mm;overflow:hidden;flex:none}
+.a5 .mlogo{width:14mm;height:14mm;font-size:9mm;border-radius:4mm}
+.mlogo img{width:100%;height:100%;object-fit:cover}
+.mh h1{margin:0;font-size:24pt;font-weight:800;line-height:1.15}
+.a5 .mh h1{font-size:17pt}
+.mh p{margin:1mm 0 0;font-size:10.5pt;opacity:.92}
+.a5 .mh p{font-size:8.5pt}
+.mh .grow{flex:1}
+.mqr{width:24mm;flex:none;text-align:center;font-size:7.5pt;font-weight:700}
+.a5 .mqr{width:18mm;font-size:6.5pt}
+.mqr .qr{background:#fff;border-radius:2.5mm;padding:1mm;margin-bottom:1mm}
+.cols{column-gap:8mm;column-rule:1px solid var(--line);flex:1}
+.cols.c1{column-count:1}.cols.c2{column-count:2}.cols.c3{column-count:3;column-gap:6mm}
+.mcat{break-inside:avoid-column;margin:0 0 5mm}
+.mcat.long{break-inside:auto}
+.mcat h2{display:flex;align-items:center;gap:2mm;margin:0 0 2.5mm;padding-bottom:1.5mm;border-bottom:2px solid var(--p);font-size:14pt;font-weight:800;color:var(--p-ink);break-after:avoid}
+.a5 .mcat h2{font-size:11.5pt}
+.cols.c3 .mcat h2{font-size:12.5pt}
+.mi{break-inside:avoid;padding:1.6mm 0;border-bottom:1px dotted var(--line)}
+.mi:last-child{border-bottom:0}
+.mi .r{display:flex;align-items:baseline;gap:2mm}
+.mi .n{font-weight:700;font-size:11pt}
+.a5 .mi .n,.cols.c3 .mi .n{font-size:9.5pt}
+.mi .dots{flex:1;border-bottom:1.5px dotted #C9C2B5;transform:translateY(-1mm);min-width:4mm}
+.mi .pr{font-weight:800;font-size:11pt;color:var(--acc);white-space:nowrap}
+.a5 .mi .pr,.cols.c3 .mi .pr{font-size:9.5pt}
+.mi .pr small{font-size:7.5pt;font-weight:600;color:var(--muted)}
+.mi .ask{color:#A15C00;font-size:8.5pt}
+.mi .d{font-size:8.5pt;color:var(--muted);margin-top:.3mm}
+.a5 .mi .d,.cols.c3 .mi .d{font-size:7.5pt}
+.mi .sz{font-size:8.5pt;color:var(--ink);margin-top:.5mm}
+.a5 .mi .sz,.cols.c3 .mi .sz{font-size:7.5pt}
+.mi .sz b{font-weight:800;color:var(--acc)}
+.mi .tg{display:inline-block;font-size:6.8pt;font-weight:800;padding:.2mm 1.4mm;border-radius:1.5mm;background:var(--p);color:#fff;margin-inline-start:1.5mm;vertical-align:middle}
+.mi .tg.nw{background:var(--p-soft);color:var(--p-ink)}
+.mi.out .n{color:var(--muted)}
+.mf{margin-top:4mm;padding-top:3mm;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:4mm;font-size:8.5pt;color:var(--muted);flex-wrap:wrap}
+.mf .info{display:flex;gap:4mm;flex-wrap:wrap}
+.vatn{font-size:8pt;color:var(--muted);text-align:center;margin-top:2mm}
+
+/* مطوية: A4 بالعرض لوجهين */
+.fold{width:297mm;height:210mm;display:grid;grid-template-columns:1fr 1fr}
+.panel{padding:10mm;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.panel+.panel{border-inline-start:1px dashed #D9D3C8}
+.cover{background:var(--p);color:#fff;align-items:center;justify-content:center;text-align:center;gap:5mm}
+.cover .mlogo{width:34mm;height:34mm;font-size:22mm;border-radius:10mm}
+.cover h1{margin:0;font-size:30pt;font-weight:800}
+.cover p{margin:0;font-size:12pt;opacity:.92}
+.back{align-items:center;justify-content:center;text-align:center;gap:4mm}
+.back .qr{width:55mm;height:55mm}
+.back h3{margin:0;font-size:16pt;color:var(--p-ink)}
+.back .info{font-size:10pt;color:var(--muted);line-height:1.8}
+.foldnote{font-size:8pt;color:var(--muted);text-align:center;padding:2mm}
+
+/* ───── لوحات QR ───── */
+.sign{width:148mm;height:210mm;display:flex;flex-direction:column;align-items:center;text-align:center}
+.sg-h{width:100%;background:var(--p);color:#fff;padding:9mm 8mm 16mm;position:relative}
+.sg-h::after{content:"";position:absolute;inset:0;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.2'%3E%3Cpath d='M28 6l6 16 16 6-16 6-6 16-6-16-16-6 16-6z'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3C/g%3E%3C/svg%3E");background-size:44px}
+.sg-h>*{position:relative;z-index:1}
+.sg-h .mlogo{margin:0 auto 3mm;width:17mm;height:17mm;font-size:11mm}
+.sg-h h1{margin:0;font-size:21pt;font-weight:800}
+.sg-qr{margin-top:-10mm;background:#fff;border-radius:6mm;padding:4mm;box-shadow:0 2mm 8mm rgba(0,0,0,.14);position:relative;z-index:2}
+.sg-qr .qr{width:98mm;height:98mm}
+.sg-cta{font-size:19pt;font-weight:800;margin:6mm 8mm 2mm;color:var(--p-ink);line-height:1.3}
+.sg-steps{display:flex;gap:3mm;justify-content:center;font-size:10pt;font-weight:700;color:var(--ink);margin:2mm 0}
+.sg-steps span{background:var(--p-soft);border-radius:3mm;padding:1.5mm 3mm;display:inline-flex;align-items:center;gap:1.5mm}
+.sg-steps i{font-style:normal;width:5mm;height:5mm;border-radius:50%;background:var(--p);color:#fff;display:inline-grid;place-items:center;font-size:8pt}
+.sg-url{direction:ltr;font-size:9.5pt;color:var(--muted);margin-top:2mm;font-weight:500}
+.sg-f{margin-top:auto;padding:4mm}
+.tcard{width:100mm;height:150mm;display:flex;flex-direction:column;align-items:center;text-align:center}
+.tc-h{width:100%;background:var(--p);color:#fff;padding:6mm 5mm 11mm}
+.tc-h .nm{font-size:13pt;font-weight:800}
+.tc-h .tn{font-size:34pt;font-weight:800;line-height:1.05;margin-top:1mm}
+.tc-h .tn small{font-size:13pt;font-weight:700;opacity:.9}
+.tc-qr{margin-top:-7mm;background:#fff;border-radius:4mm;padding:2.5mm;box-shadow:0 1.5mm 5mm rgba(0,0,0,.14)}
+.tc-qr .qr{width:62mm;height:62mm}
+.tc-cta{font-size:13pt;font-weight:800;color:var(--p-ink);margin:4mm 5mm 1mm;line-height:1.3}
+.tc-f{margin-top:auto;padding:3mm}
+.stick{width:210mm;height:297mm;padding:15mm 25mm;display:grid;grid-template-columns:70mm 70mm;grid-auto-rows:70mm;gap:10mm 20mm;align-content:start;justify-content:center}
+.st1{border:1px dashed #BDB6A8;border-radius:3mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5mm;padding:3mm;text-align:center}
+.st1 .qr{width:46mm;height:46mm}
+.st1 b{font-size:10.5pt;color:var(--p-ink);font-weight:800}
+.st1 small{font-size:7.5pt;color:var(--muted)}
+.a5 .mi .d{display:none}.a5{height:210mm;overflow:hidden}
+
+.mi{display:flex;gap:3mm}.mi .mib{flex:1;min-width:0}
+.mi .pimg{width:16mm;height:16mm;object-fit:cover;border-radius:2.5mm;flex:none}
+.a5 .mi .pimg{width:12mm;height:12mm}
+.mi .cal{font-weight:700;color:var(--p-ink)}
+.tc-url{font-size:8pt;color:#666;text-align:center;margin-top:2mm;word-break:break-all}

@@ -1,0 +1,246 @@
+{
+ "store": {
+  "name": "سفري بيتزا",
+  "nameEn": "Safari Pizza",
+  "nameUr": "سفاری پیزا",
+  "tagline": "شارع الإمام البخاري، حي الدفاع، المدينة المنورة",
+  "taglineEn": "Al Imam Al Bukhari Street, Ad Difa, Madinah",
+  "taglineUr": "امام بخاری اسٹریٹ، الدفاع، مدینہ منورہ",
+  "logo": "🍕",
+  "logoImage": "",
+  "currency": "ر.س",
+  "pricesIncludeVat": true,
+  "vatRate": 15,
+  "whatsapp": "966540234140",
+  "location": "https://www.google.com/maps?q=24.4515492,39.5090072",
+  "hours": "يوميًا: 5:00 مساءً – 1:30 صباحًا",
+  "siteUrl": "https://stoooof1.github.io/menus/safari-pizza-bukhari/",
+  "primaryColor": "#C2410C",
+  "colorPreset": "orange",
+  "font": "tajawal",
+  "theme": "restaurant",
+  "isOpen": true,
+  "notice": "تنبيه: هذه معاينة تجريبية — الأصناف المعروضة تجريبية والأسعار تقريبية متوقعة، بانتظار منيو المحل الحقيقي وأسعاره المؤكدة لاستبدالها بها قبل الاعتماد.",
+  "noticeEn": "Note: This is a trial preview — items are trial items and prices are approximate, pending the shop's real menu and confirmed prices.",
+  "noticeUr": "نوٹ: یہ آزمائشی پیش منظر ہے — آئٹمز آزمائشی اور قیمتیں تخمینی ہیں، دکان کے اصل مینو اور تصدیق شدہ قیمتوں کی منتظر ہیں۔",
+  "deliveryFee": 0,
+  "minOrder": 0,
+  "orderTypes": {
+   "delivery": false,
+   "pickup": true,
+   "dinein": true,
+   "tables": false,
+   "curbside": true
+  },
+  "tables": {
+   "count": 0
+  },
+  "paymentMethods": {
+   "cash": true,
+   "card": true
+  },
+  "curbsideNote": "اركن أمام المحل واضغط «وصلت» ونطلع لك الطلب",
+  "print": {
+   "format": "a4",
+   "columns": 0,
+   "showImages": true,
+   "showCalories": false,
+   "showPrices": true
+  },
+  "qr": {
+   "kind": "cashier",
+   "invite": "امسح الرمز واطلب من جوالك",
+   "colorMode": "brand"
+  },
+  "coupons": [],
+  "dataVersion": 1,
+  "languages": {
+   "en": true,
+   "ur": true
+  }
+ },
+ "categories": [
+  {
+   "id": "pizza",
+   "name": "البيتزا",
+   "nameEn": "Pizza",
+   "nameUr": "پیزا",
+   "icon": "🍕",
+   "order": 1
+  },
+  {
+   "id": "sides",
+   "name": "المقبلات والإضافات",
+   "nameEn": "Sides",
+   "nameUr": "سائیڈز",
+   "icon": "🍟",
+   "order": 2
+  },
+  {
+   "id": "drinks",
+   "name": "المشروبات",
+   "nameEn": "Drinks",
+   "nameUr": "مشروبات",
+   "icon": "🥤",
+   "order": 3
+  }
+ ],
+ "products": [
+  {
+   "id": "margherita-pizza",
+   "categoryId": "pizza",
+   "name": "بيتزا مارجريتا",
+   "nameEn": "Margherita Pizza",
+   "nameUr": "مارگریٹا پیزا",
+   "price": 20,
+   "description": "صلصة طماطم وموزاريلا وريحان — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "descEn": "Margherita Pizza — trial item, approximate price pending shop confirmation",
+   "descUr": "مارگریٹا پیزا — آزمائشی آئٹم، تخمینی قیمت دکان کی تصدیق کی منتظر ہے",
+   "image": "../shared/library/pizza.webp"
+  },
+  {
+   "id": "cheese-pizza",
+   "categoryId": "pizza",
+   "name": "بيتزا بالجبن",
+   "nameEn": "Cheese Pizza",
+   "nameUr": "چیز پیزا",
+   "price": 22,
+   "description": "موزاريلا ذائبة على صلصة الطماطم — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "descEn": "Cheese Pizza — trial item, approximate price pending shop confirmation",
+   "descUr": "چیز پیزا — آزمائشی آئٹم، تخمینی قیمت دکان کی تصدیق کی منتظر ہے",
+   "image": "../shared/library/pizza-cheese.webp"
+  },
+  {
+   "id": "vegetable-pizza",
+   "categoryId": "pizza",
+   "name": "بيتزا خضار",
+   "nameEn": "Vegetable Pizza",
+   "nameUr": "سبزی پیزا",
+   "price": 24,
+   "description": "خضار مشكلة وزيتون وموزاريلا — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "descEn": "Vegetable Pizza — trial item, approximate price pending shop confirmation",
+   "descUr": "سبزی پیزا — آزمائشی آئٹم، تخمینی قیمت دکان کی تصدیق کی منتظر ہے",
+   "image": "../shared/library/pizza-vegetable.webp"
+  },
+  {
+   "id": "chicken-pizza",
+   "categoryId": "pizza",
+   "name": "بيتزا بالدجاج",
+   "nameEn": "Chicken Pizza",
+   "nameUr": "چکن پیزا",
+   "price": 28,
+   "description": "قطع دجاج وموزاريلا — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "descEn": "Chicken Pizza — trial item, approximate price pending shop confirmation",
+   "descUr": "چکن پیزا — آزمائشی آئٹم، تخمینی قیمت دکان کی تصدیق کی منتظر ہے",
+   "image": "../shared/library/pizza-chicken.webp"
+  },
+  {
+   "id": "tuna-pizza",
+   "categoryId": "pizza",
+   "name": "بيتزا تونة",
+   "nameEn": "Tuna Pizza",
+   "nameUr": "ٹونا پیزا",
+   "price": 27,
+   "description": "تونة وبصل وزيتون وموزاريلا — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "descEn": "Tuna Pizza — trial item, approximate price pending shop confirmation",
+   "descUr": "ٹونا پیزا — آزمائشی آئٹم، تخمینی قیمت دکان کی تصدیق کی منتظر ہے",
+   "image": "../shared/library/pizza-tuna.webp"
+  },
+  {
+   "id": "meat-pizza",
+   "categoryId": "pizza",
+   "name": "بيتزا لحم",
+   "nameEn": "Meat Pizza",
+   "nameUr": "گوشت پیزا",
+   "price": 30,
+   "description": "لحم مفروم متبل وموزاريلا — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "descEn": "Meat Pizza — trial item, approximate price pending shop confirmation",
+   "descUr": "گوشت پیزا — آزمائشی آئٹم، تخمینی قیمت دکان کی تصدیق کی منتظر ہے",
+   "image": "../shared/library/pizza-meat.webp"
+  },
+  {
+   "id": "mixed-pizza",
+   "categoryId": "pizza",
+   "name": "بيتزا مشكل",
+   "nameEn": "Mixed Pizza",
+   "nameUr": "مکس پیزا",
+   "price": 32,
+   "description": "دجاج وخضار وزيتون وموزاريلا — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "descEn": "Mixed Pizza — trial item, approximate price pending shop confirmation",
+   "descUr": "مکس پیزا — آزمائشی آئٹم، تخمینی قیمت دکان کی تصدیق کی منتظر ہے",
+   "image": "../shared/library/pizza-mixed.webp"
+  },
+  {
+   "id": "fries",
+   "categoryId": "sides",
+   "name": "بطاطس مقلية",
+   "nameEn": "French Fries",
+   "nameUr": "فرنچ فرائز",
+   "price": 9,
+   "description": "بطاطس ذهبية مقرمشة — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "descEn": "French Fries — trial item, approximate price pending shop confirmation",
+   "descUr": "فرنچ فرائز — آزمائشی آئٹم، تخمینی قیمت دکان کی تصدیق کی منتظر ہے",
+   "image": "../shared/library/fries.webp"
+  },
+  {
+   "id": "mozzarella-sticks",
+   "categoryId": "sides",
+   "name": "أصابع الموزاريلا",
+   "nameEn": "Mozzarella Sticks",
+   "nameUr": "موزاریلا اسٹکس",
+   "price": 16,
+   "description": "أصابع جبن مقرمشة — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "descEn": "Mozzarella Sticks — trial item, approximate price pending shop confirmation",
+   "descUr": "موزاریلا اسٹکس — آزمائشی آئٹم، تخمینی قیمت دکان کی تصدیق کی منتظر ہے",
+   "image": "../shared/library/mozzarella-sticks.webp"
+  },
+  {
+   "id": "green-salad",
+   "categoryId": "sides",
+   "name": "سلطة خضراء",
+   "nameEn": "Green Salad",
+   "nameUr": "سبز سلاد",
+   "price": 10,
+   "description": "خضار ورقية طازجة — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "descEn": "Green Salad — trial item, approximate price pending shop confirmation",
+   "descUr": "سبز سلاد — آزمائشی آئٹم، تخمینی قیمت دکان کی تصدیق کی منتظر ہے",
+   "image": "../shared/library/green-salad.webp"
+  },
+  {
+   "id": "soda",
+   "categoryId": "drinks",
+   "name": "مشروب غازي",
+   "nameEn": "Soft Drink",
+   "nameUr": "سافٹ ڈرنک",
+   "price": 3,
+   "description": "علبة مشروب غازي باردة — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "descEn": "Soft Drink — trial item, approximate price pending shop confirmation",
+   "descUr": "سافٹ ڈرنک — آزمائشی آئٹم، تخمینی قیمت دکان کی تصدیق کی منتظر ہے",
+   "image": "../shared/library/soda.webp"
+  },
+  {
+   "id": "water",
+   "categoryId": "drinks",
+   "name": "ماء",
+   "nameEn": "Water",
+   "nameUr": "پانی",
+   "price": 1,
+   "description": "قارورة ماء — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "descEn": "Water — trial item, approximate price pending shop confirmation",
+   "descUr": "پانی — آزمائشی آئٹم، تخمینی قیمت دکان کی تصدیق کی منتظر ہے",
+   "image": "../shared/library/water.webp"
+  },
+  {
+   "id": "lemon-mint",
+   "categoryId": "drinks",
+   "name": "عصير ليمون نعناع",
+   "nameEn": "Lemon Mint Juice",
+   "nameUr": "لیموں پودینہ جوس",
+   "price": 12,
+   "description": "ليمون ونعناع طازج — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "descEn": "Lemon Mint Juice — trial item, approximate price pending shop confirmation",
+   "descUr": "لیموں پودینہ جوس — آزمائشی آئٹم، تخمینی قیمت دکان کی تصدیق کی منتظر ہے",
+   "image": "../shared/library/lemon-mint.webp"
+  }
+ ]
+}

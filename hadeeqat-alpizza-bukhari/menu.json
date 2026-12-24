@@ -1,0 +1,216 @@
+{
+ "store": {
+  "name": "حديقة البيتزا - الإمام البخاري",
+  "nameEn": "Hadeeqat Al Pizza - Al Imam Al Bukhari",
+  "nameUr": "حدیقۃ البیتزا - امام بخاری",
+  "tagline": "الإمام البخاري، حي الدفاع، المدينة المنورة 42377",
+  "logo": "🍕",
+  "logoImage": "",
+  "currency": "ر.س",
+  "pricesIncludeVat": true,
+  "vatRate": 15,
+  "whatsapp": "966598671111",
+  "location": "",
+  "hours": "يوميًا: 1:00 ظهرًا – 2:00 صباحًا",
+  "siteUrl": "https://stoooof1.github.io/menus/hadeeqat-alpizza-bukhari/",
+  "primaryColor": "#B33A2B",
+  "colorPreset": "",
+  "font": "tajawal",
+  "theme": "restaurant",
+  "isOpen": true,
+  "notice": "تنبيه: هذه معاينة تجريبية — الأصناف المعروضة تجريبية والأسعار تقريبية متوقعة، بانتظار منيو المحل الحقيقي وأسعاره المؤكدة لاستبدالها بها قبل الاعتماد.",
+  "deliveryFee": 0,
+  "minOrder": 0,
+  "orderTypes": {
+   "delivery": false,
+   "pickup": true,
+   "dinein": true,
+   "tables": false,
+   "curbside": true
+  },
+  "tables": {
+   "count": 0
+  },
+  "paymentMethods": {
+   "cash": true,
+   "card": true
+  },
+  "curbsideNote": "اركن أمام المحل واضغط «وصلت» ونطلع لك الطلب",
+  "print": {
+   "format": "a4",
+   "columns": 0,
+   "showImages": true,
+   "showCalories": false,
+   "showPrices": true
+  },
+  "qr": {
+   "kind": "cashier",
+   "invite": "امسح الرمز واطلب من جوالك",
+   "colorMode": "brand"
+  },
+  "coupons": [],
+  "dataVersion": 1,
+  "languages": {
+   "en": true,
+   "ur": true
+  }
+ },
+ "categories": [
+  {
+   "id": "pizza",
+   "name": "البيتزا",
+   "nameEn": "Pizza",
+   "nameUr": "پیزا",
+   "icon": "🍕",
+   "order": 1
+  },
+  {
+   "id": "sides",
+   "name": "المقبلات والإضافات",
+   "nameEn": "Sides & Appetizers",
+   "nameUr": "سائیڈز اور اسٹارٹرز",
+   "icon": "🍟",
+   "order": 2
+  },
+  {
+   "id": "drinks",
+   "name": "المشروبات",
+   "nameEn": "Drinks",
+   "nameUr": "مشروبات",
+   "icon": "🥤",
+   "order": 3
+  }
+ ],
+ "products": [
+  {
+   "id": "margherita-pizza",
+   "categoryId": "pizza",
+   "name": "بيتزا مارجريتا",
+   "nameEn": "Margherita Pizza",
+   "nameUr": "مارگریٹا پیزا",
+   "price": 24,
+   "description": "صلصة طماطم وجبن موزاريلا وريحان — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/pizza.webp"
+  },
+  {
+   "id": "cheese-pizza",
+   "categoryId": "pizza",
+   "name": "بيتزا بالجبن",
+   "nameEn": "Cheese Pizza",
+   "nameUr": "چیز پیزا",
+   "price": 26,
+   "description": "جبن موزاريلا ذائب على صلصة الطماطم — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/pizza-cheese.webp"
+  },
+  {
+   "id": "vegetable-pizza",
+   "categoryId": "pizza",
+   "name": "بيتزا خضار",
+   "nameEn": "Vegetable Pizza",
+   "nameUr": "سبزی پیزا",
+   "price": 27,
+   "description": "خضار مشكلة وجبن موزاريلا — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/pizza-vegetable.webp"
+  },
+  {
+   "id": "chicken-pizza",
+   "categoryId": "pizza",
+   "name": "بيتزا بالدجاج",
+   "nameEn": "Chicken Pizza",
+   "nameUr": "چکن پیزا",
+   "price": 32,
+   "description": "قطع دجاج وجبن موزاريلا — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/pizza-chicken.webp"
+  },
+  {
+   "id": "meat-pizza",
+   "categoryId": "pizza",
+   "name": "بيتزا لحم",
+   "nameEn": "Meat Pizza",
+   "nameUr": "گوشت پیزا",
+   "price": 34,
+   "description": "لحم مفروم متبل وجبن موزاريلا — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/pizza-meat.webp"
+  },
+  {
+   "id": "mixed-pizza",
+   "categoryId": "pizza",
+   "name": "بيتزا مشكل",
+   "nameEn": "Mixed Pizza",
+   "nameUr": "مکس پیزا",
+   "price": 36,
+   "description": "تشكيلة لحوم وخضار وجبن موزاريلا — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/pizza-mixed.webp"
+  },
+  {
+   "id": "tuna-pizza",
+   "categoryId": "pizza",
+   "name": "بيتزا تونة",
+   "nameEn": "Tuna Pizza",
+   "nameUr": "ٹونا پیزا",
+   "price": 30,
+   "description": "تونة وجبن موزاريلا — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/pizza-tuna.webp"
+  },
+  {
+   "id": "mozzarella-sticks",
+   "categoryId": "sides",
+   "name": "أصابع الموزاريلا",
+   "nameEn": "Mozzarella Sticks",
+   "nameUr": "موزریلا اسٹکس",
+   "price": 18,
+   "description": "أصابع جبن موزاريلا مقرمشة — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/mozzarella-sticks.webp"
+  },
+  {
+   "id": "fries",
+   "categoryId": "sides",
+   "name": "بطاطس مقلية",
+   "nameEn": "French Fries",
+   "nameUr": "فرنچ فرائز",
+   "price": 9,
+   "description": "بطاطس مقلية ذهبية — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/fries.webp"
+  },
+  {
+   "id": "green-salad",
+   "categoryId": "sides",
+   "name": "سلطة خضار",
+   "nameEn": "Green Salad",
+   "nameUr": "سبز سلاد",
+   "price": 12,
+   "description": "سلطة خضار طازجة — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/green-salad.webp"
+  },
+  {
+   "id": "lemon-mint",
+   "categoryId": "drinks",
+   "name": "عصير ليمون نعناع",
+   "nameEn": "Lemon Mint Juice",
+   "nameUr": "لیموں پودینہ جوس",
+   "price": 12,
+   "description": "ليمون ونعناع منعش — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/lemon-mint.webp"
+  },
+  {
+   "id": "soda",
+   "categoryId": "drinks",
+   "name": "مشروب غازي",
+   "nameEn": "Soda",
+   "nameUr": "سوڈا",
+   "price": 3,
+   "description": "علبة مشروب غازي — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/soda.webp"
+  },
+  {
+   "id": "water",
+   "categoryId": "drinks",
+   "name": "ماء",
+   "nameEn": "Water",
+   "nameUr": "پانی",
+   "price": 1,
+   "description": "قارورة ماء — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/water.webp"
+  }
+ ]
+}

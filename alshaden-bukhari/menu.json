@@ -1,0 +1,357 @@
+{
+ "store": {
+  "name": "مطاعم ومطابخ الشادن - فرع العزيزية",
+  "nameEn": "Al Shaden Restaurants & Kitchens - Al Aziziyah",
+  "nameUr": "الشادن ریسٹورنٹس - العزیزیہ",
+  "tagline": "شارع الإمام البخاري، حي العزيزية، المدينة المنورة",
+  "logo": "🍗",
+  "logoImage": "",
+  "currency": "ر.س",
+  "pricesIncludeVat": true,
+  "vatRate": 15,
+  "whatsapp": "966530336161",
+  "location": "",
+  "hours": "يوميًا: 11:00 صباحًا – 1:00 بعد منتصف الليل",
+  "siteUrl": "https://stoooof1.github.io/menus/alshaden-bukhari/",
+  "primaryColor": "#8C3A1B",
+  "colorPreset": "",
+  "font": "tajawal",
+  "theme": "restaurant",
+  "isOpen": true,
+  "notice": "تنبيه: هذه معاينة تجريبية — الأصناف والأسعار مأخوذة من متجر المحل المنشور، وهي بانتظار تأكيد المحل وتصحيحها قبل الاعتماد.",
+  "deliveryFee": 0,
+  "minOrder": 0,
+  "orderTypes": {
+   "delivery": false,
+   "pickup": true,
+   "dinein": true,
+   "tables": false,
+   "curbside": true
+  },
+  "tables": {
+   "count": 0
+  },
+  "paymentMethods": {
+   "cash": true,
+   "card": true
+  },
+  "curbsideNote": "اركن أمام المحل واضغط «وصلت» ونطلع لك الطلب",
+  "print": {
+   "format": "a4",
+   "columns": 0,
+   "showImages": true,
+   "showCalories": false,
+   "showPrices": true
+  },
+  "qr": {
+   "kind": "cashier",
+   "invite": "امسح الرمز واطلب من جوالك",
+   "colorMode": "brand"
+  },
+  "coupons": [],
+  "dataVersion": 1,
+  "languages": {
+   "en": true,
+   "ur": true
+  }
+ },
+ "categories": [
+  {
+   "id": "meat",
+   "name": "اللحوم",
+   "nameEn": "Meat",
+   "nameUr": "گوشت",
+   "icon": "🍖",
+   "order": 1
+  },
+  {
+   "id": "chicken",
+   "name": "الدجاج",
+   "nameEn": "Chicken",
+   "nameUr": "چکن",
+   "icon": "🍗",
+   "order": 2
+  },
+  {
+   "id": "grills",
+   "name": "المشويات",
+   "nameEn": "Grills",
+   "nameUr": "گرل",
+   "icon": "🍢",
+   "order": 3
+  },
+  {
+   "id": "appetizers",
+   "name": "السلطات والمقبلات",
+   "nameEn": "Salads & Appetizers",
+   "nameUr": "سلاد اور مقبلات",
+   "icon": "🥗",
+   "order": 4
+  }
+ ],
+ "products": [
+  {
+   "id": "meat-madghout",
+   "categoryId": "meat",
+   "name": "لحم مضغوط غنمي",
+   "nameEn": "Lamb Madghout",
+   "nameUr": "لحم مضغوط (بھیڑ)",
+   "price": 65,
+   "description": "لحم غنمي مضغوط بنكهة مركزة وتوابل مميزة مع أرز مفلفل",
+   "image": "../shared/library/meat-madghout.webp",
+   "calories": 1600
+  },
+  {
+   "id": "meat-mandi",
+   "categoryId": "meat",
+   "name": "لحم مندي",
+   "nameEn": "Meat Mandi",
+   "nameUr": "لحم مندی",
+   "price": 88,
+   "description": "لحم مطهو بعناية على أرز فاخر متشرب بالنكهة",
+   "image": "../shared/library/nafar-meat-mandi.webp",
+   "calories": 2500
+  },
+  {
+   "id": "burma-meat",
+   "categoryId": "meat",
+   "name": "برمة لحم",
+   "nameEn": "Meat Burma",
+   "nameUr": "برمہ لحم",
+   "price": 60,
+   "description": "لحم مطبوخ بمرق متبل على الطريقة التقليدية",
+   "image": "../shared/library/burma-meat.webp",
+   "calories": 700
+  },
+  {
+   "id": "hashi-meat",
+   "categoryId": "meat",
+   "name": "لحم حاشي",
+   "nameEn": "Hashi Camel Meat",
+   "nameUr": "حاشی اونٹ کا گوشت",
+   "price": 45,
+   "description": "لحم حاشي طري مع خلطة بهارات الشادن وأرز فاخر",
+   "image": "../shared/library/hashi-meat.webp"
+  },
+  {
+   "id": "chicken-madghout",
+   "categoryId": "chicken",
+   "name": "دجاج مضغوط",
+   "nameEn": "Chicken Madghout",
+   "nameUr": "چکن مضغوط",
+   "price": 21,
+   "description": "نصف حبة دجاج مضغوط بتتبيلة الشادن الخاصة مع الأرز",
+   "image": "../shared/library/chicken-madghout.webp",
+   "calories": 1600
+  },
+  {
+   "id": "chicken-shawaya",
+   "categoryId": "chicken",
+   "name": "دجاج شواية",
+   "nameEn": "Shawaya Chicken",
+   "nameUr": "چکن شوایہ",
+   "price": 21,
+   "description": "نصف حبة دجاج متبل ومشوي حتى يتحمر مع الأرز",
+   "image": "../shared/library/half-shawaya-rice.webp",
+   "calories": 1600
+  },
+  {
+   "id": "chicken-mandi",
+   "categoryId": "chicken",
+   "name": "دجاج مندي",
+   "nameEn": "Chicken Mandi",
+   "nameUr": "چکن مندی",
+   "price": 21,
+   "description": "نصف حبة دجاج مندي من حفرة الحطب مع الأرز",
+   "image": "../shared/library/half-chicken-mandi-rice.webp",
+   "calories": 1300
+  },
+  {
+   "id": "chicken-charcoal",
+   "categoryId": "chicken",
+   "name": "دجاج على الفحم",
+   "nameEn": "Charcoal Chicken",
+   "nameUr": "کوئلے پر چکن",
+   "price": 21,
+   "description": "نصف حبة دجاج متبل ومشوي على الفحم مع الأرز",
+   "image": "../shared/library/grilled-chicken.webp",
+   "calories": 1400
+  },
+  {
+   "id": "chicken-muthbi",
+   "categoryId": "chicken",
+   "name": "دجاج مظبي",
+   "nameEn": "Chicken Mathbi",
+   "nameUr": "چکن مظبی",
+   "price": 21,
+   "description": "نصف حبة دجاج مظبي على أرز مفلفل",
+   "image": "../shared/library/chicken-muthbi.webp",
+   "calories": 1000
+  },
+  {
+   "id": "chicken-kabli",
+   "categoryId": "chicken",
+   "name": "دجاج كابلي",
+   "nameEn": "Kabli Chicken",
+   "nameUr": "کابلی چکن",
+   "price": 23,
+   "description": "نصف حبة دجاج مع أرز كابلي متبل",
+   "image": "../shared/library/chicken-kabli-rice.webp",
+   "calories": 1200
+  },
+  {
+   "id": "chicken-kuzi",
+   "categoryId": "chicken",
+   "name": "دجاج كوزي",
+   "nameEn": "Kuzi Chicken",
+   "nameUr": "چکن کوزی",
+   "price": 22,
+   "description": "نصف حبة دجاج كوزي مديني مع الأرز والمكونات المتنوعة",
+   "image": "../shared/library/chicken-kuzi.webp",
+   "calories": 1300
+  },
+  {
+   "id": "kebab-chicken",
+   "categoryId": "grills",
+   "name": "نفر كباب دجاج",
+   "nameEn": "Chicken Kebab (Nafar)",
+   "nameUr": "چکن کباب نفر",
+   "price": 25,
+   "description": "أربعة أسياخ كباب دجاج متبلة ومشوية",
+   "image": "../shared/library/kebab-chicken-nafar.webp",
+   "calories": 600
+  },
+  {
+   "id": "mixed-grill",
+   "categoryId": "grills",
+   "name": "نفر مشكل مشويات",
+   "nameEn": "Mixed Grill (Nafar)",
+   "nameUr": "مکس گرل نفر",
+   "price": 40,
+   "description": "توليفة مختارة من المشويات في طبق واحد",
+   "image": "../shared/library/mixed-grill-nafar.webp",
+   "calories": 750
+  },
+  {
+   "id": "shish-tawook",
+   "categoryId": "grills",
+   "name": "نفر شيش طاووق",
+   "nameEn": "Shish Tawook (Nafar)",
+   "nameUr": "شیش طاؤوق نفر",
+   "price": 25,
+   "description": "أربعة أسياخ أوصال دجاج متبلة ومشوية",
+   "image": "../shared/library/shish-tawook-nafar.webp",
+   "calories": 350
+  },
+  {
+   "id": "kebab-meat",
+   "categoryId": "grills",
+   "name": "كباب لحم",
+   "nameEn": "Meat Kebab",
+   "nameUr": "لحم کباب",
+   "price": 35,
+   "description": "أربعة أسياخ كباب لحم متبل ومشوي",
+   "image": "../shared/library/kebab-meat-nafar.webp",
+   "calories": 683
+  },
+  {
+   "id": "tabbouleh",
+   "categoryId": "appetizers",
+   "name": "تبولة",
+   "nameEn": "Tabbouleh",
+   "nameUr": "تبولہ",
+   "price": 6,
+   "description": "سلطة تبولة خفيفة بطابع تقليدي",
+   "image": "../shared/library/tabbouleh.webp",
+   "calories": 276
+  },
+  {
+   "id": "baba-ghanoush",
+   "categoryId": "appetizers",
+   "name": "بابا غنوج",
+   "nameEn": "Baba Ghanoush",
+   "nameUr": "بابا غنوج",
+   "price": 6,
+   "description": "باذنجان مهروس بالطحينة والليمون والثوم مع زيت الزيتون والرمان",
+   "image": "../shared/library/baba-ghanoush.webp",
+   "calories": 60
+  },
+  {
+   "id": "mixed-appetizers",
+   "categoryId": "appetizers",
+   "name": "مقبلات مشكلة",
+   "nameEn": "Mixed Appetizers",
+   "nameUr": "مکس مقبلات",
+   "price": 10,
+   "description": "حمص ومتبل وتبولة وسلطة خضراء مع خبز طازج",
+   "image": "../shared/library/mixed-appetizers.webp",
+   "calories": 400
+  },
+  {
+   "id": "hummus",
+   "categoryId": "appetizers",
+   "name": "حمص",
+   "nameEn": "Hummus",
+   "nameUr": "حمص",
+   "price": 6,
+   "description": "حمص ناعم بالطحينة والليمون وزيت الزيتون",
+   "image": "../shared/library/hummus.webp",
+   "calories": 412
+  },
+  {
+   "id": "mutabal",
+   "categoryId": "appetizers",
+   "name": "متبل",
+   "nameEn": "Mutabal",
+   "nameUr": "متبل",
+   "price": 6,
+   "description": "باذنجان مهروس بالطحينة والليمون",
+   "image": "../shared/library/mutabal.webp",
+   "calories": 511
+  },
+  {
+   "id": "hot-salad",
+   "categoryId": "appetizers",
+   "name": "سلطة حارة",
+   "nameEn": "Hot Salad",
+   "nameUr": "تیکھی سلاد",
+   "price": 4,
+   "description": "خضار وفلفل حار بتتبيلة الشادن الخاصة",
+   "image": "../shared/library/hot-salad.webp",
+   "calories": 68
+  },
+  {
+   "id": "cucumber-yogurt",
+   "categoryId": "appetizers",
+   "name": "خيار بلبن",
+   "nameEn": "Cucumber Yogurt",
+   "nameUr": "کھیرا دہی",
+   "price": 4,
+   "description": "زبادي طازج مع الخيار والنعناع",
+   "image": "../shared/library/cucumber-yogurt-salad.webp",
+   "calories": 183
+  },
+  {
+   "id": "tahini",
+   "categoryId": "appetizers",
+   "name": "طحينة",
+   "nameEn": "Tahini",
+   "nameUr": "طحینہ",
+   "price": 4,
+   "description": "صلصة طحينة ناعمة بعصير الليمون",
+   "image": "../shared/library/tahini-salad.webp",
+   "calories": 206
+  },
+  {
+   "id": "sambosa-meat",
+   "categoryId": "appetizers",
+   "name": "سمبوسة لحم",
+   "nameEn": "Meat Sambosa",
+   "nameUr": "لحم سموسہ",
+   "price": 7,
+   "description": "سمبوسة مقرمشة بحشوة لحم متبلة",
+   "image": "../shared/library/sambosa.webp",
+   "calories": 630
+  }
+ ]
+}

@@ -4104,5 +4104,43 @@
    "shared/library/hot-chocolate.webp",
    "shared/library/v60.webp"
   ]
+ },
+ {
+  "slug": "kunafana-bukhari",
+  "name": "كنافانا",
+  "type": "sweets",
+  "city": "المدينة المنورة",
+  "area": "الدفاع",
+  "location": "",
+  "logo": "🍰",
+  "logoImage": "",
+  "color": "#8A5A1E",
+  "products": 12,
+  "hasPrint": true,
+  "added": "2026-12-24",
+  "updated": "2026-12-24",
+  "visible": true,
+  "files": [
+   "kunafana-bukhari/admin.html",
+   "kunafana-bukhari/css/admin.css",
+   "kunafana-bukhari/css/app.css",
+   "kunafana-bukhari/css/print.css",
+   "kunafana-bukhari/fonts/fonts.css",
+   "kunafana-bukhari/index.html",
+   "kunafana-bukhari/js/admin.js",
+   "kunafana-bukhari/js/core.js",
+   "kunafana-bukhari/js/invoice.js",
+   "kunafana-bukhari/js/pricing.js",
+   "kunafana-bukhari/js/print.js",
+   "kunafana-bukhari/js/shop.js",
+   "kunafana-bukhari/js/vendor/qrcode.js",
+   "kunafana-bukhari/menu.json",
+   "kunafana-bukhari/print.html",
+   "kunafana-bukhari/sign.html",
+   "shared/fonts/Tajawal-Bold.woff2",
+   "shared/fonts/Tajawal-ExtraBold.woff2",
+   "shared/fonts/Tajawal-Medium.woff2",
+   "shared/fonts/Tajawal-Regular.woff2"
+  ]
  }
 ]

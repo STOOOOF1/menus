@@ -1,5 +1,5 @@
 {
- "version": 275,
+ "version": 276,
  "style": "I will send you menu items one by one. For EACH one, create ONE square 1:1 photorealistic food photograph for a restaurant menu app, all in one consistent series style: 45-degree three-quarter angle; the dish centered and fully visible with generous empty margin on all sides (it will be cropped both to a square and to a 16:11 rectangle); plain seamless warm off-white background (#F3EEE6) with no table texture; soft natural daylight from the left and a gentle soft shadow; sharp focus on the food; appetizing, realistic portion as served in a casual Saudi restaurant; simple white ceramic tableware unless the description names another vessel. Catalogue code: in the bottom-right corner write ONLY the item code given (for example #64), very small (about 2% of the image height), in a thin light warm-grey sans-serif (#B5ABA0), like a discreet number in a professional photo catalogue; it sits on the empty background, never on the food. Apart from that code: NO other text, NO letters, NO logos, NO brand names, NO watermarks, NO hands or people, no extra props or garnish beyond what is described.",
  "size": 800,
  "items": [
@@ -4481,6 +4481,54 @@
    "ready": true,
    "group": "misc",
    "file": "fried-kibbeh.webp"
+  },
+  {
+   "n": 261,
+   "id": "club-sandwich",
+   "name": "كلوب ساندويتش",
+   "tier": 3,
+   "match": "كلوب",
+   "exclude": "",
+   "prompt": "",
+   "verify": false,
+   "ready": true,
+   "group": "sandwiches"
+  },
+  {
+   "n": 262,
+   "id": "potato-wedges",
+   "name": "بطاطس ودجز",
+   "tier": 3,
+   "match": "ودجز",
+   "exclude": "",
+   "prompt": "",
+   "verify": false,
+   "ready": true,
+   "group": "sandwiches"
+  },
+  {
+   "n": 263,
+   "id": "shrimp-fries",
+   "name": "فرايز جمبري",
+   "tier": 3,
+   "match": "فرايز جمبري|بطاطس جمبري",
+   "exclude": "",
+   "prompt": "",
+   "verify": false,
+   "ready": true,
+   "group": "sandwiches"
+  },
+  {
+   "n": 264,
+   "id": "juice-bottle",
+   "name": "قارورة عصير",
+   "tier": 3,
+   "match": "قارورة عصير|قوارير العصير",
+   "exclude": "",
+   "prompt": "",
+   "verify": false,
+   "ready": true,
+   "group": "sandwiches"
   }
  ],
  "groups": {

@@ -4229,5 +4229,47 @@
    "shared/fonts/Tajawal-Medium.woff2",
    "shared/fonts/Tajawal-Regular.woff2"
   ]
+ },
+ {
+  "slug": "aseel-nabulsi-kunafa-bukhari",
+  "name": "كنافة أصيل النابلسية - الإمام البخاري",
+  "type": "sweets",
+  "city": "المدينة المنورة",
+  "area": "الدفاع",
+  "location": "https://maps.google.com/?q=24.450947,39.5106",
+  "logo": "🍮",
+  "logoImage": "",
+  "color": "#9A5B13",
+  "products": 30,
+  "hasPrint": true,
+  "added": "2026-12-24",
+  "updated": "2026-12-24",
+  "visible": true,
+  "files": [
+   "aseel-nabulsi-kunafa-bukhari/admin.html",
+   "aseel-nabulsi-kunafa-bukhari/css/admin.css",
+   "aseel-nabulsi-kunafa-bukhari/css/app.css",
+   "aseel-nabulsi-kunafa-bukhari/css/print.css",
+   "aseel-nabulsi-kunafa-bukhari/fonts/fonts.css",
+   "aseel-nabulsi-kunafa-bukhari/index.html",
+   "aseel-nabulsi-kunafa-bukhari/js/admin.js",
+   "aseel-nabulsi-kunafa-bukhari/js/core.js",
+   "aseel-nabulsi-kunafa-bukhari/js/invoice.js",
+   "aseel-nabulsi-kunafa-bukhari/js/pricing.js",
+   "aseel-nabulsi-kunafa-bukhari/js/print.js",
+   "aseel-nabulsi-kunafa-bukhari/js/shop.js",
+   "aseel-nabulsi-kunafa-bukhari/js/vendor/qrcode.js",
+   "aseel-nabulsi-kunafa-bukhari/menu.json",
+   "aseel-nabulsi-kunafa-bukhari/print.html",
+   "aseel-nabulsi-kunafa-bukhari/sign.html",
+   "shared/fonts/Tajawal-Bold.woff2",
+   "shared/fonts/Tajawal-ExtraBold.woff2",
+   "shared/fonts/Tajawal-Medium.woff2",
+   "shared/fonts/Tajawal-Regular.woff2",
+   "shared/library/kunafa-qishta.webp",
+   "shared/library/kunafa.webp",
+   "shared/library/sambosa.webp",
+   "shared/library/tulumba-two.webp"
+  ]
  }
 ]

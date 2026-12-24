@@ -4191,5 +4191,43 @@
    "shared/library/mahlabia.webp",
    "shared/library/tulumba-two.webp"
   ]
+ },
+ {
+  "slug": "athwaq-balah-alsham-bukhari",
+  "name": "أذواق بلح الشام",
+  "type": "sweets",
+  "city": "المدينة المنورة",
+  "area": "العزيزية",
+  "location": "",
+  "logo": "🧁",
+  "logoImage": "",
+  "color": "#BE185D",
+  "products": 19,
+  "hasPrint": true,
+  "added": "2026-12-24",
+  "updated": "2026-12-24",
+  "visible": true,
+  "files": [
+   "athwaq-balah-alsham-bukhari/admin.html",
+   "athwaq-balah-alsham-bukhari/css/admin.css",
+   "athwaq-balah-alsham-bukhari/css/app.css",
+   "athwaq-balah-alsham-bukhari/css/print.css",
+   "athwaq-balah-alsham-bukhari/fonts/fonts.css",
+   "athwaq-balah-alsham-bukhari/index.html",
+   "athwaq-balah-alsham-bukhari/js/admin.js",
+   "athwaq-balah-alsham-bukhari/js/core.js",
+   "athwaq-balah-alsham-bukhari/js/invoice.js",
+   "athwaq-balah-alsham-bukhari/js/pricing.js",
+   "athwaq-balah-alsham-bukhari/js/print.js",
+   "athwaq-balah-alsham-bukhari/js/shop.js",
+   "athwaq-balah-alsham-bukhari/js/vendor/qrcode.js",
+   "athwaq-balah-alsham-bukhari/menu.json",
+   "athwaq-balah-alsham-bukhari/print.html",
+   "athwaq-balah-alsham-bukhari/sign.html",
+   "shared/fonts/Tajawal-Bold.woff2",
+   "shared/fonts/Tajawal-ExtraBold.woff2",
+   "shared/fonts/Tajawal-Medium.woff2",
+   "shared/fonts/Tajawal-Regular.woff2"
+  ]
  }
 ]

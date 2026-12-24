@@ -1,0 +1,216 @@
+{
+ "store": {
+  "name": "بوفيه كاني ماني",
+  "nameEn": "Kani Mani Buffet",
+  "nameUr": "کانی مانی بوفے",
+  "tagline": "شارع الإمام البخاري، حي الدفاع، المدينة المنورة 42375",
+  "logo": "🥪",
+  "logoImage": "",
+  "currency": "ر.س",
+  "pricesIncludeVat": true,
+  "vatRate": 15,
+  "whatsapp": "966538374084",
+  "location": "",
+  "hours": "يوميًا: 5:30 صباحًا – 12:00 ظهرًا، 5:00 مساءً – 11:00 مساءً",
+  "siteUrl": "https://stoooof1.github.io/menus/kani-mani-bukhari/",
+  "primaryColor": "#8A5A2B",
+  "colorPreset": "",
+  "font": "tajawal",
+  "theme": "buffet",
+  "isOpen": true,
+  "notice": "تنبيه: هذه معاينة تجريبية — الأصناف المعروضة تجريبية والأسعار تقريبية متوقعة، بانتظار منيو المحل الحقيقي وأسعاره المؤكدة لاستبدالها بها قبل الاعتماد.",
+  "deliveryFee": 0,
+  "minOrder": 0,
+  "orderTypes": {
+   "delivery": false,
+   "pickup": true,
+   "dinein": true,
+   "tables": false,
+   "curbside": true
+  },
+  "tables": {
+   "count": 0
+  },
+  "paymentMethods": {
+   "cash": true,
+   "card": true
+  },
+  "curbsideNote": "اركن أمام المحل واضغط «وصلت» ونطلع لك الطلب",
+  "print": {
+   "format": "a4",
+   "columns": 0,
+   "showImages": true,
+   "showCalories": false,
+   "showPrices": true
+  },
+  "qr": {
+   "kind": "cashier",
+   "invite": "امسح الرمز واطلب من جوالك",
+   "colorMode": "brand"
+  },
+  "coupons": [],
+  "dataVersion": 1,
+  "languages": {
+   "en": true,
+   "ur": true
+  }
+ },
+ "categories": [
+  {
+   "id": "breakfast",
+   "name": "الفطور",
+   "nameEn": "Breakfast",
+   "nameUr": "ناشتہ",
+   "icon": "🍳",
+   "order": 1
+  },
+  {
+   "id": "sandwiches",
+   "name": "الساندوتشات والفطائر",
+   "nameEn": "Sandwiches & Fateer",
+   "nameUr": "سینڈوچ اور فطیر",
+   "icon": "🥪",
+   "order": 2
+  },
+  {
+   "id": "sides-drinks",
+   "name": "الإضافات والمشروبات",
+   "nameEn": "Sides & Drinks",
+   "nameUr": "اضافی اور مشروبات",
+   "icon": "🥤",
+   "order": 3
+  }
+ ],
+ "products": [
+  {
+   "id": "foul-sanaani",
+   "categoryId": "breakfast",
+   "name": "فول صنعاني",
+   "nameEn": "Sanaani Foul",
+   "nameUr": "صنعانی فول",
+   "price": 12,
+   "description": "فول على الطريقة الصنعانية يقدم ساخنًا — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/foul-sanaani.webp"
+  },
+  {
+   "id": "chapati-shakshuka",
+   "categoryId": "breakfast",
+   "name": "شباتي شكشوكة",
+   "nameEn": "Chapati Shakshuka",
+   "nameUr": "شپاتی شکشوکہ",
+   "price": 8,
+   "description": "شباتي محشو بالشكشوكة — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/chapati-shakshuka.webp"
+  },
+  {
+   "id": "chapati-egg",
+   "categoryId": "breakfast",
+   "name": "شباتي بيض",
+   "nameEn": "Chapati Egg",
+   "nameUr": "شپاتی انڈا",
+   "price": 7,
+   "description": "شباتي محشو بالبيض — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/chapati-egg.webp"
+  },
+  {
+   "id": "areeka-cup",
+   "categoryId": "breakfast",
+   "name": "كوب عريكة",
+   "nameEn": "Areeka Cup",
+   "nameUr": "عریکہ کپ",
+   "price": 15,
+   "description": "عريكة تقدم في كوب — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/areeka-cup.webp"
+  },
+  {
+   "id": "chapati-cheese",
+   "categoryId": "sandwiches",
+   "name": "شباتي جبن",
+   "nameEn": "Chapati Cheese",
+   "nameUr": "شپاتی پنیر",
+   "price": 7,
+   "description": "شباتي محشو بالجبن — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/chapati-cheese.webp"
+  },
+  {
+   "id": "chapati-chicken",
+   "categoryId": "sandwiches",
+   "name": "شباتي دجاج",
+   "nameEn": "Chapati Chicken",
+   "nameUr": "شپاتی چکن",
+   "price": 10,
+   "description": "شباتي محشو بالدجاج — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/chapati-chicken.webp"
+  },
+  {
+   "id": "chapati-tuna",
+   "categoryId": "sandwiches",
+   "name": "شباتي تونة",
+   "nameEn": "Chapati Tuna",
+   "nameUr": "شپاتی ٹونا",
+   "price": 9,
+   "description": "شباتي محشو بالتونة — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/chapati-tuna.webp"
+  },
+  {
+   "id": "egg-cheese-sandwich",
+   "categoryId": "sandwiches",
+   "name": "ساندوتش بيض وجبن",
+   "nameEn": "Egg & Cheese Sandwich",
+   "nameUr": "انڈا پنیر سینڈوچ",
+   "price": 8,
+   "description": "ساندوتش بالبيض والجبن — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/egg-cheese-sandwich-1.webp"
+  },
+  {
+   "id": "fateer-zaatar",
+   "categoryId": "sandwiches",
+   "name": "فطيرة زعتر",
+   "nameEn": "Zaatar Fateer",
+   "nameUr": "زعتر فطیرہ",
+   "price": 8,
+   "description": "فطيرة بالزعتر — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/fateer-zaatar.webp"
+  },
+  {
+   "id": "fateer-chicken-cheese",
+   "categoryId": "sandwiches",
+   "name": "فطيرة دجاج بالجبن",
+   "nameEn": "Chicken Cheese Fateer",
+   "nameUr": "چکن پنیر فطیرہ",
+   "price": 14,
+   "description": "فطيرة بالدجاج والجبن — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/fateer-chicken-cheese.webp"
+  },
+  {
+   "id": "fries-small",
+   "categoryId": "sides-drinks",
+   "name": "بطاطس مقلية",
+   "nameEn": "French Fries",
+   "nameUr": "فرنچ فرائز",
+   "price": 7,
+   "description": "بطاطس مقلية ذهبية — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/fries-small.webp"
+  },
+  {
+   "id": "soda",
+   "categoryId": "sides-drinks",
+   "name": "مشروب غازي",
+   "nameEn": "Soft Drink",
+   "nameUr": "سافٹ ڈرنک",
+   "price": 3,
+   "description": "مشروب غازي بارد — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/soda.webp"
+  },
+  {
+   "id": "water",
+   "categoryId": "sides-drinks",
+   "name": "ماء",
+   "nameEn": "Water",
+   "nameUr": "پانی",
+   "price": 1,
+   "description": "ماء بارد — صنف تجريبي بسعر تقريبي بانتظار تأكيد المحل",
+   "image": "../shared/library/water.webp"
+  }
+ ]
+}
